@@ -183,6 +183,7 @@
     if (voice.getAttribute('src') !== line.src) voice.src = line.src;
     try { voice.currentTime = 0; } catch (e) {}
     duck(true);
+    speaking(true);
     var p = voice.play();
     if (p && p.catch) p.catch(function () { duck(false); speaking(false); });
   }
