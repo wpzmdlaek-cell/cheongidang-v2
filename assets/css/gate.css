@@ -381,6 +381,9 @@ body.gate-locked{overflow:hidden}
     transform:rotate(135deg);
   }
   .guide.collapsed .guide-bubble{opacity:0;transform:translateY(6px) scale(.97);pointer-events:none}
+  /* 히어로 본문이 떠 있는 아바타 아래로 흘러들지 않게 오른쪽 여백을 둔다 */
+  .hero-lede{padding-right:62px}
+  .hero-meta{padding-right:56px}
 }
 
 @media (prefers-reduced-motion:reduce){
