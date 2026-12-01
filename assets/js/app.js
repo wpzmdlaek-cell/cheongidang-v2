@@ -914,19 +914,37 @@ function renderPay(){
   var inp = el('code-input');
   if (inp) inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') submitCode(); });
 }
+function paySuccessPanel(p){
+  var h = '<div class="pay-done"><div class="tick">✓</div><h4>' + p.name + ' 잠금이 풀렸습니다</h4>' +
+    '<p>' + (p === PLAN.saju ? '10년 대운 · 2026~2027 12개월 운세 · 재물운 · 신살 · PDF까지 모두 열렸습니다.' : p === PLAN.two ? '두 사람의 정밀 풀이와 궁합이 열렸습니다.' : '사이트 전체가 열렸습니다. 궁합·택일·작명·아이사주·타로를 그대로 보세요.') + '</p>' +
+    '<p style="margin-top:14px;font-size:11.5px;color:var(--muted-2)">테스트 결제 · 실제 금액은 청구되지 않았습니다.</p>' +
+    '<button class="btn btn-gold btn-block" data-pay-done style="margin-top:18px">' + (state.saju ? '내 리포트 보기' : '무료 미리보기로 가기') + '</button></div>';
+  el('pay-body').innerHTML = h;
+}
 function processingThenSuccess(p){
   el('pay-body').innerHTML = '<div class="pay-done"><div class="tick">✓</div><h4>결제를 확인하는 중…</h4><p>잠시만 기다려 주세요.</p></div>';
   setTimeout(function(){
     p.grants.forEach(function(g){ state.ents[g] = true; });
     save();
-    var h = '<div class="pay-done"><div class="tick">✓</div><h4>' + p.name + ' 잠금이 풀렸습니다</h4>' +
-      '<p>' + (p === PLAN.saju ? '10년 대운 · 2026~2027 12개월 운세 · 재물운 · 신살 · PDF까지 모두 열렸습니다.' : p === PLAN.two ? '두 사람의 정밀 풀이와 궁합이 열렸습니다.' : '사이트 전체가 열렸습니다. 궁합·택일·작명·아이사주·타로를 그대로 보세요.') + '</p>' +
-      '<p style="margin-top:14px;font-size:11.5px;color:var(--muted-2)">테스트 결제 · 실제 금액은 청구되지 않았습니다.</p>' +
-      '<button class="btn btn-gold btn-block" data-pay-done style="margin-top:18px">결과 보기</button></div>';
-    el('pay-body').innerHTML = h;
     applyLocks();
     if (state.match) renderMatch(state.match);
-  }, 1100);
+    // 잠금이 풀린 순간, 금빛 봉인이 열리는 환영 영상을 먼저 보여 준다.
+    if (window.CG_FILM && window.CG_FILM.playUnlock) window.CG_FILM.playUnlock(function(){ paySuccessPanel(p); });
+    else paySuccessPanel(p);
+  }, 1000);
+}
+
+/* 잠금 해제 후 결과로 이동 */
+function revealReport(){
+  closeModals();
+  setTab('saju', true);
+  setTimeout(function(){
+    var out = el('saju-out');
+    var anchor = (out && !out.classList.contains('hidden')) ? out : el('saju-form');
+    if (!anchor) return;
+    var y = anchor.getBoundingClientRect().top + window.pageYOffset - (window.innerWidth <= 760 ? 124 : 100);
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }, 220);
 }
 function submitCode(){
   var v = (el('code-input').value || '').trim().toUpperCase();
@@ -937,7 +955,8 @@ function submitCode(){
   p.grants.forEach(function(x){ state.ents[x] = true; });
   save(); applyLocks();
   toast('이용권 코드가 확인되었습니다 — ' + p.name + ' 잠금 해제');
-  el('pay-body').innerHTML = '<div class="pay-done"><div class="tick">✓</div><h4>' + p.name + ' 잠금이 풀렸습니다</h4><p>' + p.desc + '</p><button class="btn btn-gold btn-block" data-pay-done style="margin-top:18px">결과 보기</button></div>';
+  if (window.CG_FILM && window.CG_FILM.playUnlock) window.CG_FILM.playUnlock(function(){ paySuccessPanel(p); });
+  else paySuccessPanel(p);
 }
 
 /* ============================================================
@@ -1037,7 +1056,7 @@ function initGlobalClicks(){
     if (method){ state.payMethod = method.getAttribute('data-method'); renderPay(); return; }
     if (t.closest('[data-testpay]')){ processingThenSuccess(PLAN[state.payPlan] || PLAN.saju); return; }
     if (t.closest('[data-code-submit]')){ submitCode(); return; }
-    if (t.closest('[data-pay-done]')){ closeModals(); return; }
+    if (t.closest('[data-pay-done]')){ revealReport(); return; }
     var theme = t.closest('[data-theme]');
     if (theme){
       state.theme = theme.getAttribute('data-theme');

@@ -224,6 +224,8 @@
   function openGate(silent) {
     if (gateOpened) return;
     gateOpened = true;
+    // 대문이 열리는 순간 인트로 영상을 처음부터 — 환영 음성과 같은 출발점
+    if (window.CG_FILM && window.CG_FILM.startIntro) window.CG_FILM.startIntro();
 
     document.body.classList.remove('gate-locked');
     if (gate) gate.classList.add('open');
