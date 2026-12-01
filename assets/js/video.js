@@ -51,6 +51,8 @@
   function finish() {
     if (replay) replay.hidden = false;
     bars.forEach(function (b) { b.classList.add('on'); });
+    // 영상이 끝나도 마지막 대사를 남겨 둔다
+    caps.forEach(function (c, i) { c.classList.toggle('on', i === caps.length - 1); });
   }
 
   function start(withSound) {
