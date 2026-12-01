@@ -80,7 +80,7 @@
     }
 
     function sync() {
-      var d = intro.duration && isFinite(intro.duration) ? intro.duration : 12;
+      var d = intro.duration && isFinite(intro.duration) ? intro.duration : 9.6;
       var t = intro.currentTime || 0;
       if (bar) bar.style.width = Math.min(100, (t / d) * 100).toFixed(2) + '%';
       if (timeEl) timeEl.textContent = fmt(t) + ' / ' + fmt(d);

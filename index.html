@@ -14,12 +14,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/css/main.css">
-<link rel="stylesheet" href="assets/css/gate.css">
-<link rel="stylesheet" href="assets/css/film.css">
+<link rel="stylesheet" href="assets/css/main.css?v=23">
+<link rel="stylesheet" href="assets/css/gate.css?v=23">
+<link rel="stylesheet" href="assets/css/film.css?v=23">
 <link rel="preload" as="image" href="images/hero1-lg.webp">
 <link rel="preload" as="image" href="images/hero-ambient-poster.jpg">
 <link rel="preload" as="image" href="images/guide-avatar.webp">
+<link rel="preload" as="video" href="videos/hero-intro.mp4" type="video/mp4">
 </head>
 <body>
 
@@ -142,16 +143,16 @@
       <div class="hf-frame">
         <div class="hf-box">
           <video class="hf-video" id="heroVideo" autoplay muted playsinline preload="auto"
-                 poster="images/hero-intro-poster.jpg" aria-label="천기당 대문 인트로 — 안내자가 건네는 환영 인사">
+                 poster="images/hero-intro-poster.jpg" aria-label="천기당 대문 인트로 — 안내자 선녀가 정면을 바라보며 직접 건네는 환영 인사">
             <source src="videos/hero-intro.mp4" type="video/mp4">
           </video>
-          <img class="hf-still" src="images/hero-intro-poster.jpg" alt="천기당 안내자와 촛불이 담긴 대문 인트로 장면">
+          <img class="hf-still" src="images/hero-intro-poster.jpg" alt="천기당 안내자 선녀가 촛불 신당 앞에서 정면을 바라보는 대문 인트로 장면">
           <div class="hf-shade" aria-hidden="true"></div>
           <div class="hf-caps" id="hf-caps" aria-live="polite">
-            <p class="hf-cap on" data-from="0" data-to="3.15">천기당에 오신 것을 환영합니다</p>
-            <p class="hf-cap" data-from="3.15" data-to="6.15">생년월일시를 넣으시면</p>
-            <p class="hf-cap" data-from="6.15" data-to="9.05">당신의 명식을 열어 드립니다</p>
-            <p class="hf-cap brand" data-from="9.05" data-to="12">天機堂 · CHEONGIDANG</p>
+            <p class="hf-cap on" data-from="0" data-to="3.4">천기당에 오신 것을 환영합니다</p>
+            <p class="hf-cap" data-from="3.4" data-to="5.6">생년월일시를 넣으시면</p>
+            <p class="hf-cap" data-from="5.6" data-to="8.2">당신의 명식을 열어 드립니다</p>
+            <p class="hf-cap brand" data-from="8.2" data-to="9.6">天機堂 · CHEONGIDANG</p>
           </div>
           <button type="button" class="hf-bigplay" id="hf-bigplay" aria-label="인트로 영상 재생">
             <span aria-hidden="true">▶</span>
@@ -164,7 +165,7 @@
           <span class="hf-ico-play" aria-hidden="true">▶</span>
         </button>
         <div class="hf-progress" aria-hidden="true"><i id="hf-progress"></i></div>
-        <span class="hf-time" id="hf-time">0:00 / 0:12</span>
+        <span class="hf-time" id="hf-time">0:00 / 0:09</span>
         <button type="button" class="hf-btn" id="hf-replay" aria-label="인트로 영상 다시 보기"><span aria-hidden="true">↺</span></button>
       </div>
       <figcaption><b>天機堂</b> 대문 인트로 — 안내자의 첫 인사</figcaption>
@@ -773,11 +774,11 @@
   <span class="bgm-state" id="bgm-state">ON</span>
 </button>
 
-<script src="assets/js/lunar.js"></script>
-<script src="assets/js/engine.js"></script>
-<script src="assets/js/engine2.js"></script>
-<script src="assets/js/app.js"></script>
-<script src="assets/js/ceremony.js"></script>
-<script src="assets/js/video.js"></script>
+<script src="assets/js/lunar.js?v=23"></script>
+<script src="assets/js/engine.js?v=23"></script>
+<script src="assets/js/engine2.js?v=23"></script>
+<script src="assets/js/app.js?v=23"></script>
+<script src="assets/js/ceremony.js?v=23"></script>
+<script src="assets/js/video.js?v=23"></script>
 </body>
 </html>

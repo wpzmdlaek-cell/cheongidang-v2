@@ -368,6 +368,21 @@ body.gate-locked{overflow:hidden}
   .gate-title{font-size:26px}
 }
 
+/* ---------- 모바일(≤768px): 안내자는 작은 원형 아바타만, 말풍선은 눌렀을 때 위로 ---------- */
+@media (max-width:768px){
+  .guide{flex-direction:column;align-items:flex-end;gap:0;max-width:none}
+  .guide-ava{order:2}
+  .guide-bubble{
+    order:1;position:absolute;right:0;bottom:calc(100% + 12px);left:auto;
+    width:min(78vw,290px);padding:11px 13px 10px;border-radius:14px 14px 4px 14px;
+  }
+  .guide-bubble::after{
+    right:20px;bottom:-7px;left:auto;
+    transform:rotate(135deg);
+  }
+  .guide.collapsed .guide-bubble{opacity:0;transform:translateY(6px) scale(.97);pointer-events:none}
+}
+
 @media (prefers-reduced-motion:reduce){
   .gate-door{transition:opacity .5s ease}
   .gate.open .gate-door.left,.gate.open .gate-door.right{transform:none;opacity:0}

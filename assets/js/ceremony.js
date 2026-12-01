@@ -21,6 +21,8 @@
   var muteLabel = guideMute ? guideMute.querySelector('span') : null;
 
   var gateOpened = false;
+  var MOBILE = window.matchMedia ? window.matchMedia('(max-width:768px)') : null;
+  var guideUserOpened = false;          // 모바일에서 사용자가 직접 연 적이 있는지
   var soundOn = localStorage.getItem(LS_AUDIO) !== 'off';
   var lastKey = 'welcome';
   var seen = {};
@@ -149,11 +151,23 @@
   }
 
   /* ---------- 안내 캐릭터 ---------- */
+  function isMobile() { return !!(MOBILE && MOBILE.matches); }
+
+  function setBubble(open) {
+    if (!guide) return;
+    guide.classList.toggle('collapsed', !open);
+    var c = $('#guide-collapse');
+    if (c) { c.setAttribute('aria-expanded', open ? 'true' : 'false'); c.textContent = open ? '−' : '+'; }
+    var a = $('#guide-ava');
+    if (a) a.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
   function openBubble() {
     if (!guide) return;
-    guide.classList.remove('collapsed');
-    var c = $('#guide-collapse');
-    if (c) { c.setAttribute('aria-expanded', 'true'); c.textContent = '−'; }
+    // 모바일: 히어로 문구·영상을 가리지 않도록 기본은 접힌 채로 두고,
+    // 사용자가 아바타를 눌러 연 경우에만 펼친다.
+    if (isMobile() && !guideUserOpened) { setBubble(false); return; }
+    setBubble(true);
   }
 
   function setGuideText(t) {
@@ -270,13 +284,22 @@
   /* ---------- 위젯 조작 ---------- */
   function toggleBubble() {
     if (!guide) return;
-    var collapsed = guide.classList.toggle('collapsed');
-    var c = $('#guide-collapse');
-    if (c) {
-      c.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-      c.textContent = collapsed ? '+' : '−';
+    var open = guide.classList.contains('collapsed');   // 접혀 있으면 이번엔 펼친다
+    if (open) guideUserOpened = true;                   // 사용자가 직접 펼침
+    setBubble(open);
+    if (open) setGuideText(LINES[lastKey].text);
+  }
+
+  // 첫 진입: 모바일이면 작은 원형 아바타만 띄운다(히어로 문구·영상 가림 없음)
+  if (guide) {
+    setBubble(!isMobile());
+    if (MOBILE) {
+      var onBp = function () {
+        if (isMobile() && !guideUserOpened) setBubble(false);
+      };
+      if (MOBILE.addEventListener) MOBILE.addEventListener('change', onBp);
+      else if (MOBILE.addListener) MOBILE.addListener(onBp);
     }
-    if (!collapsed) setGuideText(LINES[lastKey].text);
   }
 
   var guideAva = $('#guide-ava');
