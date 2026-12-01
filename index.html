@@ -13,10 +13,49 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/gate.css">
 <link rel="preload" as="image" href="images/hero1-lg.webp">
+<link rel="preload" as="image" href="images/guide-avatar.webp">
 </head>
 <body>
+
+<!-- ================= 대문(장막) 오프닝 ================= -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="천기당 대문">
+  <div class="gate-veil" aria-hidden="true"></div>
+  <div class="gate-doors" aria-hidden="true">
+    <div class="gate-door left">
+      <span class="gate-studs"></span>
+      <span class="gate-ring"></span>
+    </div>
+    <div class="gate-door right">
+      <span class="gate-studs"></span>
+      <span class="gate-ring"></span>
+    </div>
+  </div>
+  <div class="gate-burst" id="gate-burst" aria-hidden="true"></div>
+  <div class="gate-dust" aria-hidden="true"></div>
+
+  <div class="gate-side l" aria-hidden="true">天機不可漏</div>
+  <div class="gate-side r" aria-hidden="true">誠則靈</div>
+
+  <div class="gate-content" id="gate-content">
+    <p class="gate-brand">天機堂 · 천기당 · CHEONGIDANG</p>
+    <div class="gate-seal" aria-hidden="true"><span>天</span><span>機</span><span>堂</span></div>
+    <div class="gate-orn" aria-hidden="true">✦</div>
+    <h1 class="gate-title">운명의 <em>문</em> 앞에서</h1>
+    <p class="gate-sub">문이 열리면 천기당의 안내자가 음성으로 인사를 건넵니다.<br>생년월일시로 여는 정밀 만세력 · 22장 타로.</p>
+    <div class="gate-cta">
+      <button class="gate-btn" id="gate-open" type="button">운명의 문 열기 <span aria-hidden="true">→</span></button>
+      <button class="gate-silent" id="gate-silent" type="button">소리 없이 들어가기</button>
+    </div>
+  </div>
+
+  <p class="gate-hint" aria-hidden="true">입춘 · 24절기 정밀 만세력</p>
+</div>
+
+<noscript><style>.gate{display:none!important}body{overflow:auto!important}</style></noscript>
 
 <div class="print-only" id="print-head">
   <div class="ph-brand">天機堂 · 천기당</div>
@@ -651,9 +690,35 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- ================= 안내 캐릭터 위젯 ================= -->
+<aside class="guide" id="guide" aria-label="천기당 안내자">
+  <div class="guide-bubble">
+    <div class="guide-eyebrow"><span>天機</span><i>천기당 안내</i></div>
+    <p class="guide-txt" id="guide-text">천기당에 오신 것을 환영합니다. 생년월일시를 넣으시면, 당신의 명식을 열어 드립니다.</p>
+    <div class="guide-actions">
+      <button type="button" id="guide-replay">다시 듣기</button>
+      <button type="button" id="guide-mute" aria-pressed="true"><span>소리 켜짐</span></button>
+      <button type="button" class="guide-collapse" id="guide-collapse" aria-label="안내 말풍선 접기" aria-expanded="true">−</button>
+    </div>
+  </div>
+  <button type="button" class="guide-ava" id="guide-ava" aria-label="천기당 안내자 — 말풍선 접기/펼치기">
+    <img src="images/guide-avatar.webp" alt="천기당 안내자, 명리를 읽는 선녀" width="82" height="82">
+    <span class="guide-eq" aria-hidden="true"><b></b><b></b><b></b><b></b></span>
+  </button>
+</aside>
+
+<!-- ================= 배경음악 버튼 ================= -->
+<button type="button" class="bgm-btn" id="bgm-btn" aria-pressed="true" aria-label="배경음악 켜기 또는 끄기">
+  <span class="note" aria-hidden="true">♪</span>
+  <span class="bgm-bars" aria-hidden="true"><b></b><b></b><b></b></span>
+  <span class="bgm-label">배경음악</span>
+  <span class="bgm-state" id="bgm-state">ON</span>
+</button>
+
 <script src="assets/js/lunar.js"></script>
 <script src="assets/js/engine.js"></script>
 <script src="assets/js/engine2.js"></script>
 <script src="assets/js/app.js"></script>
+<script src="assets/js/ceremony.js"></script>
 </body>
 </html>
