@@ -125,6 +125,15 @@ function lunarDaysOf(y, m, leap){
     return c.getLunarMonthDays(y, m, !!leap);
   }catch(e){ return 30; }
 }
+function paintCalSeg(){
+  qsa('[data-seg="cal"] button').forEach(function(b){
+    var v = b.getAttribute('data-val');
+    var on = (v === 'leap') ? (state.cal === 'lunar' && state.leap)
+           : (v === 'lunar') ? (state.cal === 'lunar' && !state.leap)
+           : (state.cal === 'solar');
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
 function syncDays(prefix){
   var y = +el(prefix + '-year').value, m = +el(prefix + '-month').value;
   var isLunar = (prefix === 's') ? state.cal === 'lunar' : state.babyCal === 'lunar';
@@ -153,6 +162,7 @@ function syncDays(prefix){
       lw.classList.add('hidden');
       state.leap = false; el('s-leap').checked = false;
     }
+    paintCalSeg();
   }
 }
 
@@ -165,7 +175,11 @@ function initSegs(){
       qsa('button', seg).forEach(function(x){ x.setAttribute('aria-pressed', 'false'); });
       b.setAttribute('aria-pressed', 'true');
       var v = b.getAttribute('data-val');
-      if (key === 'cal'){ state.cal = v; syncDays('s'); }
+      if (key === 'cal'){
+        if (v === 'leap'){ state.cal = 'lunar'; state.leap = true; el('s-leap').checked = true; }
+        else { state.cal = v; state.leap = false; el('s-leap').checked = false; }
+        syncDays('s'); save();
+      }
       if (key === 'gender') state.gender = v;
       if (key === 'bcal'){ state.babyCal = v; syncDays('b'); }
       if (key === 'bgender') state.babyGender = v;
@@ -187,7 +201,7 @@ function setTab(name, scroll){
     p.classList.toggle('active', p.id === 'pane-' + name);
   });
   if (scroll){
-    var y = el('workspace').getBoundingClientRect().top + window.pageYOffset - (window.innerWidth <= 760 ? 116 : 92);
+    var y = el('workspace').getBoundingClientRect().top + window.pageYOffset - (window.innerWidth <= 760 ? 64 : 62);
     window.scrollTo({ top: y, behavior: 'smooth' });
   }
   if (name === 'today' && !qs('#today-out .card')) renderToday();
@@ -220,17 +234,26 @@ function initFontSize(){
   }catch(e){}
 }
 
-/* ---------- hero ---------- */
-function initHero(){
-  var slides = qsa('.hero-slide'), dots = qsa('.hero-dots button'), i = 0, timer;
-  function go(n){
-    i = (n + slides.length) % slides.length;
-    slides.forEach(function(s, k){ s.classList.toggle('on', k === i); });
-    dots.forEach(function(d, k){ d.classList.toggle('on', k === i); d.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+/* ---------- reaction (소름 돋아요) ---------- */
+function initReaction(){
+  var btn = el('react-btn'), txt = el('react-txt'), note = el('react-note');
+  if (!btn) return;
+  var LS = 'cg_react';
+  var on = false;
+  try { on = localStorage.getItem(LS) === '1'; } catch(e){}
+  function paint(){
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    txt.textContent = on ? '소름 돋았어요' : '이 명식에 소름 돋았어요';
+    note.textContent = on
+      ? '공감을 남겼습니다 — 다음에 열어도 이 명식을 기억해 둘게요'
+      : '아직 공감을 남기지 않으셨어요 — 첫 번째로 눌러 주세요';
   }
-  dots.forEach(function(d, k){ d.addEventListener('click', function(){ go(k); restart(); }); });
-  function restart(){ clearInterval(timer); timer = setInterval(function(){ go(i + 1); }, 6500); }
-  restart();
+  btn.addEventListener('click', function(){
+    on = !on;
+    try { localStorage.setItem(LS, on ? '1' : '0'); } catch(e){}
+    paint();
+  });
+  paint();
 }
 
 /* ============================================================
@@ -480,10 +503,11 @@ function onSubmitSaju(ev){
   var msg = s.lunarNote ? '음력을 양력으로 바꿔 계산했습니다.' : '명식을 열었습니다.';
   renderSaju(s);
   toast(msg);
-  if (window.innerWidth <= 1024){
-    var y = el('saju-live').getBoundingClientRect().top + window.pageYOffset - 100;
+  setTab('saju', false);
+  setTimeout(function(){
+    var y = el('workspace').getBoundingClientRect().top + window.pageYOffset - (window.innerWidth <= 760 ? 64 : 62);
     window.scrollTo({ top: y, behavior: 'smooth' });
-  }
+  }, 40);
   syncOtherPanels(s);
   renderToday();
 }
@@ -994,6 +1018,14 @@ var DOCS = {
     title:'문의하기', sub:'',
     body:'<p>결제·열람 오류, 코드 문의는 아래로 보내 주세요. 확인 후 순차 답변드립니다.</p><p style="font-size:14px;color:var(--gold-lt)">문의 이메일 · <span style="border-bottom:1px dashed rgba(216,178,94,.4)">[문의 이메일]</span></p><p style="font-size:12px;color:var(--muted-2)">※ 시안 단계라 실제 수신 주소는 아직 연결되어 있지 않습니다. 정식 오픈 시 사업자 정보와 함께 표기됩니다.</p>'
   },
+  pricing: {
+    title:'요금 안내', sub:'필요한 것만 골라 담으세요. 결제 즉시 이 화면에서 열립니다.',
+    body:'<h4>정밀 사주 · 19,900원</h4><p>내 명식 1개 · 15쪽 정밀 풀이 · 10년 대운 · 올해·내년 12개월 운세 · 재물운 · 신살·귀인 · PDF 저장.</p>' +
+      '<h4>2인 동반 · 29,800원</h4><p>나 + 지인 1명(1인당 14,900원) · 두 명식 각각 정밀 풀이와 PDF 2부.</p>' +
+      '<h4>VIP 전체 개방 · 39,900원</h4><p>정밀 사주 전부 + 궁합·택일·작명·아이사주·타로 전 메뉴 무제한. 새 명식 추가 결제 없음.</p>' +
+      '<p style="font-size:11.5px;color:var(--muted-2)">오늘의 운세는 누구나 무료입니다. 표시된 가격은 시안 체험용이며 실제 카드 승인·청구는 일어나지 않습니다.</p>' +
+      '<div class="form-actions" style="margin-top:10px"><button class="btn btn-gold btn-sm" data-plan="saju">정밀 사주 열기</button><button class="btn btn-ghost btn-sm" data-plan="vip">VIP 열기</button></div>'
+  },
   code: {
     title:'이용권 코드 등록', sub:'발급받은 코드로 잠금을 해제합니다.',
     body:'<div class="code-row"><input class="ctrl" id="doc-code-input" placeholder="CHEONGI-XXXX-2026" autocomplete="off"><button class="btn btn-gold btn-sm" data-doc-code>등록</button></div>' +
@@ -1116,7 +1148,7 @@ function init(){
   initSegs();
   initTabs();
   initFontSize();
-  initHero();
+  initReaction();
   initFaq();
   initGlobalClicks();
   buildFan();
