@@ -4,58 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07060b">
-<title>천기당 · 정밀 만세력 사주 · 타로 | 天機堂</title>
+<title>천기당 : 운명의 서 · 정밀 만세력 사주 · 타로 | 天機堂</title>
 <meta name="description" content="입춘·24절기 기준 정밀 만세력 사주와 22장 메이저 아르카나 타로. 사주·아이사주·궁합·오늘운세·택일·작명·타로까지 한자리에서. 가입 없이 무료 미리보기.">
-<meta property="og:title" content="천기당 · 정밀 만세력 사주 · 타로">
+<meta property="og:title" content="천기당 : 운명의 서 · 정밀 만세력 사주 · 타로">
 <meta property="og:description" content="운명의 장막 너머, 당신의 명식(命式)이 깨어납니다 — 24절기 정밀 만세력과 22장 타로.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="images/hero1-lg.webp">
+<meta property="og:image" content="images/hero-intro-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/css/main.css?v=23">
-<link rel="stylesheet" href="assets/css/gate.css?v=23">
-<link rel="stylesheet" href="assets/css/film.css?v=23">
-<link rel="preload" as="image" href="images/hero1-lg.webp">
-<link rel="preload" as="image" href="images/hero-ambient-poster.jpg">
-<link rel="preload" as="image" href="images/guide-avatar.webp">
+<link rel="stylesheet" href="assets/css/main.css?v=30">
+<link rel="stylesheet" href="assets/css/gate.css?v=30">
+<link rel="stylesheet" href="assets/css/layout.css?v=30">
+<link rel="preload" as="image" href="images/hero-intro-poster.jpg">
 <link rel="preload" as="video" href="videos/hero-intro.mp4" type="video/mp4">
 </head>
-<body>
+<body class="gate-locked">
 
-<!-- ================= 대문(장막) 오프닝 ================= -->
+<!-- ================= 오프닝 커튼 대문 ================= -->
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="천기당 대문">
-  <div class="gate-veil" aria-hidden="true"></div>
-  <div class="gate-doors" aria-hidden="true">
-    <div class="gate-door left">
-      <span class="gate-studs"></span>
-      <span class="gate-ring"></span>
-    </div>
-    <div class="gate-door right">
-      <span class="gate-studs"></span>
-      <span class="gate-ring"></span>
-    </div>
-  </div>
-  <div class="gate-burst" id="gate-burst" aria-hidden="true"></div>
+  <div class="gate-hall" aria-hidden="true"></div>
+  <div class="gate-curtain left" aria-hidden="true"><i></i></div>
+  <div class="gate-curtain right" aria-hidden="true"><i></i></div>
+  <div class="gate-seam" id="gate-seam" aria-hidden="true"></div>
   <div class="gate-dust" aria-hidden="true"></div>
 
-  <div class="gate-side l" aria-hidden="true">天機不可漏</div>
-  <div class="gate-side r" aria-hidden="true">誠則靈</div>
-
-  <div class="gate-content" id="gate-content">
-    <p class="gate-brand">天機堂 · 천기당 · CHEONGIDANG</p>
-    <div class="gate-seal" aria-hidden="true"><span>天</span><span>機</span><span>堂</span></div>
-    <div class="gate-orn" aria-hidden="true">✦</div>
-    <h1 class="gate-title">운명의 <em>문</em> 앞에서</h1>
-    <p class="gate-sub">문이 열리면 천기당의 안내자가 음성으로 인사를 건넵니다.<br>생년월일시로 여는 정밀 만세력 · 22장 타로.</p>
-    <div class="gate-cta">
-      <button class="gate-btn" id="gate-open" type="button">운명의 문 열기 <span aria-hidden="true">→</span></button>
-      <button class="gate-silent" id="gate-silent" type="button">소리 없이 들어가기</button>
+  <div class="gate-inner" id="gate-content">
+    <div class="gate-seal" aria-hidden="true"><span>天</span></div>
+    <div class="gate-brand">천기당 <em>:</em> 운명의 서</div>
+    <div class="gate-brand-en">CHEONGIDANG · 天機 · 命理 · TAROT</div>
+    <h1 class="gate-title">운명의 장막 너머,<br>당신의 <em>명식(命式)</em>이 깨어납니다</h1>
+    <p class="gate-desc">촛불 아래 정통 명리(命理)와 비전의 타로로<br>짚어내는 한 해의 큰 흐름</p>
+    <div class="gate-master">
+      입춘과 24절기의 절입 시각 위에 명식을 세우고, 겉으로 보이는 여덟 글자가 아니라
+      태어난 계절의 힘과 숨은 글자(지장간)의 세력까지 헤아립니다.
     </div>
+    <button class="gate-btn" id="gate-open" type="button">내 사주 무료로 펼쳐보기</button>
+    <p class="gate-sub2">가입 없이 · 이름 없이 · 30초</p>
+    <p class="gate-count" id="gate-count">오늘의 기운을 세는 중…</p>
+    <div class="gate-foot">입춘·24절기 기준 정밀 만세력 · 22장 타로</div>
   </div>
-
-  <p class="gate-hint" aria-hidden="true">입춘 · 24절기 정밀 만세력</p>
 </div>
 
 <noscript><style>.gate{display:none!important}body{overflow:auto!important}</style></noscript>
@@ -66,301 +55,174 @@
   <div class="ph-sub" id="print-sub"></div>
 </div>
 
-<!-- ================= HEADER ================= -->
-<header class="hdr">
-  <div class="shell hdr-in">
-    <a class="brand" href="#top" aria-label="천기당 홈">
-      <span class="seal" aria-hidden="true"><span>天</span><span>機</span><span>堂</span></span>
-      <span class="brand-txt">
-        <b>천기당</b>
-        <small>CHEONGIDANG · 命理</small>
-      </span>
-    </a>
-    <nav class="nav" role="tablist" aria-label="천기당 메뉴">
-      <button role="tab" data-tab="saju" aria-selected="true"><span class="nk">命</span>사주</button>
-      <button role="tab" data-tab="baby" aria-selected="false"><span class="nk">兒</span>아이사주</button>
-      <button role="tab" data-tab="match" aria-selected="false"><span class="nk">合</span>궁합</button>
-      <button role="tab" data-tab="today" aria-selected="false"><span class="nk">今</span>오늘</button>
-      <button role="tab" data-tab="date" aria-selected="false"><span class="nk">擇</span>택일</button>
-      <button role="tab" data-tab="name" aria-selected="false"><span class="nk">名</span>작명</button>
-      <button role="tab" data-tab="tarot" aria-selected="false"><span class="nk">卜</span>타로</button>
-    </nav>
-    <div class="hdr-tools">
-      <div class="fs-ctrl" role="group" aria-label="본문 글자 크기">
-        <span class="fs-lab">글자</span>
-        <button data-fs="1" aria-pressed="true">보통</button>
-        <button data-fs="1.12" aria-pressed="false">크게</button>
-        <button data-fs="1.24" aria-pressed="false">아주 크게</button>
+<!-- ================= 본문 (중앙 단일 컬럼) ================= -->
+<div class="col" id="top">
+
+  <!-- 히어로 카드 -->
+  <section class="hcard" id="hero-card" aria-label="천기당 안내자">
+    <div class="hcard-media">
+      <video class="hvideo" id="heroVideo" muted playsinline preload="auto"
+             poster="images/hero-intro-poster.jpg"
+             aria-label="천기당 안내자가 환영 인사를 건네는 영상">
+        <source src="videos/hero-intro.mp4" type="video/mp4">
+      </video>
+      <div class="hcard-shade" aria-hidden="true"></div>
+      <div class="hcard-bars" id="hero-bars" aria-hidden="true">
+        <button class="on" type="button" tabindex="-1" aria-label="장면 1"></button>
+        <button type="button" tabindex="-1" aria-label="장면 2"></button>
+        <button type="button" tabindex="-1" aria-label="장면 3"></button>
       </div>
-      <button class="btn btn-gold btn-sm" data-goto="saju">무료로 보기</button>
+      <div class="hcard-badge">• 천기당(天機堂) · 정밀 명리</div>
+      <div class="hcard-caps" id="hf-caps">
+        <p class="hcap on" data-from="0" data-to="3.62">천기당에 오신 것을 환영합니다</p>
+        <p class="hcap" data-from="3.58" data-to="5.58">생년월일시를 넣으시면</p>
+        <p class="hcap" data-from="5.72" data-to="8.10">당신의 명식을 열어 드립니다</p>
+      </div>
+      <button class="hcard-replay" id="hero-replay" type="button" hidden>↺ 다시 듣기</button>
+    </div>
+  </section>
+
+  <!-- 무료 미리보기 입력 카드 -->
+  <section class="quick" id="quick">
+    <span class="q-badge">무료 미리보기</span>
+    <h2 class="q-title">당신의 운명을 열어 보세요</h2>
+    <p class="q-sub">가입 없이 무료 · 이름과 시간은 비워도 됩니다</p>
+
+    <form id="saju-form" autocomplete="off">
+      <div class="q-row2">
+        <label class="q-field" for="s-name">
+          <span>이름 <i>선택</i></span>
+          <input class="ctrl" id="s-name" type="text" maxlength="20" placeholder="예: 이상효">
+        </label>
+        <label class="q-field" for="s-concern">
+          <span>고민 <i>선택</i></span>
+          <input class="ctrl" id="s-concern" type="text" maxlength="60" placeholder="예: 올해 사업을 넓혀도 될까요">
+        </label>
+      </div>
+
+      <div class="seg q-seg" data-seg="cal" role="group" aria-label="달력 종류">
+        <button type="button" data-val="solar" aria-pressed="true">양력</button>
+        <button type="button" data-val="lunar" aria-pressed="false">음력</button>
+        <button type="button" data-val="leap" aria-pressed="false">음력(윤달)</button>
+      </div>
+
+      <div class="q-row3">
+        <select class="ctrl" id="s-year" aria-label="출생 연도"></select>
+        <select class="ctrl" id="s-month" aria-label="출생 월"></select>
+        <select class="ctrl" id="s-day" aria-label="출생 일"></select>
+      </div>
+
+      <div class="seg q-seg" data-seg="gender" role="group" aria-label="성별">
+        <button type="button" data-val="f" aria-pressed="false">여성</button>
+        <button type="button" data-val="m" aria-pressed="true">남성</button>
+      </div>
+
+      <label class="q-time" for="s-hour">
+        <span aria-hidden="true">◷</span>
+        <select class="ctrl" id="s-hour" aria-label="태어난 시간"></select>
+      </label>
+
+      <button class="btn btn-gold q-cta" type="submit">무료로 미리보기</button>
+
+      <p class="q-note">정밀 사주 19,900원 하나로 — 15쪽 풀이 · 10년 대운 · 올해·내년 12개월 신년운세 · 재물운 · 신살 · PDF까지 한 번에</p>
+      <p class="q-note dim">이름·태어난 시간 없이도 바로 나와요. 입력한 사주 정보는 이 브라우저에만 남고 서버로 보내지 않습니다.</p>
+    </form>
+    <label class="check hidden" id="leap-wrap"><input type="checkbox" id="s-leap"> 윤달에 태어났습니다</label>
+  </section>
+
+  <!-- 글자 크기 + 메뉴 탭 -->
+  <div class="barrow">
+    <div class="fs-ctrl" role="group" aria-label="본문 글자 크기 조절">
+      <button type="button" data-fs="1" aria-pressed="true" aria-label="보통 크기">가</button>
+      <button type="button" data-fs="1.12" aria-pressed="false" aria-label="크게">가</button>
+      <button type="button" data-fs="1.24" aria-pressed="false" aria-label="아주 크게">가</button>
     </div>
   </div>
-</header>
 
-<div class="mobile-tabs">
-  <div class="mt-in" role="tablist" aria-label="천기당 메뉴 (모바일)">
-    <button role="tab" data-tab="saju" aria-selected="true"><span class="mk">命</span>사주</button>
-    <button role="tab" data-tab="baby" aria-selected="false"><span class="mk">兒</span>아이사주</button>
-    <button role="tab" data-tab="match" aria-selected="false"><span class="mk">合</span>궁합</button>
-    <button role="tab" data-tab="today" aria-selected="false"><span class="mk">今</span>오늘</button>
-    <button role="tab" data-tab="date" aria-selected="false"><span class="mk">擇</span>택일</button>
-    <button role="tab" data-tab="name" aria-selected="false"><span class="mk">名</span>작명</button>
-    <button role="tab" data-tab="tarot" aria-selected="false"><span class="mk">卜</span>타로</button>
-  </div>
-</div>
+  <nav class="tabs" role="tablist" aria-label="천기당 메뉴">
+    <button role="tab" data-tab="saju" aria-selected="true"><b>사주</b><i>SAJU</i></button>
+    <button role="tab" data-tab="baby" aria-selected="false"><b>아이사주</b><i>BABY</i></button>
+    <button role="tab" data-tab="match" aria-selected="false"><b>궁합</b><i>MATCH</i></button>
+    <button role="tab" data-tab="today" aria-selected="false"><b>오늘</b><i>TODAY</i></button>
+    <button role="tab" data-tab="date" aria-selected="false"><b>택일</b><i>DATE</i></button>
+    <button role="tab" data-tab="name" aria-selected="false"><b>작명</b><i>NAME</i></button>
+    <button role="tab" data-tab="tarot" aria-selected="false"><b>타로</b><i>TAROT</i></button>
+  </nav>
 
-<!-- ================= HERO ================= -->
-<section class="hero has-film" id="top">
-  <div class="hero-stage" aria-hidden="true">
-    <img class="hero-poster" src="images/hero1-lg.webp" alt="">
-    <video class="hero-video" id="hero-ambient" autoplay muted loop playsinline preload="auto"
-           poster="images/hero-ambient-poster.jpg" disablepictureinpicture tabindex="-1" aria-hidden="true">
-      <source src="videos/hero-ambient.mp4" type="video/mp4">
-    </video>
-    <div class="hero-slide on"><img src="images/hero1-lg.webp" alt="" fetchpriority="high"></div>
-    <div class="hero-slide"><img src="images/hero2-lg.webp" alt=""></div>
-    <div class="hero-slide"><img src="images/hero3-lg.webp" alt=""></div>
-  </div>
-  <div class="shell hero-inner">
-    <span class="hero-badge"><i>天</i> 입춘·24절기 정밀 만세력 · 22장 메이저 아르카나</span>
-    <h1>운명의 장막 너머,<br><em class="gold-text">당신의 명식이 깨어납니다</em></h1>
-    <p class="hero-lede">
-      촛불 아래 정통 명리(命理)와 비전의 타로로 짚어내는 한 해의 큰 흐름.
-      겉으로 보이는 여덟 글자가 아니라, 태어난 계절의 힘과 숨은 글자까지 헤아려
-      진짜 내 몸에 작용하는 기운을 읽어 드립니다.
-    </p>
-    <div class="hero-cta">
-      <button class="btn btn-gold" data-goto="saju">무료로 내 사주 보기 <span class="arw">→</span></button>
-      <button class="btn btn-ghost" data-goto="tarot">타로 세 장 뽑기</button>
-    </div>
-    <div class="hero-meta">
-      <span><b>가입 없이</b> · 이름 없이 · 30초</span>
-      <span><b>24절기</b> 절입 시각 기준 월주 계산</span>
-      <span><b>22장</b> 메이저 아르카나</span>
-    </div>
-
-    <figure class="hero-film" id="hero-film">
-      <div class="hf-frame">
-        <div class="hf-box">
-          <video class="hf-video" id="heroVideo" autoplay muted playsinline preload="auto"
-                 poster="images/hero-intro-poster.jpg" aria-label="천기당 대문 인트로 — 안내자 선녀가 정면을 바라보며 직접 건네는 환영 인사">
-            <source src="videos/hero-intro.mp4" type="video/mp4">
-          </video>
-          <img class="hf-still" src="images/hero-intro-poster.jpg" alt="천기당 안내자 선녀가 촛불 신당 앞에서 정면을 바라보는 대문 인트로 장면">
-          <div class="hf-shade" aria-hidden="true"></div>
-          <div class="hf-caps" id="hf-caps" aria-live="polite">
-            <p class="hf-cap on" data-from="0" data-to="3.4">천기당에 오신 것을 환영합니다</p>
-            <p class="hf-cap" data-from="3.4" data-to="5.6">생년월일시를 넣으시면</p>
-            <p class="hf-cap" data-from="5.6" data-to="8.2">당신의 명식을 열어 드립니다</p>
-            <p class="hf-cap brand" data-from="8.2" data-to="9.6">天機堂 · CHEONGIDANG</p>
-          </div>
-          <button type="button" class="hf-bigplay" id="hf-bigplay" aria-label="인트로 영상 재생">
-            <span aria-hidden="true">▶</span>
-          </button>
-        </div>
-      </div>
-      <div class="hf-bar">
-        <button type="button" class="hf-btn" id="hf-toggle" aria-label="인트로 영상 일시정지" aria-pressed="true">
-          <span class="hf-ico-pause" aria-hidden="true"><i></i><i></i></span>
-          <span class="hf-ico-play" aria-hidden="true">▶</span>
-        </button>
-        <div class="hf-progress" aria-hidden="true"><i id="hf-progress"></i></div>
-        <span class="hf-time" id="hf-time">0:00 / 0:09</span>
-        <button type="button" class="hf-btn" id="hf-replay" aria-label="인트로 영상 다시 보기"><span aria-hidden="true">↺</span></button>
-      </div>
-      <figcaption><b>天機堂</b> 대문 인트로 — 안내자의 첫 인사</figcaption>
-    </figure>
-  </div>
-  <div class="hero-side" aria-hidden="true">天機不可漏 · 誠則靈</div>
-  <div class="hero-dots" role="tablist" aria-label="히어로 이미지">
-    <button class="on" aria-label="1번째 장면" aria-selected="true"></button>
-    <button aria-label="2번째 장면" aria-selected="false"></button>
-    <button aria-label="3번째 장면" aria-selected="false"></button>
-  </div>
-</section>
-
-<!-- ================= STRIP ================= -->
-<div class="strip">
-  <div class="shell strip-in">
-    <div class="strip-item"><span class="dot"></span><b>24절기</b> 만세력</div>
-    <div class="strip-item"><span class="dot"></span><b>五氣</b> 오행 정밀 비율</div>
-    <div class="strip-item"><span class="dot"></span><b>十干</b> 십성·신살</div>
-    <div class="strip-item"><span class="dot"></span><b>十年</b> 대운 흐름</div>
-    <div class="strip-item"><span class="dot"></span><b>PDF</b> 리포트 저장</div>
-  </div>
-</div>
-
-<!-- ================= WORKSPACE ================= -->
-<main class="workspace" id="workspace">
-  <div class="shell">
-
+  <!-- 결과 패널 -->
+  <main class="workspace" id="workspace">
     <!-- ===== SAJU ===== -->
     <section class="pane active" id="pane-saju" role="tabpanel" aria-label="사주">
-      <div class="ws-head">
-        <div>
-          <p class="eyebrow">SAJU · 四柱</p>
-          <h2 class="sec-title">명식(命式) 입력</h2>
-          <p class="sec-sub">1940년 ~ 2026년 출생 지원 · 음력 날짜는 존재하는 날만 선택됩니다. 태어난 시간을 모르면 ‘모름’을 그대로 두세요 — 세 기둥으로도 충분히 읽어 드립니다.</p>
+      <div class="stack" id="saju-live">
+        <div class="reading-empty" id="saju-empty">
+          <div class="moon" aria-hidden="true"></div>
+          <strong>아직 명식이 없습니다</strong>
+          <p>위의 <b style="color:var(--gold-lt)">무료 미리보기</b>에 생년월일시를 넣으시면<br>사주팔자와 오행 균형, 일간 성향까지 바로 보여 드립니다.</p>
         </div>
+        <div id="saju-out" class="hidden"></div>
       </div>
-
-      <div class="split" style="margin-top:30px">
-        <!-- 입력 -->
-        <form class="card" id="saju-form" autocomplete="off">
-          <div class="card-head">
-            <h3>생년월일시</h3>
-            <span class="card-num">01 / INPUT</span>
-          </div>
-
-          <div class="form-grid">
-            <div class="field">
-              <label>달력 구분</label>
-              <div class="seg" data-seg="cal">
-                <button type="button" data-val="solar" aria-pressed="true">양력</button>
-                <button type="button" data-val="lunar" aria-pressed="false">음력</button>
-              </div>
-            </div>
-
-            <label class="check hidden" id="leap-wrap">
-              <input type="checkbox" id="s-leap"> 윤달에 태어났습니다
-            </label>
-
-            <div class="row-3">
-              <div class="field">
-                <label for="s-year">출생 연도</label>
-                <select class="ctrl" id="s-year"></select>
-              </div>
-              <div class="field">
-                <label for="s-month">월</label>
-                <select class="ctrl" id="s-month"></select>
-              </div>
-              <div class="field">
-                <label for="s-day">일</label>
-                <select class="ctrl" id="s-day"></select>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="s-hour">태어난 시간 <b>· 12지지</b></label>
-              <select class="ctrl" id="s-hour"></select>
-            </div>
-
-            <div class="field">
-              <label>성별</label>
-              <div class="seg" data-seg="gender">
-                <button type="button" data-val="m" aria-pressed="true">남성</button>
-                <button type="button" data-val="f" aria-pressed="false">여성</button>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="s-name">이름 <b>· 선택</b></label>
-              <input class="ctrl" id="s-name" type="text" maxlength="20" placeholder="예: 이상효 (없으면 비워 두세요)">
-            </div>
-
-            <div class="field">
-              <label for="s-concern">지금 가장 궁금한 것 <b>· 선택</b></label>
-              <textarea class="ctrl" id="s-concern" maxlength="120" placeholder="예: 올해 사업을 넓혀도 될까요 / 이직 시기가 궁금합니다"></textarea>
-            </div>
-
-            <div class="form-actions">
-              <button type="submit" class="btn btn-gold btn-block">내 명식 열기 <span class="arw">→</span></button>
-            </div>
-            <p class="form-note">※ 자시(23:00 이후) 출생은 일주가 다음 날로 계산됩니다(야자시 기준). 유파에 따라 하루 달라 보일 수 있습니다.</p>
-          </div>
-        </form>
-
-        <!-- 무료 결과 -->
-        <div class="stack" id="saju-live">
-          <div class="reading-empty" id="saju-empty">
-            <div class="moon" aria-hidden="true"></div>
-            <strong>아직 명식이 없습니다</strong>
-            <p>생년월일시를 넣으시면 사주팔자와 오행 균형,<br>일간 성향까지 바로 보여 드립니다.</p>
-          </div>
-          <div id="saju-out" class="hidden"></div>
-        </div>
-      </div>
-
-      <!-- 유료 심층 -->
-      <div id="saju-deep" class="hidden" style="margin-top:22px"></div>
+      <div id="saju-deep" class="hidden" style="margin-top:18px"></div>
     </section>
 
     <!-- ===== BABY ===== -->
     <section class="pane" id="pane-baby" role="tabpanel" aria-label="아이사주">
-      <div class="ws-head">
-        <div>
-          <p class="eyebrow">BABY · 兒命</p>
-          <h2 class="sec-title">아이사주 — 타고난 결</h2>
-          <p class="sec-sub">기질과 재능, 학업의 결, 어릴 때 약해지기 쉬운 몸의 자리까지. 엄마·아빠가 그날 쓸 수 있는 말로 풀어 드립니다.</p>
+      <form class="card" id="baby-form" autocomplete="off">
+        <div class="card-head">
+          <h3>아이의 명식</h3>
+          <span class="card-num">兒命 · INPUT</span>
         </div>
-      </div>
-
-      <div class="split" style="margin-top:30px">
-        <form class="card" id="baby-form" autocomplete="off">
-          <div class="card-head">
-            <h3>아이 명식</h3>
-            <span class="card-num">02 / CHILD</span>
+        <div class="form-grid">
+          <div class="field">
+            <label>달력 구분</label>
+            <div class="seg" data-seg="bcal">
+              <button type="button" data-val="solar" aria-pressed="true">양력</button>
+              <button type="button" data-val="lunar" aria-pressed="false">음력</button>
+            </div>
           </div>
-          <div class="form-grid">
-            <div class="field">
-              <label>달력 구분</label>
-              <div class="seg" data-seg="bcal">
-                <button type="button" data-val="solar" aria-pressed="true">양력</button>
-                <button type="button" data-val="lunar" aria-pressed="false">음력</button>
-              </div>
-            </div>
-            <div class="row-3">
-              <div class="field"><label for="b-year">출생 연도</label><select class="ctrl" id="b-year"></select></div>
-              <div class="field"><label for="b-month">월</label><select class="ctrl" id="b-month"></select></div>
-              <div class="field"><label for="b-day">일</label><select class="ctrl" id="b-day"></select></div>
-            </div>
-            <div class="field">
-              <label for="b-hour">태어난 시간</label>
-              <select class="ctrl" id="b-hour"></select>
-            </div>
-            <div class="field">
-              <label>성별</label>
-              <div class="seg" data-seg="bgender">
-                <button type="button" data-val="m" aria-pressed="true">남아</button>
-                <button type="button" data-val="f" aria-pressed="false">여아</button>
-              </div>
-            </div>
-            <div class="field">
-              <label for="b-name">아이 이름 <b>· 선택</b></label>
-              <input class="ctrl" id="b-name" type="text" maxlength="20" placeholder="예: 서우 / 태명이어도 좋아요">
-            </div>
-            <div class="form-actions">
-              <button type="submit" class="btn btn-gold btn-block">아이 결 보기 <span class="arw">→</span></button>
-            </div>
-            <p class="form-note">출산 예정일로도 명식을 세울 수 있습니다. 실제 출생 후 시간을 넣으면 시주까지 다시 계산됩니다.</p>
+          <div class="row-3">
+            <div class="field"><label for="b-year">출생 연도</label><select class="ctrl" id="b-year"></select></div>
+            <div class="field"><label for="b-month">월</label><select class="ctrl" id="b-month"></select></div>
+            <div class="field"><label for="b-day">일</label><select class="ctrl" id="b-day"></select></div>
           </div>
-        </form>
-        <div class="stack" id="baby-live">
-          <div class="reading-empty" id="baby-empty">
-            <div class="moon" aria-hidden="true"></div>
-            <strong>아이의 명식을 넣어 주세요</strong>
-            <p>기질·적성·학업운을 세 갈래로 나누어<br>부모님이 바로 쓸 수 있는 말로 드립니다.</p>
+          <div class="field">
+            <label for="b-hour">태어난 시간</label>
+            <select class="ctrl" id="b-hour"></select>
           </div>
-          <div id="baby-out" class="hidden"></div>
+          <div class="field">
+            <label>성별</label>
+            <div class="seg" data-seg="bgender">
+              <button type="button" data-val="m" aria-pressed="true">남아</button>
+              <button type="button" data-val="f" aria-pressed="false">여아</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="b-name">아이 이름 <b>· 선택</b></label>
+            <input class="ctrl" id="b-name" type="text" maxlength="20" placeholder="예: 서우 / 태명이어도 좋아요">
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-gold btn-block">아이 결 보기 <span class="arw">→</span></button>
+          </div>
+          <p class="form-note">기질과 재능, 학업의 결, 어릴 때 약해지기 쉬운 몸의 자리까지 — 부모가 그날 쓸 수 있는 말로 풀어 드립니다.</p>
         </div>
+      </form>
+      <div class="stack" id="baby-live" style="margin-top:18px">
+        <div class="reading-empty" id="baby-empty">
+          <div class="moon" aria-hidden="true"></div>
+          <strong>아이의 명식을 넣어 주세요</strong>
+          <p>기질·적성·학업운을 세 갈래로 나누어<br>부모님이 바로 쓸 수 있는 말로 드립니다.</p>
+        </div>
+        <div id="baby-out" class="hidden"></div>
       </div>
     </section>
 
     <!-- ===== MATCH ===== -->
     <section class="pane" id="pane-match" role="tabpanel" aria-label="궁합">
-      <div class="ws-head">
-        <div>
-          <p class="eyebrow">MATCH · 合</p>
-          <h2 class="sec-title">두 사람의 여덟 글자</h2>
-          <p class="sec-sub">오행이 서로를 살려주는지, 부딪힐 때 어떻게 풀어야 하는지 정밀 만세력으로 맞춰 봅니다. 이름을 비워 두면 ‘본인 · 상대’로 표기합니다.</p>
-        </div>
-      </div>
-
-      <form class="card" id="match-form" style="margin-top:30px" autocomplete="off">
+      <form class="card" id="match-form" autocomplete="off">
         <div class="card-head">
-          <h3>두 사람 명식 입력</h3>
-          <span class="card-num">03 / TWO</span>
+          <h3>두 사람의 명식</h3>
+          <span class="card-num">合 · TWO</span>
         </div>
+        <p class="form-note" style="margin-bottom:16px">오행이 서로를 살려주는지, 부딪힐 때 어떻게 풀어야 하는지 정밀 만세력으로 맞춰 봅니다.</p>
         <div class="two-col">
           <div class="form-grid">
             <p class="eyebrow" style="font-size:10px">PERSON A · 본인</p>
@@ -398,318 +260,214 @@
           </div>
         </div>
         <div class="form-actions" style="margin-top:20px">
-          <button type="submit" class="btn btn-gold">궁합 보기 <span class="arw">→</span></button>
+          <button type="submit" class="btn btn-gold btn-block">궁합 보기 <span class="arw">→</span></button>
         </div>
       </form>
-
-      <div id="match-out" style="margin-top:22px"></div>
+      <div id="match-out" style="margin-top:18px"></div>
     </section>
 
     <!-- ===== TODAY ===== -->
     <section class="pane" id="pane-today" role="tabpanel" aria-label="오늘의 운세">
-      <div class="ws-head">
-        <div>
-          <p class="eyebrow">TODAY · 今日</p>
-          <h2 class="sec-title">오늘의 일진</h2>
-          <p class="sec-sub">오늘은 밀어붙일 날인지, 쉬어갈 날인지. 오늘의 일진을 내 사주와 겹쳐 점수와 재물·대인·건강, 잡아야 할 시간과 피할 시간을 짚어 드립니다. 오늘의 운세는 누구나 무료입니다.</p>
-        </div>
-      </div>
-      <div id="today-out" style="margin-top:30px"></div>
+      <div id="today-out"></div>
     </section>
 
     <!-- ===== DATE ===== -->
     <section class="pane" id="pane-date" role="tabpanel" aria-label="택일">
-      <div class="ws-head">
-        <div>
-          <p class="eyebrow">DATE · 擇日</p>
-          <h2 class="sec-title">이사·개업·계약, 언제가 좋을까요</h2>
-          <p class="sec-sub">중요한 날을 내 사주와 대조해, 길한 날 다섯 곳과 피할 날을 이유와 함께 골라 드립니다. 사주 탭에서 입력한 생년월일시를 그대로 이어받습니다.</p>
+      <form class="card" id="date-form" autocomplete="off">
+        <div class="card-head">
+          <h3>어떤 날인가요</h3>
+          <span class="card-num">擇日 · CHOOSE</span>
         </div>
-      </div>
-
-      <div class="split" style="margin-top:30px">
-        <form class="card" id="date-form" autocomplete="off">
-          <div class="card-head">
-            <h3>어떤 날인가요</h3>
-            <span class="card-num">05 / CHOOSE</span>
-          </div>
-          <div class="form-grid">
-            <div class="field">
-              <label>일의 성격</label>
-              <div class="seg" data-seg="event">
-                <button type="button" data-val="move" aria-pressed="true">이사</button>
-                <button type="button" data-val="open" aria-pressed="false">개업</button>
-                <button type="button" data-val="contract" aria-pressed="false">계약</button>
-                <button type="button" data-val="wedding" aria-pressed="false">혼례</button>
-              </div>
-            </div>
-            <div class="field">
-              <label for="d-month">살펴볼 달</label>
-              <select class="ctrl" id="d-month"></select>
-            </div>
-            <div class="field">
-              <label>내 명식</label>
-              <p class="form-note" id="date-who">아직 없습니다 — 사주 탭에서 먼저 입력해 주세요. 지금은 일반 길일 기준으로 보여 드립니다.</p>
-            </div>
-            <div class="form-actions">
-              <button type="submit" class="btn btn-gold btn-block">길일 찾기 <span class="arw">→</span></button>
+        <div class="form-grid">
+          <div class="field">
+            <label>일의 성격</label>
+            <div class="seg" data-seg="event">
+              <button type="button" data-val="move" aria-pressed="true">이사</button>
+              <button type="button" data-val="open" aria-pressed="false">개업</button>
+              <button type="button" data-val="contract" aria-pressed="false">계약</button>
+              <button type="button" data-val="wedding" aria-pressed="false">혼례</button>
             </div>
           </div>
-        </form>
-        <div class="stack" id="date-out">
-          <div class="reading-empty">
-            <div class="moon" aria-hidden="true"></div>
-            <strong>날의 성격을 골라 주세요</strong>
-            <p>내 사주와 대조해 길한 날과 피할 날을<br>이유까지 함께 골라 드립니다.</p>
+          <div class="field">
+            <label for="d-month">살펴볼 달</label>
+            <select class="ctrl" id="d-month"></select>
           </div>
+          <div class="field">
+            <label>내 명식</label>
+            <p class="form-note" id="date-who">아직 없습니다 — 위의 무료 미리보기에서 먼저 입력해 주세요. 지금은 일반 길일 기준으로 보여 드립니다.</p>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-gold btn-block">길일 찾기 <span class="arw">→</span></button>
+          </div>
+        </div>
+      </form>
+      <div class="stack" id="date-out" style="margin-top:18px">
+        <div class="reading-empty">
+          <div class="moon" aria-hidden="true"></div>
+          <strong>날의 성격을 골라 주세요</strong>
+          <p>내 사주와 대조해 길한 날과 피할 날을<br>이유까지 함께 골라 드립니다.</p>
         </div>
       </div>
     </section>
 
     <!-- ===== NAME ===== -->
     <section class="pane" id="pane-name" role="tabpanel" aria-label="작명">
-      <div class="ws-head">
-        <div>
-          <p class="eyebrow">NAME · 名</p>
-          <h2 class="sec-title">이름이 사주를 채우는 마지막 한 칸</h2>
-          <p class="sec-sub">지금 쓰는 이름이 사주와 어긋나는지 발음오행과 한자 81수리로 진단하고, 사주에 약이 되는 이름 다섯을 골라 드립니다.</p>
+      <form class="card" id="name-form" autocomplete="off">
+        <div class="card-head">
+          <h3>이름 입력</h3>
+          <span class="card-num">名 · NAME</span>
         </div>
-      </div>
-
-      <div class="split" style="margin-top:30px">
-        <form class="card" id="name-form" autocomplete="off">
-          <div class="card-head">
-            <h3>이름 입력</h3>
-            <span class="card-num">06 / NAME</span>
+        <div class="form-grid">
+          <div class="field">
+            <label for="n-surname">성씨 <b>· 한 글자</b></label>
+            <select class="ctrl" id="n-surname"></select>
           </div>
-          <div class="form-grid">
-            <div class="field">
-              <label for="n-surname">성씨 <b>· 한 글자</b></label>
-              <select class="ctrl" id="n-surname"></select>
-            </div>
-            <div class="field">
-              <label for="n-given">현재 이름 <b>· 한글 2~3자</b></label>
-              <input class="ctrl" id="n-given" type="text" maxlength="4" placeholder="예: 상효">
-            </div>
-            <div class="field">
-              <label>성별</label>
-              <div class="seg" data-seg="ngender">
-                <button type="button" data-val="m" aria-pressed="true">남성</button>
-                <button type="button" data-val="f" aria-pressed="false">여성</button>
-              </div>
-            </div>
-            <div class="form-actions">
-              <button type="submit" class="btn btn-gold btn-block">이름 진단 <span class="arw">→</span></button>
-            </div>
-            <p class="form-note">사주 탭에서 입력한 생년월일·시간·성별을 그대로 이어받습니다. 이름을 비워 두면 개명 후보 5선만 보여 드립니다.</p>
+          <div class="field">
+            <label for="n-given">현재 이름 <b>· 한글 2~3자</b></label>
+            <input class="ctrl" id="n-given" type="text" maxlength="4" placeholder="예: 상효">
           </div>
-        </form>
-        <div class="stack" id="name-out">
-          <div class="reading-empty">
-            <div class="moon" aria-hidden="true"></div>
-            <strong>성씨와 이름을 넣어 주세요</strong>
-            <p>부족한 오행을 채우는 한자와<br>발음오행·수리를 함께 봐 드립니다.</p>
+          <div class="field">
+            <label>성별</label>
+            <div class="seg" data-seg="ngender">
+              <button type="button" data-val="m" aria-pressed="true">남성</button>
+              <button type="button" data-val="f" aria-pressed="false">여성</button>
+            </div>
           </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-gold btn-block">이름 진단 <span class="arw">→</span></button>
+          </div>
+          <p class="form-note">사주에 부족한 오행을 발음오행과 한자 81수리로 진단하고, 약이 되는 이름 다섯을 골라 드립니다.</p>
+        </div>
+      </form>
+      <div class="stack" id="name-out" style="margin-top:18px">
+        <div class="reading-empty">
+          <div class="moon" aria-hidden="true"></div>
+          <strong>성씨와 이름을 넣어 주세요</strong>
+          <p>부족한 오행을 채우는 한자와<br>발음오행·수리를 함께 봐 드립니다.</p>
         </div>
       </div>
     </section>
 
     <!-- ===== TAROT ===== -->
     <section class="pane" id="pane-tarot" role="tabpanel" aria-label="타로">
-      <div class="ws-head">
-        <div>
-          <p class="eyebrow">TAROT · 卜</p>
-          <h2 class="sec-title">세 장의 카드</h2>
-          <p class="sec-sub">22장 메이저 아르카나에서 과거·현재·조언 세 장을 직접 뽑습니다. 지금 가장 궁금한 주제를 고른 뒤 카드를 눌러 주세요.</p>
+      <div class="card" style="padding:22px 18px">
+        <div class="card-head" style="margin-bottom:10px">
+          <h3>3 CARD SPREAD</h3>
+          <span class="card-num">卜 · DRAW</span>
+        </div>
+        <p class="form-note" style="margin-bottom:14px">22장 메이저 아르카나에서 과거·현재·조언 세 장을 직접 뽑습니다. 지금 가장 궁금한 주제를 고른 뒤 카드를 눌러 주세요.</p>
+        <div class="theme-chips" role="group" aria-label="타로 주제">
+          <button data-theme="love" aria-pressed="false">연애 · 인연</button>
+          <button data-theme="money" aria-pressed="true">재물 · 사업</button>
+          <button data-theme="work" aria-pressed="false">직장 · 진로</button>
+          <button data-theme="today" aria-pressed="false">오늘 하루</button>
+        </div>
+        <div class="deck-area">
+          <div class="fan" id="fan" role="group" aria-label="타로 카드 22장"></div>
+        </div>
+        <div class="slots" id="slots">
+          <div class="slot"><span class="sl-lab">PAST</span><span class="sl-hint">과거</span></div>
+          <div class="slot"><span class="sl-lab">PRESENT</span><span class="sl-hint">현재</span></div>
+          <div class="slot"><span class="sl-lab">ADVICE</span><span class="sl-hint">조언</span></div>
+        </div>
+        <div class="deck-tools">
+          <button class="btn btn-quiet btn-sm" id="tarot-reset" type="button">다시 뽑기</button>
+          <span class="form-note" id="deck-hint" style="align-self:center">카드를 세 장 골라 주세요 (0 / 3)</span>
         </div>
       </div>
-
-      <div class="tarot-wrap" style="margin-top:30px">
-        <div class="card" style="padding:26px 22px">
-          <div class="card-head" style="margin-bottom:10px">
-            <h3>3 CARD SPREAD</h3>
-            <span class="card-num">07 / DRAW</span>
-          </div>
-          <div class="theme-chips" role="group" aria-label="타로 주제">
-            <button data-theme="love" aria-pressed="false">연애 · 인연</button>
-            <button data-theme="money" aria-pressed="true">재물 · 사업</button>
-            <button data-theme="work" aria-pressed="false">직장 · 진로</button>
-            <button data-theme="today" aria-pressed="false">오늘 하루</button>
-          </div>
-          <div class="deck-area">
-            <div class="fan" id="fan" role="group" aria-label="타로 카드 22장"></div>
-          </div>
-          <div class="slots" id="slots">
-            <div class="slot"><span class="sl-lab">PAST</span><span class="sl-hint">과거</span></div>
-            <div class="slot"><span class="sl-lab">PRESENT</span><span class="sl-hint">현재</span></div>
-            <div class="slot"><span class="sl-lab">ADVICE</span><span class="sl-hint">조언</span></div>
-          </div>
-          <div class="deck-tools">
-            <button class="btn btn-quiet btn-sm" id="tarot-reset">다시 뽑기</button>
-            <span class="form-note" id="deck-hint" style="align-self:center">카드를 세 장 골라 주세요 (0 / 3)</span>
-          </div>
+      <div class="card" id="tarot-panel" style="margin-top:16px">
+        <div class="card-head"><h3>해석</h3><span class="card-num">READING</span></div>
+        <div class="reading-empty" style="min-height:240px" id="tarot-empty">
+          <div class="moon" aria-hidden="true"></div>
+          <strong>카드가 기다리고 있습니다</strong>
+          <p>세 장을 고르면 과거·현재·조언 순서로<br>읽어 드립니다.</p>
         </div>
-        <div class="card" id="tarot-panel">
-          <div class="card-head"><h3>해석</h3><span class="card-num">READING</span></div>
-          <div class="reading-empty" style="min-height:300px" id="tarot-empty">
-            <div class="moon" aria-hidden="true"></div>
-            <strong>카드가 기다리고 있습니다</strong>
-            <p>세 장을 고르면 과거·현재·조언 순서로<br>읽어 드립니다.</p>
-          </div>
-          <div id="tarot-read" class="tarot-read hidden"></div>
-        </div>
+        <div id="tarot-read" class="tarot-read hidden"></div>
       </div>
     </section>
+  </main>
 
+  <!-- 소름 돋아요 -->
+  <div class="reaction">
+    <button type="button" class="react-btn" id="react-btn" aria-pressed="false">
+      <span class="fire" aria-hidden="true">🔥</span>
+      <span class="react-txt" id="react-txt">이 명식에 소름 돋았어요</span>
+    </button>
+    <p class="react-note" id="react-note">아직 공감을 남기지 않으셨어요 — 첫 번째로 눌러 주세요</p>
   </div>
-</main>
 
-<!-- ================= PRICING ================= -->
-<section class="pricing" id="premium">
-  <div class="shell">
-    <p class="eyebrow center">PREMIUM</p>
-    <h2 class="sec-title" style="text-align:center">필요한 것만 골라 담으세요</h2>
-    <p class="sec-sub" style="margin:0 auto;text-align:center">결제 즉시 이 화면에서 열립니다. 15쪽 정밀 풀이 · 10년 대운 · 2026~2027 12개월 운세 · 재물운 · 신살 · PDF까지.</p>
-
-    <div class="plans">
-      <!-- ① 정밀 사주 -->
-      <div class="plan featured">
-        <span class="p-flag">가장 많이 선택</span>
-        <h3>정밀 사주 <span style="font-size:12px;color:var(--muted-2)">1인</span></h3>
-        <p class="p-desc">내 사주 하나를 끝까지. 15쪽 정밀 풀이와 PDF 저장.</p>
-        <div class="p-price"><b>19,900</b><span>원</span></div>
-        <p class="p-sub">1회 결제 · 내 명식 1개</p>
-        <ul>
-          <li><b>15쪽 정밀 풀이</b> — 기질·재물·인연·직장</li>
-          <li><b>10년 대운</b> 타임라인</li>
-          <li><b>2026~2027 12개월</b> 신년운세(잡을 달·피할 달)</li>
-          <li>정밀 <b>재물운</b> — 돈의 그릇·새는 구멍</li>
-          <li><b>신살·귀인</b> · 외모·점 처방</li>
-          <li><b>PDF</b> 저장·인쇄</li>
-        </ul>
-        <button class="btn btn-gold btn-block" data-plan="saju">정밀 사주 열기</button>
-      </div>
-
-      <!-- ② 2인 동반 -->
-      <div class="plan">
-        <h3>2인 동반 <span style="font-size:12px;color:var(--muted-2)">나 + 1인</span></h3>
-        <p class="p-desc">서로 다른 명식 두 개를 각각 정밀 사주와 똑같이. 다른 사람 사주는 이 상품으로만 열립니다.</p>
-        <div class="p-price"><b>29,800</b><span>원</span></div>
-        <p class="p-sub">1인당 14,900원 · 2명</p>
-        <ul>
-          <li>내 명식 + <b>지인 1명</b> 각각 15쪽 풀이</li>
-          <li>두 사람 <b>10년 대운</b> · 12개월 운세</li>
-          <li>각자의 <b>재물운·신살</b></li>
-          <li>두 명식 각각 <b>PDF</b> 2부 저장</li>
-        </ul>
-        <button class="btn btn-ghost btn-block" data-plan="two">2인 동반 열기</button>
-      </div>
-
-      <!-- ③ VIP -->
-      <div class="plan">
-        <h3>VIP 전체 개방</h3>
-        <p class="p-desc">사이트 전체를 무제한으로. 새 명식도 계속 열립니다.</p>
-        <div class="p-price"><b>39,900</b><span>원</span></div>
-        <p class="p-sub">1회 결제 · 전 메뉴 무제한</p>
-        <ul>
-          <li>위 정밀 사주 <b>전부 포함</b></li>
-          <li><b>궁합 · 택일 · 작명 · 아이사주</b> 무제한</li>
-          <li><b>타로</b> 주제별 심층 해석</li>
-          <li><b>개운 배경화면</b> 5종(목·화·토·금·수)</li>
-          <li>새 명식 추가 결제 없음</li>
-        </ul>
-        <button class="btn btn-ghost btn-block" data-plan="vip">VIP 열기</button>
-      </div>
-    </div>
-
-    <p class="plan-note">
-      <span>🔒</span>
-      <span>표시된 가격은 <b style="color:var(--gold-lt)">시안 체험용</b>입니다. 실제 결제(PG)는 연동 준비 중이며, 이 페이지에서는 <b style="color:var(--gold-lt)">테스트 결제</b>로 모든 유료 결과를 그대로 열어 볼 수 있습니다. 결제·환불 규정은 아래 환불안내를 확인해 주세요.</span>
-    </p>
-  </div>
-</section>
-
-<!-- ================= FAQ ================= -->
-<section class="faq">
-  <div class="shell">
-    <p class="eyebrow">Q &amp; A</p>
-    <h2 class="sec-title">자주 묻는 질문</h2>
-    <p class="sec-sub">결제하시기 전에 가장 많이 물으시는 여섯 가지만 짧게 답해 둘게요.</p>
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <h2 class="faq-title">💬 자주 묻는 질문</h2>
+    <p class="faq-en">Q &amp; A</p>
+    <p class="faq-sub">결제하시기 전에 가장 많이 물으시는 여섯 가지만 짧게 답해 둘게요.</p>
 
     <div class="faq-list">
       <div class="faq-item">
-        <button class="faq-q"><span class="qq"><i>Q1</i>19,900원을 내면 어디까지 보나요? 2인·VIP와 무엇이 다른가요?</span><span class="ic"></span></button>
-        <div class="faq-a"><p>① 정밀 사주 19,900원 — 내 사주 1인: 기질·재물·인연·직장 풀이 15쪽에 10년 대운, 2026·2027 12개월 신년운세(잡을 달·피할 달), 정밀 재물운(돈의 그릇·새는 구멍), 신살·귀인, PDF 저장까지 한 번에 열립니다. ② 2인 동반 29,800원 — 나 + 지인 1명(1인당 14,900원): 서로 다른 명식 두 개를 각각 ①과 똑같이(15쪽 풀이·10년 대운·12개월 운세·재물운 포함) 열어 드립니다. ③ VIP 39,900원 — 사이트 전체 개방: 정밀 사주에 더해 궁합·택일·타로·아이사주·작명·개운 배경화면까지 전 메뉴가 무제한으로 열립니다. (오늘의 운세는 누구나 무료입니다.)</p></div>
+        <button class="faq-q" type="button"><span class="qq"><i>Q1</i>19,900원을 내면 어디까지 보나요? 2인·VIP와 무엇이 다른가요?</span><span class="ic"></span></button>
+        <div class="faq-a"><p>① 정밀 사주 19,900원 — 내 사주 1인: 기질·재물·인연·직장 풀이 15쪽에 10년 대운, 2026·2027 12개월 신년운세(잡을 달·피할 달), 정밀 재물운(돈의 그릇·새는 구멍), 신살·귀인, PDF 저장까지 한 번에 열립니다. ② 2인 동반 29,800원 — 나 + 지인 1명(1인당 14,900원): 서로 다른 명식 두 개를 각각 ①과 똑같이 열어 드립니다. ③ VIP 39,900원 — 사이트 전체 개방: 정밀 사주에 더해 궁합·택일·타로·아이사주·작명까지 전 메뉴가 무제한으로 열립니다. (오늘의 운세는 누구나 무료입니다.)</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q"><span class="qq"><i>Q2</i>다른 사주 사이트와 오행 기운이 다르게 나와요!</span><span class="ic"></span></button>
+        <button class="faq-q" type="button"><span class="qq"><i>Q2</i>다른 사주 사이트와 오행 기운이 다르게 나와요!</span><span class="ic"></span></button>
         <div class="faq-a"><p>다른 곳은 겉에 보이는 8글자 개수만 단순하게 세는 경우가 많습니다. 천기당은 24절기(절입 시각)를 기준으로 월주를 세우고, 단순 개수가 아니라 태어난 달(계절)의 힘과 숨은 글자(지장간)의 세력까지 함께 따집니다. 그래서 같은 생일이라도 불·물의 비중이 다르게 보일 수 있습니다.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q"><span class="qq"><i>Q3</i>태어난 시간을 모르는데 사주가 정확하게 나올까요?</span><span class="ic"></span></button>
+        <button class="faq-q" type="button"><span class="qq"><i>Q3</i>태어난 시간을 모르는데 사주가 정확하게 나올까요?</span><span class="ic"></span></button>
         <div class="faq-a"><p>태어난 날(일주)과 월·년 여섯 글자만으로도 타고난 성향과 한 해 큰 흐름의 큰 부분은 읽어낼 수 있습니다. 시간을 모르실 땐 ‘모름’을 선택하시면 시주를 비우고, 확정된 여섯 글자 중심으로 무리한 추측 없이 풀어 드립니다.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q"><span class="qq"><i>Q4</i>음력·양력이 헷갈리거나 윤달에 태어났으면 어떻게 하나요?</span><span class="ic"></span></button>
+        <button class="faq-q" type="button"><span class="qq"><i>Q4</i>음력·양력이 헷갈리거나 윤달에 태어났으면 어떻게 하나요?</span><span class="ic"></span></button>
         <div class="faq-a"><p>입력 단계에서 양력/음력(윤달 포함)을 고르시면 음양력 변환이 자동으로 적용돼 정확한 일주를 찾아 드립니다. 헷갈리셔도 태어난 날 그대로 고르시면 됩니다. 변환은 1935~2050년 범위에서 지원됩니다.</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q"><span class="qq"><i>Q5</i>결제 후 결과는 어떻게 보고, 다시 볼 수 있나요?</span><span class="ic"></span></button>
+        <button class="faq-q" type="button"><span class="qq"><i>Q5</i>결제 후 결과는 어떻게 보고, 다시 볼 수 있나요?</span><span class="ic"></span></button>
         <div class="faq-a"><p>결제가 끝나면 이 화면에서 잠금이 바로 풀립니다. PDF 저장·인쇄 버튼으로 한 권처럼 받으실 수 있고, 브라우저를 닫아도 같은 기기에서는 결제 상태가 유지됩니다. (시안에서는 이용권 코드로도 열 수 있습니다.)</p></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q"><span class="qq"><i>Q6</i>밤 11시(자시)에 태어났는데 일주가 어떻게 되나요?</span><span class="ic"></span></button>
+        <button class="faq-q" type="button"><span class="qq"><i>Q6</i>밤 11시(자시)에 태어났는데 일주가 어떻게 되나요?</span><span class="ic"></span></button>
         <div class="faq-a"><p>본 서비스는 자시(23:00~23:59)를 다음 날 일주로 보는 야자시 단일 규칙을 적용합니다. 유파에 따라 조자시·야자시를 나누는 곳도 있지만, 여기서는 한 가지 기준으로만 계산하니 같은 생일이라도 다른 사이트와 일주가 하루 달라 보일 수 있습니다.</p></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ================= FOOTER ================= -->
-<footer class="ftr">
-  <div class="shell">
-    <div class="ftr-top">
-      <div class="ftr-brand">
-        <a class="brand" href="#top">
-          <span class="seal" aria-hidden="true"><span>天</span><span>機</span><span>堂</span></span>
-          <span class="brand-txt"><b>천기당</b><small>CHEONGIDANG · 命理</small></span>
-        </a>
-        <p>입춘 기준 연주 · 24절기 월주 · 정밀 만세력과 22장 메이저 아르카나로 한 사람의 명(命)을 깊이 읽습니다. 본 풀이는 전통 명리학에 기반한 참고 정보이며, 의학적 진단·투자 판단을 대체하지 않습니다.</p>
-      </div>
-      <div class="ftr-cols">
-        <div class="ftr-col">
-          <h5>MENU</h5>
-          <button data-goto="saju">정밀 사주</button>
-          <button data-goto="baby">아이사주</button>
-          <button data-goto="match">궁합</button>
-          <button data-goto="today">오늘의 운세</button>
-          <button data-goto="date">택일</button>
-          <button data-goto="name">작명</button>
-          <button data-goto="tarot">타로</button>
-        </div>
-        <div class="ftr-col">
-          <h5>POLICY</h5>
-          <button data-doc="terms">이용약관</button>
-          <button data-doc="privacy">개인정보처리방침</button>
-          <button data-doc="refund">환불안내</button>
-          <button data-doc="disclaimer">풀이 유의사항</button>
-        </div>
-        <div class="ftr-col">
-          <h5>CONTACT</h5>
-          <button data-doc="contact">문의하기</button>
-          <button data-doc="code">이용권 코드 등록</button>
-        </div>
-      </div>
+  <!-- 도움말 -->
+  <section class="help">
+    <div class="help-in">
+      <span class="help-mark" aria-hidden="true">問</span>
+      <h2>혹시 문제가 생겼나요?</h2>
+      <p>결제했는데 열리지 않거나 오류가 났다면 알려 주세요.</p>
+      <button class="btn btn-gold btn-sm" type="button" data-doc="contact">문의하기</button>
     </div>
+  </section>
 
-    <div class="ftr-biz">
-      <b>천기당 (시안)</b> · 대표 <span class="ph">[대표자명]</span> · 사업자등록번호 <span class="ph">[사업자번호]</span> · 통신판매업신고 <span class="ph">신고 전</span><br>
+  <!-- 푸터 -->
+  <footer class="ftr">
+    <div class="ftr-brand">
+      <span class="seal" aria-hidden="true"><span>天</span><span>機</span><span>堂</span></span>
+      <span class="ftr-brand-txt"><b>천기당 : 운명의 서</b><small>CHEONGIDANG · 天機 命理</small></span>
+    </div>
+    <nav class="ftr-nav" aria-label="이용 안내">
+      <button type="button" data-doc="terms">이용약관</button>
+      <button type="button" data-doc="privacy">개인정보처리방침</button>
+      <button type="button" data-doc="refund">환불 안내</button>
+      <button type="button" data-doc="pricing">요금 안내</button>
+      <button type="button" data-doc="disclaimer">풀이 유의사항</button>
+      <button type="button" data-doc="code">이용권 코드</button>
+    </nav>
+    <p class="ftr-line">입춘 기준 연주 · 24절기 월주 · 정밀 만세력과 22장 메이저 아르카나로 한 사람의 명(命)을 깊이 읽습니다. 본 풀이는 전통 명리학에 기반한 참고 정보이며, 의학적 진단·투자 판단을 대체하지 않습니다.</p>
+    <p class="ftr-line dim"><b>천기당 (시안)</b> · 대표 <span class="ph">[대표자명]</span> · 사업자등록번호 <span class="ph">[사업자번호]</span> · 통신판매업신고 <span class="ph">신고 전</span><br>
       주소 <span class="ph">[사업장 주소]</span> · 문의 <span class="ph">[문의 이메일]</span><br>
-      <span style="color:rgba(246,241,230,.35)">※ 이 페이지는 제작 시안입니다. 실제 판매 전 사업자 정보·통신판매업 신고번호가 표기됩니다. 표시된 신고번호는 아직 없습니다.</span>
-      <div style="margin-top:10px">© 2026 천기당 · 天機堂. 시안 v2.</div>
-    </div>
-  </div>
-</footer>
+      ※ 이 페이지는 제작 시안입니다. 실제 판매 전 사업자 정보·통신판매업 신고번호가 표기됩니다.</p>
+    <p class="ftr-copy">© 2026 천기당 · 天機堂</p>
+  </footer>
+</div>
+
+<!-- ================= 플로팅 사운드 ================= -->
+<button type="button" class="sound-btn" id="bgm-btn" aria-pressed="true" aria-label="몽환 사운드 켜기 또는 끄기">
+  <span class="snd-ic" aria-hidden="true">♪</span>
+  <span class="snd-label">몽환 사운드</span>
+  <span class="snd-state" id="bgm-state">ON</span>
+</button>
 
 <!-- ================= MODALS ================= -->
 <div class="modal-root" id="modal-pay" role="dialog" aria-modal="true" aria-label="결제">
@@ -745,40 +503,11 @@
   </div>
 </div>
 
-<!-- ================= 안내 캐릭터 위젯 ================= -->
-<aside class="guide" id="guide" aria-label="천기당 안내자">
-  <div class="guide-bubble">
-    <div class="guide-eyebrow"><span>天機</span><i>천기당 안내</i></div>
-    <p class="guide-txt" id="guide-text">천기당에 오신 것을 환영합니다. 생년월일시를 넣으시면, 당신의 명식을 열어 드립니다.</p>
-    <div class="guide-actions">
-      <button type="button" id="guide-replay">다시 듣기</button>
-      <button type="button" id="guide-mute" aria-pressed="true"><span>소리 켜짐</span></button>
-      <button type="button" class="guide-collapse" id="guide-collapse" aria-label="안내 말풍선 접기" aria-expanded="true">−</button>
-    </div>
-  </div>
-  <button type="button" class="guide-ava" id="guide-ava" aria-label="천기당 안내자 — 말풍선 접기/펼치기">
-    <video class="guide-video" id="guideVideo" autoplay muted loop playsinline preload="auto"
-           poster="images/guide-avatar.webp" aria-hidden="true">
-      <source src="videos/guide-motion.mp4" type="video/mp4">
-    </video>
-    <img class="guide-still" src="images/guide-avatar.webp" alt="천기당 안내자, 명리를 읽는 선녀" width="82" height="82">
-    <span class="guide-eq" aria-hidden="true"><b></b><b></b><b></b><b></b></span>
-  </button>
-</aside>
-
-<!-- ================= 배경음악 버튼 ================= -->
-<button type="button" class="bgm-btn" id="bgm-btn" aria-pressed="true" aria-label="배경음악 켜기 또는 끄기">
-  <span class="note" aria-hidden="true">♪</span>
-  <span class="bgm-bars" aria-hidden="true"><b></b><b></b><b></b></span>
-  <span class="bgm-label">배경음악</span>
-  <span class="bgm-state" id="bgm-state">ON</span>
-</button>
-
-<script src="assets/js/lunar.js?v=23"></script>
-<script src="assets/js/engine.js?v=23"></script>
-<script src="assets/js/engine2.js?v=23"></script>
-<script src="assets/js/app.js?v=23"></script>
-<script src="assets/js/ceremony.js?v=23"></script>
-<script src="assets/js/video.js?v=23"></script>
+<script src="assets/js/lunar.js?v=30"></script>
+<script src="assets/js/engine.js?v=30"></script>
+<script src="assets/js/engine2.js?v=30"></script>
+<script src="assets/js/app.js?v=30"></script>
+<script src="assets/js/ceremony.js?v=30"></script>
+<script src="assets/js/video.js?v=30"></script>
 </body>
 </html>
