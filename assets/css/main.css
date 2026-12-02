@@ -377,7 +377,7 @@ textarea.ctrl{height:auto;min-height:88px;padding:13px 14px;line-height:1.6;resi
 .lock-veil h4{font-family:var(--serif);font-size:16px;color:var(--gold-lt);font-weight:500}
 .lock-veil p{font-size:calc(12px * var(--fs-scale));color:var(--muted);max-width:38ch;line-height:1.7}
 .lock-veil .btn{margin-top:6px}
-.locked.open .lock-body{filter:none;opacity:1;pointer-events:auto}
+.locked.open .lock-body{filter:none;opacity:1;pointer-events:auto;user-select:auto;max-height:none;overflow:visible}
 .locked.open .lock-veil{display:none}
 
 /* ---------- daewoon ---------- */
