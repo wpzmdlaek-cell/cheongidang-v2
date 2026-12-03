@@ -248,6 +248,9 @@ body.gate-locked{overflow:hidden}
   .hcard-caps{bottom:12px;padding:0 14px;min-height:40px}
   .hcap{font-size:14px}
   .quick{padding:20px 14px 16px;border-radius:18px}
+  .lucky{padding:20px 14px 16px;border-radius:18px}
+  .lucky-img{max-width:214px}
+  .fs-label{font-size:9.5px;margin-right:6px}
   .q-title{font-size:20px}
   .q-row2{grid-template-columns:1fr}
   .q-row3{grid-template-columns:1.15fr 1fr 1fr;gap:6px}
@@ -278,10 +281,88 @@ body.gate-locked{overflow:hidden}
 
 /* ---------- 인쇄(PDF) ---------- */
 @media print{
-  .gate,.hcard,.quick,.tabs,.barrow,.sound-btn,.reaction,.help,.col .faq,.col .ftr{display:none!important}
+  .gate,.hcard,.quick,.lucky,.tabs,.barrow,.sound-btn,.reaction,.help,.col .faq,.col .ftr{display:none!important}
   .col{max-width:none!important;padding:0!important}
   .pane{display:block!important}
   .pane:not(.active){display:none!important}
   .col .card{border:1px solid #ddd8c8!important;box-shadow:none!important;background:#fff!important}
   .col .reading-empty{display:none!important}
 }
+
+/* ============================================================
+   v3.1 — 글자 크기 라벨 · 2027 행운 카드 · 문의 박스 · 개운 배경
+   ============================================================ */
+
+/* ---------- 글자 크기 ---------- */
+.barrow{align-items:center;gap:0}
+.fs-label{font-size:10.5px;letter-spacing:.1em;color:var(--muted-2);margin-right:8px}
+
+/* ---------- 2027 정미년 행운 카드 ---------- */
+.lucky{
+  margin-top:10px;padding:24px 20px 18px;text-align:center;position:relative;overflow:hidden;
+  border:1px solid rgba(217,185,120,.3);border-radius:22px;
+  background:
+    radial-gradient(120% 90% at 50% -16%,rgba(217,185,120,.18),rgba(217,185,120,.03) 44%,rgba(12,9,18,0) 74%),
+    linear-gradient(180deg,rgba(28,18,30,.88),rgba(10,8,16,.95));
+  box-shadow:0 20px 52px -22px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04);
+}
+.lucky::before{
+  content:"";position:absolute;inset:8px;border:1px solid rgba(216,178,94,.13);border-radius:16px;pointer-events:none;
+}
+.lucky-badge{
+  display:inline-flex;align-items:center;padding:4px 13px;border-radius:999px;
+  font-size:10.5px;letter-spacing:.12em;color:#2b1e06;font-weight:700;
+  background:linear-gradient(135deg,#f6e3ad,#d8b25e);
+}
+.lucky-title{font-size:clamp(20px,3.2vw,24px);letter-spacing:-.02em;margin:11px 0 5px;color:#fbf6ea;font-family:var(--serif)}
+.lucky-sub{font-size:11.5px;color:var(--muted-2);line-height:1.7;max-width:44ch;margin:0 auto 16px}
+.lucky-stage{display:grid;place-items:center;min-height:186px;margin-bottom:14px}
+.lucky-empty{
+  width:132px;height:186px;border-radius:12px;display:grid;place-items:center;gap:4px;padding:14px 10px;
+  border:1px dashed rgba(216,178,94,.4);background:rgba(216,178,94,.05);color:var(--muted-2);
+}
+.lucky-empty .lucky-seal{
+  font-family:var(--serif);font-size:34px;color:rgba(216,178,94,.55);
+  width:56px;height:56px;display:grid;place-items:center;border:1px solid rgba(216,178,94,.32);border-radius:50%;
+}
+.lucky-empty b{font-size:11px;color:var(--muted);font-weight:500}
+.lucky-empty p{font-size:10px;line-height:1.5}
+.lucky-img{width:100%;max-width:246px;height:auto;border-radius:12px;display:block;
+  box-shadow:0 22px 46px -20px rgba(0,0,0,.9),0 0 0 1px rgba(216,178,94,.28);animation:fadeIn .45s}
+.lucky-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.lucky-actions .btn{height:40px}
+.lucky-note{font-size:10.5px;color:var(--muted-2);line-height:1.65;margin-top:10px}
+
+/* ---------- 문의 박스 ---------- */
+.help-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.help-line{font-size:11px;color:var(--muted-2);margin-top:10px;letter-spacing:.01em}
+.help-line b{color:var(--gold-lt);font-weight:600;letter-spacing:.04em}
+
+/* ---------- 외모·점 ---------- */
+.look-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
+.look{border:1px solid var(--line-soft);border-radius:12px;padding:12px 12px 11px;background:rgba(246,241,230,.03)}
+.look span{display:block;font-size:10px;letter-spacing:.12em;color:var(--muted-2);margin-bottom:6px}
+.look b{display:block;font-family:var(--serif);font-size:15px;color:var(--gold-lt);font-weight:500;margin-bottom:5px}
+.look p{font-size:11.5px;color:var(--muted);line-height:1.7}
+@media (max-width:560px){ .look-grid{grid-template-columns:1fr} }
+
+/* ---------- 개운 배경화면 5종 ---------- */
+.wall-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:6px}
+.wall{border:1px solid var(--line-soft);border-radius:12px;overflow:hidden;background:#0b0812;text-align:center}
+.wall .wa{display:block;aspect-ratio:9/16;position:relative}
+.wall .wa i{position:absolute;inset:0;display:block}
+.wall .wa em{
+  position:absolute;left:0;right:0;bottom:12%;font-style:normal;font-family:var(--serif);
+  font-size:11px;color:rgba(255,255,255,.86);letter-spacing:.08em;text-shadow:0 2px 10px rgba(0,0,0,.6)
+}
+.wall .wa b{
+  position:absolute;left:0;right:0;top:16%;font-family:var(--serif);font-size:18px;
+  color:rgba(255,255,255,.92);font-weight:500
+}
+.wall .wb{display:block;width:100%;padding:7px 4px;font-size:10.5px;color:var(--gold-lt);
+  border-top:1px solid var(--line-soft);background:rgba(216,178,94,.06)}
+.wall .wb:hover{background:rgba(216,178,94,.14)}
+@media (max-width:560px){ .wall-grid{gap:6px} .wall .wa b{font-size:14px} .wall .wa em{font-size:9px} }
+
+.react-count{font-size:10.5px;color:rgba(216,178,94,.72);letter-spacing:.02em}
+.react-count:empty{display:none}

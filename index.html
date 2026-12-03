@@ -14,9 +14,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/css/main.css?v=31">
-<link rel="stylesheet" href="assets/css/gate.css?v=31">
-<link rel="stylesheet" href="assets/css/layout.css?v=30">
+<link rel="stylesheet" href="assets/css/main.css?v=32">
+<link rel="stylesheet" href="assets/css/gate.css?v=32">
+<link rel="stylesheet" href="assets/css/layout.css?v=32">
 <link rel="preload" as="image" href="images/hero-intro-poster.jpg">
 <link rel="preload" as="video" href="videos/hero-intro.mp4" type="video/mp4">
 </head>
@@ -125,14 +125,35 @@
 
       <button class="btn btn-gold q-cta" type="submit">무료로 미리보기</button>
 
-      <p class="q-note">정밀 사주 19,900원 하나로 — 15쪽 풀이 · 10년 대운 · 올해·내년 12개월 신년운세 · 재물운 · 신살 · PDF까지 한 번에</p>
-      <p class="q-note dim">이름·태어난 시간 없이도 바로 나와요. 입력한 사주 정보는 이 브라우저에만 남고 서버로 보내지 않습니다.</p>
+      <p class="q-note">정밀 사주 9,900원 하나로 — 15쪽 풀이 · 10년 대운 · 올해·내년 12개월 신년운세 · 재물운 · 신살 · 외모 · 점 · PDF까지 한 번에</p>
+      <p class="q-note dim">이름·태어난 시간 없이도 바로 나와요. 입력하신 사주 정보는 브라우저 내에서만 처리되며 외부 저장·수집되지 않습니다.</p>
     </form>
     <label class="check hidden" id="leap-wrap"><input type="checkbox" id="s-leap"> 윤달에 태어났습니다</label>
   </section>
 
+  <!-- 2027 정미년 행운 카드 (0원 리드 마그넷) -->
+  <section class="lucky" id="lucky" aria-label="2027 정미년 행운 카드">
+    <span class="lucky-badge">0원 · 가입·결제 없이</span>
+    <h2 class="lucky-title">2027 정미년 행운 카드</h2>
+    <p class="lucky-sub">위에 넣으신 생년월일로 일주를 세우고, 정미년(丁未)에 나를 채우는 행운 두 가지를 부적 카드로 뽑아 드립니다.</p>
+    <div class="lucky-stage" id="lucky-stage">
+      <div class="lucky-empty hollow" id="lucky-empty">
+        <span class="lucky-seal" aria-hidden="true">福</span>
+        <b>아직 카드가 없습니다</b>
+        <p>생년월일만 있으면 바로 뽑을 수 있어요.</p>
+      </div>
+      <img class="lucky-img hidden" id="lucky-img" alt="2027 정미년 행운 카드">
+    </div>
+    <div class="lucky-actions">
+      <button class="btn btn-gold btn-sm" type="button" id="lucky-make">내 행운 카드 받기</button>
+      <a class="btn btn-ghost btn-sm hidden" id="lucky-save" download="천기당_2027_정미년_행운카드.png">이미지로 저장</a>
+    </div>
+    <p class="lucky-note" id="lucky-note">정미년은 하늘의 불[丁]이 따뜻하게 내려앉는 해입니다 · 휴대폰 배경으로도 좋습니다.</p>
+  </section>
+
   <!-- 글자 크기 + 메뉴 탭 -->
   <div class="barrow">
+    <span class="fs-label">글자 크기</span>
     <div class="fs-ctrl" role="group" aria-label="본문 글자 크기 조절">
       <button type="button" data-fs="1" aria-pressed="true" aria-label="보통 크기">가</button>
       <button type="button" data-fs="1.12" aria-pressed="false" aria-label="크게">가</button>
@@ -395,6 +416,7 @@
       <span class="react-txt" id="react-txt">이 명식에 소름 돋았어요</span>
     </button>
     <p class="react-note" id="react-note">아직 공감을 남기지 않으셨어요 — 첫 번째로 눌러 주세요</p>
+    <p class="react-count" id="react-count" aria-live="polite"></p>
   </div>
 
   <!-- FAQ -->
@@ -405,8 +427,8 @@
 
     <div class="faq-list">
       <div class="faq-item">
-        <button class="faq-q" type="button"><span class="qq"><i>Q1</i>19,900원을 내면 어디까지 보나요? 2인·VIP와 무엇이 다른가요?</span><span class="ic"></span></button>
-        <div class="faq-a"><p>① 정밀 사주 19,900원 — 내 사주 1인: 기질·재물·인연·직장 풀이 15쪽에 10년 대운, 2026·2027 12개월 신년운세(잡을 달·피할 달), 정밀 재물운(돈의 그릇·새는 구멍), 신살·귀인, PDF 저장까지 한 번에 열립니다. ② 2인 동반 29,800원 — 나 + 지인 1명(1인당 14,900원): 서로 다른 명식 두 개를 각각 ①과 똑같이 열어 드립니다. ③ VIP 39,900원 — 사이트 전체 개방: 정밀 사주에 더해 궁합·택일·타로·아이사주·작명까지 전 메뉴가 무제한으로 열립니다. (오늘의 운세는 누구나 무료입니다.)</p></div>
+        <button class="faq-q" type="button"><span class="qq"><i>Q1</i>9,900원 복채를 보내면 어디까지 볼 수 있나요?</span><span class="ic"></span></button>
+        <div class="faq-a"><p>복채 9,900원 한 번이면 전부 열립니다. 정밀 사주 15쪽(기질·재물·인연·직장)에 10년 대운, 2026·2027 12개월 신년운세(잡을 달·피할 달), 정밀 재물운(돈의 그릇·새는 구멍), 신살·귀인, PDF 저장까지 — 여기에 궁합·택일·작명·아이사주·타로 전 메뉴가 새 명식 추가 결제 없이 무제한으로 열립니다. (오늘의 운세와 사주 미리보기는 누구나 무료입니다.)</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button"><span class="qq"><i>Q2</i>다른 사주 사이트와 오행 기운이 다르게 나와요!</span><span class="ic"></span></button>
@@ -422,7 +444,7 @@
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button"><span class="qq"><i>Q5</i>결제 후 결과는 어떻게 보고, 다시 볼 수 있나요?</span><span class="ic"></span></button>
-        <div class="faq-a"><p>결제가 끝나면 이 화면에서 잠금이 바로 풀립니다. PDF 저장·인쇄 버튼으로 한 권처럼 받으실 수 있고, 브라우저를 닫아도 같은 기기에서는 결제 상태가 유지됩니다. (시안에서는 이용권 코드로도 열 수 있습니다.)</p></div>
+        <div class="faq-a"><p>복채를 보내신 뒤 화면의 <b>송금 완료 · 전체 풀이 열기</b>를 누르면 잠금이 바로 풀립니다. PDF 저장·인쇄 버튼으로 한 권처럼 받으실 수 있고, 같은 기기에서는 브라우저를 닫았다 다시 열어도 결제 상태가 남아 다시 볼 수 있습니다. 결과를 열람하기 전에는 7일 이내 전액 환불되고, 이미 열어 본 뒤에는 디지털 콘텐츠라 환불이 제한됩니다. 이용권 코드를 받으셨다면 코드로도 열 수 있습니다.</p></div>
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button"><span class="qq"><i>Q6</i>밤 11시(자시)에 태어났는데 일주가 어떻게 되나요?</span><span class="ic"></span></button>
@@ -432,12 +454,16 @@
   </section>
 
   <!-- 도움말 -->
-  <section class="help">
+  <section class="help" id="help">
     <div class="help-in">
       <span class="help-mark" aria-hidden="true">問</span>
       <h2>혹시 문제가 생겼나요?</h2>
-      <p>결제했는데 열리지 않거나 오류가 났다면 알려 주세요.</p>
-      <button class="btn btn-gold btn-sm" type="button" data-doc="contact">문의하기</button>
+      <p>복채를 보냈는데 열리지 않거나, 코드·PDF에서 막혔다면 아래로 알려 주세요.<br>확인 후 순차 답변드립니다.</p>
+      <div class="help-actions">
+        <a class="btn btn-gold btn-sm" href="sms:01064919566">카톡/문자로 문의</a>
+        <button class="btn btn-ghost btn-sm" type="button" data-copy="010-6491-9566">주소 복사</button>
+      </div>
+      <p class="help-line">문의 · <b>010-6491-9566</b> (문자·카카오톡 번호 검색)</p>
     </div>
   </section>
 
@@ -455,10 +481,10 @@
       <button type="button" data-doc="disclaimer">풀이 유의사항</button>
       <button type="button" data-doc="code">이용권 코드</button>
     </nav>
-    <p class="ftr-line">입춘 기준 연주 · 24절기 월주 · 정밀 만세력과 22장 메이저 아르카나로 한 사람의 명(命)을 깊이 읽습니다. 본 풀이는 전통 명리학에 기반한 참고 정보이며, 의학적 진단·투자 판단을 대체하지 않습니다.</p>
-    <p class="ftr-line dim"><b>천기당 (시안)</b> · 대표 <span class="ph">[대표자명]</span> · 사업자등록번호 <span class="ph">[사업자번호]</span> · 통신판매업신고 <span class="ph">신고 전</span><br>
-      주소 <span class="ph">[사업장 주소]</span> · 문의 <span class="ph">[문의 이메일]</span><br>
-      ※ 이 페이지는 제작 시안입니다. 실제 판매 전 사업자 정보·통신판매업 신고번호가 표기됩니다.</p>
+    <p class="ftr-line"><b>천기당(天機堂) · 정밀 만세력 &amp; 타로</b><br>입춘 기준 연주 · 24절기 월주 · JDN 일주 · 오호둔·오서둔 시간</p>
+    <p class="ftr-line dim">본 풀이는 전통 명리학과 타로 상징에 기반한 <b>오락·자기 성찰용 참고 정보</b>입니다. 의학적 진단·치료, 투자·법률·계약 판단을 대체하지 않으며, 결과에 따른 결정과 책임은 이용자에게 있습니다.</p>
+    <p class="ftr-line dim">대표 <span class="ph">[대표자명]</span> · 사업자등록번호 <span class="ph">[사업자번호]</span> · 통신판매업신고 <span class="ph">신고 전</span> · 문의 <b>010-6491-9566</b><br>
+      ※ 사업자 정보·통신판매업 신고번호는 확정되는 대로 표기됩니다.</p>
     <p class="ftr-copy">© 2026 천기당 · 天機堂</p>
   </footer>
 </div>
@@ -504,12 +530,12 @@
   </div>
 </div>
 
-<script src="assets/js/lunar.js?v=30"></script>
-<script src="assets/js/engine.js?v=30"></script>
-<script src="assets/js/engine2.js?v=30"></script>
-<script src="assets/js/app.js?v=30"></script>
-<script src="assets/js/ceremony.js?v=30"></script>
-<script src="assets/js/video.js?v=30"></script>
-<script src="assets/js/visitors.js?v=31"></script>
+<script src="assets/js/lunar.js?v=32"></script>
+<script src="assets/js/engine.js?v=32"></script>
+<script src="assets/js/engine2.js?v=32"></script>
+<script src="assets/js/app.js?v=32"></script>
+<script src="assets/js/ceremony.js?v=32"></script>
+<script src="assets/js/video.js?v=32"></script>
+<script src="assets/js/visitors.js?v=32"></script>
 </body>
 </html>

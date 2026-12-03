@@ -18,12 +18,26 @@ function toast(msg){
   var t = el('toast'); t.textContent = msg; t.classList.add('on');
   clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 3000);
 }
+function copyText(v){
+  try{
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(v).then(function(){ toast('연락처 ' + v + ' 를 복사했습니다.'); }, function(){ fallbackCopy(v); });
+    } else fallbackCopy(v);
+  }catch(e){ fallbackCopy(v); }
+}
+function fallbackCopy(v){
+  var ta = document.createElement('textarea'); ta.value = v; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); toast('연락처 ' + v + ' 를 복사했습니다.'); }catch(e){ toast('복사가 막혀 있어요 — ' + v); }
+  ta.remove();
+}
 
 /* ---------- state ---------- */
+var KAKAO_PAY_URL = 'https://qr.kakaopay.com/Fdgg58qaN';
 var PLAN = {
-  saju: { name:'정밀 사주', price:19900, desc:'내 명식 1개 · 15쪽 정밀 풀이 · 10년 대운 · 12개월 운세 · PDF', grants:['saju'] },
-  two:  { name:'2인 동반', price:29800, desc:'내 명식 + 지인 1명 · 각각 정밀 풀이 · 두 사람 궁합', grants:['saju','two'] },
-  vip:  { name:'VIP 전체 개방', price:39900, desc:'전 메뉴 무제한 · 새 명식 추가 결제 없음', grants:['saju','two','vip'] }
+  full: { name:'천기당 전체 풀이', price:9900,
+    desc:'사주 15쪽 정밀 풀이 · 10년 대운 · 12개월 운세 · 재물운 · 신살 · PDF · 궁합·택일·작명·아이사주·타로',
+    grants:['saju','two','vip'] }
 };
 var state = {
   tab: 'saju',
@@ -33,14 +47,14 @@ var state = {
   saju: null, baby: null, match: null,
   ents: { saju: false, two: false, vip: false },
   theme: 'money', picked: [], tarotDone: false,
-  payPlan: null, payMethod: 'card', payTab: 'pay',
+  payPlan: 'full', payTab: 'pay',
   yearTab: 2026
 };
 var CODES = {
-  'CHEONGI-SAJU-2026': 'saju',
-  'CHEONGI-TWO-2026': 'two',
-  'CHEONGI-VIP-2026': 'vip',
-  'CHEONGIDANG': 'vip'
+  'CHEONGI-SAJU-2026': 'full',
+  'CHEONGI-TWO-2026': 'full',
+  'CHEONGI-VIP-2026': 'full',
+  'CHEONGIDANG': 'full'
 };
 
 function save(){
@@ -236,22 +250,41 @@ function initFontSize(){
 
 /* ---------- reaction (소름 돋아요) ---------- */
 function initReaction(){
-  var btn = el('react-btn'), txt = el('react-txt'), note = el('react-note');
+  var btn = el('react-btn'), txt = el('react-txt'), note = el('react-note'), cnt = el('react-count');
   if (!btn) return;
-  var LS = 'cg_react';
-  var on = false;
-  try { on = localStorage.getItem(LS) === '1'; } catch(e){}
+  var LS = 'cg_react', DONE = 'cg_react_done';
+  var on = false, total = null, hitOnce = false;
+  try { on = localStorage.getItem(LS) === '1'; hitOnce = localStorage.getItem(DONE) === '1'; } catch(e){}
+
   function paint(){
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     txt.textContent = on ? '소름 돋았어요' : '이 명식에 소름 돋았어요';
     note.textContent = on
       ? '공감을 남겼습니다 — 다음에 열어도 이 명식을 기억해 둘게요'
       : '아직 공감을 남기지 않으셨어요 — 첫 번째로 눌러 주세요';
+    if (cnt) cnt.textContent = (typeof total === 'number' && total > 0) ? fmt(total) + '명이 공감했어요' : '';
   }
+  function abacus(path){
+    var API = 'https://abacus.jasoncameron.dev';
+    return fetch(API + path, { cache: 'no-store', mode: 'cors', credentials: 'omit' })
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(j){
+        var v = j && (typeof j.value === 'number' ? j.value : j.count);
+        if (typeof v !== 'number' || !isFinite(v)) throw new Error('bad');
+        total = v; paint();
+      })
+      .catch(function(){});
+  }
+  abacus('/get/cheongidang-v2/hearts');
   btn.addEventListener('click', function(){
     on = !on;
     try { localStorage.setItem(LS, on ? '1' : '0'); } catch(e){}
     paint();
+    if (on && !hitOnce){
+      hitOnce = true;
+      try { localStorage.setItem(DONE, '1'); } catch(e){}
+      abacus('/hit/cheongidang-v2/hearts');
+    }
   });
   paint();
 }
@@ -327,7 +360,7 @@ function renderSaju(s){
     '<div class="card-head"><h3>여기까지는 무료입니다</h3><span class="card-num">NEXT</span></div>' +
     '<p class="sec-sub" style="font-size:13px">이 명식의 <b style="color:var(--gold-lt)">10년 대운 · 2026~2027 12개월 운세 · 재물운 · 신살 · PDF 리포트</b>가 아래에 이어집니다. 정밀 사주 하나로 전부 열립니다.</p>' +
     '<div class="form-actions" style="margin-top:16px">' +
-      '<button class="btn btn-gold" data-plan="saju">정밀 사주 열기 · 19,900원</button>' +
+      '<button class="btn btn-gold" data-plan="full">전체 풀이 열기 · 9,900원</button>' +
       '<button class="btn btn-ghost" data-code-open>이용권 코드</button>' +
     '</div></div>';
 
@@ -360,6 +393,13 @@ function moneyEssay(s){
 
   var yong = a.yong;
   t.push('이 명식의 재물은 ' + ELEM_KO[yong] + '(' + ELEM_H[yong] + ') 기운을 채울 때 열립니다. ' + ELEM_LACK[yong] + '을 생활에 두면 돈이 새는 구멍이 좁아집니다.');
+  var jaeElem = (a.me + 2) % 5;
+  var luckyDae = (s.dw && s.dw.list ? s.dw.list.filter(function(d){
+    return GAN_E[d.gan] === jaeElem || ZHI_E[d.zhi] === jaeElem || d.sipsin === '정재' || d.sipsin === '편재';
+  }) : []);
+  if (luckyDae.length){
+    t.push('재물 대운은 ' + luckyDae.slice(0, 2).map(function(d){ return d.age + '–' + (d.age + 9) + '세(' + GAN_H[d.gan] + ZHI_H[d.zhi] + ')'; }).join(', ') + ' 구간입니다. 이때 벌어 둔 돈을 다음 구간의 씨앗으로 남기면 그릇이 커집니다.');
+  }
   return t;
 }
 function loveEssay(s){
@@ -387,7 +427,8 @@ function workEssay(s){
 function renderSajuDeep(s){
   var a = s.a, dw = s.dw, html = '';
   var gate = 'saju';
-  var CTA = '<button class="btn btn-gold btn-sm" data-plan="saju">정밀 사주 열기 · 19,900원</button>';
+  var CTA = '<button class="btn btn-gold btn-sm" data-plan="full">전체 풀이 열기 · 9,900원</button>';
+  html += concernNote(s);
 
   // ---------- A. 대운 + 12개월 ----------
   html += '<div class="locked card" data-gate="' + gate + '" style="margin-bottom:18px">';
@@ -452,6 +493,15 @@ function renderSajuDeep(s){
   html += '</div>';
   html += '</div>';
   html += '<div class="lock-veil"><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V7.6a4.5 4.5 0 019 0v2.9"/><rect x="4.6" y="10.5" width="14.8" height="10.2" rx="2.6"/><circle cx="12" cy="15.6" r="1.15" fill="currentColor" stroke="none"/></svg></span><h4>신살·귀인과 PDF 리포트</h4><p>도화·역마·화개·백호 같은 살과 천을·문창 귀인이 내 기둥 어디에 앉았는지, 그리고 한 권의 PDF까지.</p>' + CTA + '</div>';
+  html += '</div>';
+
+  // ---------- E. 외모·점 + 개운 배경화면 ----------
+  html += '<div class="locked card" data-gate="' + gate + '" style="margin-bottom:18px">';
+  html += '<div class="lock-body">';
+  html += lookBlock(s);
+  html += wallBlock(s);
+  html += '</div>';
+  html += '<div class="lock-veil"><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V7.6a4.5 4.5 0 019 0v2.9"/><rect x="4.6" y="10.5" width="14.8" height="10.2" rx="2.6"/><circle cx="12" cy="15.6" r="1.15" fill="currentColor" stroke="none"/></svg></span><h4>외모·점과 개운 배경화면</h4><p>적정 몸무게·살릴 점·말버릇과 용신 기운을 담은 배경화면 5종까지 한 번에 열립니다.</p>' + CTA + '</div>';
   html += '</div>';
 
   var host = el('saju-deep');
@@ -556,7 +606,7 @@ function renderBaby(s){
   html += '<h4>부모가 그날 쓸 수 있는 말</h4>';
   html += '<p>“네가 고른 거니까, 끝까지 해 보자.” — 이 아이는 스스로 고른 일에 책임을 지는 말에 가장 크게 반응합니다.</p>';
   html += '</div></div>';
-  html += '<div class="lock-veil"><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V7.6a4.5 4.5 0 019 0v2.9"/><rect x="4.6" y="10.5" width="14.8" height="10.2" rx="2.6"/><circle cx="12" cy="15.6" r="1.15" fill="currentColor" stroke="none"/></svg></span><h4>아이사주 전체 풀이는 VIP에</h4><p>적성·재능·학업운과 부모가 쓸 말까지. VIP 전체 개방 하나로 모든 메뉴가 열립니다.</p><button class="btn btn-gold btn-sm" data-plan="vip">VIP 열기 · 39,900원</button></div>';
+  html += '<div class="lock-veil"><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V7.6a4.5 4.5 0 019 0v2.9"/><rect x="4.6" y="10.5" width="14.8" height="10.2" rx="2.6"/><circle cx="12" cy="15.6" r="1.15" fill="currentColor" stroke="none"/></svg></span><h4>아이사주 전체 풀이</h4><p>적성·재능·학업운과 부모가 쓸 말까지. 복채 9,900원 한 번이면 모든 메뉴가 열립니다.</p><button class="btn btn-gold btn-sm" data-plan="full">전체 풀이 열기 · 9,900원</button></div>';
   html += '</div>';
 
   el('baby-out').innerHTML = html;
@@ -619,7 +669,7 @@ function renderMatch(m){
     h += '<div class="essay" style="margin-top:16px"><h4>' + x.h + ' — ' + x.b + '</h4><p>' + x.p + '</p></div>';
   });
   h += '</div>';
-  h += '<div class="lock-veil"><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V7.6a4.5 4.5 0 019 0v2.9"/><rect x="4.6" y="10.5" width="14.8" height="10.2" rx="2.6"/><circle cx="12" cy="15.6" r="1.15" fill="currentColor" stroke="none"/></svg></span><h4>궁합 상세 풀이는 VIP 전용</h4><p>오행 상생·상극, 일지의 합과 충, 재물의 결까지 두 사람 몫으로 풀어 드립니다.</p><button class="btn btn-gold btn-sm" data-plan="vip">VIP 열기 · 39,900원</button></div>';
+  h += '<div class="lock-veil"><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V7.6a4.5 4.5 0 019 0v2.9"/><rect x="4.6" y="10.5" width="14.8" height="10.2" rx="2.6"/><circle cx="12" cy="15.6" r="1.15" fill="currentColor" stroke="none"/></svg></span><h4>궁합 상세 풀이</h4><p>오행 상생·상극, 일지의 합과 충, 재물의 결까지 두 사람 몫으로 풀어 드립니다.</p><button class="btn btn-gold btn-sm" data-plan="full">전체 풀이 열기 · 9,900원</button></div>';
   h += '</div></div>';
 
   el('match-out').innerHTML = h;
@@ -743,7 +793,7 @@ function renderDate(res){
       '<div class="dr">' + (res.good[0] && res.good[0].reasons.length ? res.good[0].reasons.slice(0, 2).join(' · ') : meta.tip + '에 무난한 날') + '</div>' +
       '<span class="ds">1위</span></div></div>';
     var locked = '<div class="locked card" data-gate="vip"><div class="lock-body">' + head + '</div>' +
-      '<div class="lock-veil"><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V7.6a4.5 4.5 0 019 0v2.9"/><rect x="4.6" y="10.5" width="14.8" height="10.2" rx="2.6"/><circle cx="12" cy="15.6" r="1.15" fill="currentColor" stroke="none"/></svg></span><h4>길일 다섯 곳과 피할 날</h4><p>이유까지 붙여 다섯 곳을 골라 드리고, 피해야 할 날도 함께 짚어 드립니다. VIP 전체 개방으로 열립니다.</p><button class="btn btn-gold btn-sm" data-plan="vip">VIP 열기 · 39,900원</button></div></div>';
+      '<div class="lock-veil"><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V7.6a4.5 4.5 0 019 0v2.9"/><rect x="4.6" y="10.5" width="14.8" height="10.2" rx="2.6"/><circle cx="12" cy="15.6" r="1.15" fill="currentColor" stroke="none"/></svg></span><h4>길일 다섯 곳과 피할 날</h4><p>이유까지 붙여 다섯 곳을 골라 드리고, 피해야 할 날도 함께 짚어 드립니다. 복채 9,900원으로 열립니다.</p><button class="btn btn-gold btn-sm" data-plan="full">전체 풀이 열기 · 9,900원</button></div></div>';
     el('date-out').innerHTML = preview + locked;
   }
   applyLocks();
@@ -788,7 +838,7 @@ function renderName(d){
   h += '</div>';
   h += '<p class="form-note" style="margin-top:14px">※ 수리는 한자 획수 기준(원격·정격)입니다. 실제 작명은 가족이 부르는 소리와 한자 의미를 함께 봐야 하니, 후보 중 하나를 골라 상담으로 다듬으세요.</p>';
   h += '</div>';
-  h += '<div class="lock-veil"><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V7.6a4.5 4.5 0 019 0v2.9"/><rect x="4.6" y="10.5" width="14.8" height="10.2" rx="2.6"/><circle cx="12" cy="15.6" r="1.15" fill="currentColor" stroke="none"/></svg></span><h4>개명·작명 5선은 VIP 전용</h4><p>부족한 오행을 채우는 한자와 발음오행, 81수리까지 함께 골라 드립니다.</p><button class="btn btn-gold btn-sm" data-plan="vip">VIP 열기 · 39,900원</button></div></div>';
+  h += '<div class="lock-veil"><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V7.6a4.5 4.5 0 019 0v2.9"/><rect x="4.6" y="10.5" width="14.8" height="10.2" rx="2.6"/><circle cx="12" cy="15.6" r="1.15" fill="currentColor" stroke="none"/></svg></span><h4>개명·작명 5선</h4><p>부족한 오행을 채우는 한자와 발음오행, 81수리까지 함께 골라 드립니다.</p><button class="btn btn-gold btn-sm" data-plan="full">전체 풀이 열기 · 9,900원</button></div></div>';
 
   el('name-out').innerHTML = h;
   applyLocks(); bindPlanButtons();
@@ -903,35 +953,29 @@ function closeModals(){
   document.body.style.overflow = '';
 }
 function renderPay(){
-  var p = PLAN[state.payPlan] || PLAN.saju;
+  var p = PLAN.full;
   var h = '<h3>' + p.name + '</h3>';
-  h += '<p class="m-sub">' + p.desc + '</p>';
+  h += '<p class="m-sub">' + p.desc + '<br><b style="color:var(--gold-lt)">복채 9,900원</b> 한 번이면 전부 열립니다.</p>';
   h += '<div class="pay-tabs" role="tablist" style="margin-top:20px">' +
-    '<button data-paytab="pay" aria-selected="' + (state.payTab === 'pay') + '">결제수단</button>' +
+    '<button data-paytab="pay" aria-selected="' + (state.payTab === 'pay') + '">카카오페이 복채</button>' +
     '<button data-paytab="code" aria-selected="' + (state.payTab === 'code') + '">이용권 코드</button></div>';
   h += '<div class="modal-body">';
   if (state.payTab === 'pay'){
-    h += '<div class="pay-methods" role="group" aria-label="결제수단">';
-    [['card','CARD','신용·체크카드'],['kakao','K','카카오페이'],['toss','T','토스페이']].forEach(function(m){
-      h += '<button data-method="' + m[0] + '" aria-pressed="' + (state.payMethod === m[0]) + '"><span class="pm-ic">' + m[1] + '</span>' + m[2] + '</button>';
-    });
-    h += '</div>';
-    h += '<div class="summary">' +
-      '<div class="summary-row"><span>' + p.name + '</span><span>' + fmt(p.price) + '원</span></div>' +
-      '<div class="summary-row"><span>PDF 리포트 · 즉시 열람</span><span>포함</span></div>' +
-      '<div class="summary-row total"><span>결제 금액</span><b>' + fmt(p.price) + '원</b></div></div>';
-    h += '<p class="pg-note"><b>PG 연동 준비 중입니다.</b> 이 페이지는 시안이라 실제 카드 승인·출금이 일어나지 않습니다. 아래 <b>테스트 결제</b>를 누르면 결제를 마친 것과 똑같이 모든 유료 결과가 열립니다.</p>';
-    h += '<button class="btn btn-gold btn-block" data-testpay style="margin-top:16px">미리보기 잠금 해제 (테스트 결제)</button>';
-    h += '<p class="code-hint" style="text-align:center">실제 결제는 정식 오픈 시 카드·카카오페이·토스페이로 연결됩니다.</p>';
+    h += '<div class="kpay">' +
+      '<div class="kpay-head"><span class="kpay-mark" aria-hidden="true">K</span><span class="kpay-name">카카오페이 송금</span><span class="kpay-price"><b>9,900</b>원</span></div>' +
+      '<p class="kpay-desc">아래 버튼을 누르면 카카오페이 송금 화면이 열립니다. 금액이 <b>9,900원</b>인지 확인하신 뒤 보내 주세요.</p>' +
+      '<a class="btn btn-kakao btn-block" href="' + KAKAO_PAY_URL + '" target="_blank" rel="noopener noreferrer">💛 카카오페이로 9,900원 복채 보내기</a>' +
+      '<div class="kpay-qr">' +
+        '<img src="assets/kakaopay_qr.png" alt="카카오페이 9,900원 복채 송금 QR코드" width="132" height="132" loading="lazy">' +
+        '<div class="kpay-qr-txt"><b>PC에서는 QR로</b><span>휴대폰 카메라나 카카오톡으로 스캔하면 <b>9,900원</b> 송금 화면이 바로 열립니다.</span></div>' +
+      '</div>' +
+      '<button class="btn btn-gold btn-block" data-paid>송금 완료 · 전체 풀이 열기</button>' +
+      '<p class="code-hint" style="text-align:center;margin-top:8px">송금을 마치신 뒤 위 버튼을 누르면 잠금이 곧바로 풀립니다. 이용권 코드가 있으시면 코드 탭에서 등록하셔도 됩니다.</p>' +
+      '</div>';
   } else {
-    h += '<p>발급받으신 <b style="color:var(--gold-lt)">이용권 코드</b>를 넣어 주세요. 코드 하나로 해당 상품이 바로 열립니다.</p>';
+    h += '<p>발급받으신 <b style="color:var(--gold-lt)">이용권 코드</b>를 넣어 주세요. 코드 하나로 전체 풀이가 바로 열립니다.</p>';
     h += '<div class="code-row"><input class="ctrl" id="code-input" placeholder="CHEONGI-XXXX-2026" autocomplete="off"><button class="btn btn-gold btn-sm" data-code-submit>등록</button></div>';
-    h += '<p class="code-hint" style="margin-bottom:2px">시안 체험용 코드</p>' +
-      '<ul class="code-list">' +
-      '<li><span>정밀 사주</span><code>CHEONGI-SAJU-2026</code></li>' +
-      '<li><span>2인 동반</span><code>CHEONGI-TWO-2026</code></li>' +
-      '<li><span>VIP 전체 개방</span><code>CHEONGI-VIP-2026</code></li></ul>';
-    h += '<p class="code-hint">정식 오픈 후에는 결제 완료 시 발급되는 코드가 이 자리에서 쓰입니다. 결제 상태를 지우려면 브라우저 저장 데이터를 삭제하시면 됩니다.</p>';
+    h += '<p class="code-hint">코드는 복채를 보내신 분께 따로 발급됩니다. 결제 상태를 지우려면 브라우저 저장 데이터를 삭제하시면 됩니다.</p>';
   }
   h += '</div>';
   el('pay-body').innerHTML = h;
@@ -939,14 +983,14 @@ function renderPay(){
   if (inp) inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') submitCode(); });
 }
 function paySuccessPanel(p){
-  var h = '<div class="pay-done"><div class="tick">✓</div><h4>' + p.name + ' 잠금이 풀렸습니다</h4>' +
-    '<p>' + (p === PLAN.saju ? '10년 대운 · 2026~2027 12개월 운세 · 재물운 · 신살 · PDF까지 모두 열렸습니다.' : p === PLAN.two ? '두 사람의 정밀 풀이와 궁합이 열렸습니다.' : '사이트 전체가 열렸습니다. 궁합·택일·작명·아이사주·타로를 그대로 보세요.') + '</p>' +
-    '<p style="margin-top:14px;font-size:11.5px;color:var(--muted-2)">테스트 결제 · 실제 금액은 청구되지 않았습니다.</p>' +
+  var h = '<div class="pay-done"><div class="tick">✓</div><h4>전체 풀이가 열렸습니다</h4>' +
+    '<p>10년 대운 · 2026~2027 12개월 운세 · 재물운 · 신살 · PDF에<br>궁합·택일·작명·아이사주·타로까지 모두 열렸습니다.</p>' +
+    '<p style="margin-top:14px;font-size:11.5px;color:var(--muted-2)">복채 9,900원 · 카카오페이 송금</p>' +
     '<button class="btn btn-gold btn-block" data-pay-done style="margin-top:18px">' + (state.saju ? '내 리포트 보기' : '무료 미리보기로 가기') + '</button></div>';
   el('pay-body').innerHTML = h;
 }
 function processingThenSuccess(p){
-  el('pay-body').innerHTML = '<div class="pay-done"><div class="tick">✓</div><h4>결제를 확인하는 중…</h4><p>잠시만 기다려 주세요.</p></div>';
+  el('pay-body').innerHTML = '<div class="pay-done"><div class="tick">✓</div><h4>복채를 확인하고 있어요…</h4><p>잠금을 풀고 있습니다. 잠시만 기다려 주세요.</p></div>';
   setTimeout(function(){
     p.grants.forEach(function(g){ state.ents[g] = true; });
     save();
@@ -978,9 +1022,293 @@ function submitCode(){
   var p = PLAN[g];
   p.grants.forEach(function(x){ state.ents[x] = true; });
   save(); applyLocks();
-  toast('이용권 코드가 확인되었습니다 — ' + p.name + ' 잠금 해제');
+  toast('이용권 코드가 확인되었습니다 — 전체 풀이 열림');
   if (window.CG_FILM && window.CG_FILM.playUnlock) window.CG_FILM.playUnlock(function(){ paySuccessPanel(p); });
   else paySuccessPanel(p);
+}
+
+
+/* ============================================================
+   v3.1 — 2027 정미년 행운 카드 · 고민 코멘트 · 외모·점 · 개운 배경
+   ============================================================ */
+var ELEM_META = [
+  { k:'목', h:'木', color:'#7fbf95', dir:'동쪽', item:'초록빛·화분·나무', word:'뻗어 나가는' },
+  { k:'화', h:'火', color:'#e0785c', dir:'남쪽', item:'붉은 빛·촛불', word:'밝게 타오르는' },
+  { k:'토', h:'土', color:'#d3b273', dir:'중앙', item:'황토빛·도자기', word:'단단히 쌓이는' },
+  { k:'금', h:'金', color:'#dcdad0', dir:'서쪽', item:'흰빛·금속', word:'깨끗이 정리되는' },
+  { k:'수', h:'水', color:'#7c9ad0', dir:'북쪽', item:'검푸른 빛·물', word:'깊게 흐르는' }
+];
+
+/* ---------- 2027 정미년 행운 두 가지 ---------- */
+function luckyOf(s){
+  var a = s.a;
+  var list = monthFortuneOf(s, 2027);
+  var best = null;
+  list.forEach(function(m){
+    if (m.grade === 'good' && (!best || m.note.indexOf('용신') >= 0)) best = m;
+  });
+  if (!best) best = list.filter(function(m){ return m.grade !== 'care'; })[0] || list[0];
+  var yong = ELEM_META[a.yong];
+  var seun = seunOf(s, 2027);
+  return {
+    month: best,
+    yong: yong,
+    seun: seun,
+    line: GAN_H[s.dGan] + ZHI_H[s.dZhi] + '일 · 2027 ' + GAN_H[seun.gan] + ZHI_H[seun.zhi] + '년 ' + seun.sipsin
+  };
+}
+
+function roundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawLuckyCard(s){
+  var L = luckyOf(s);
+  var W = 900, H = 1280;
+  var c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  var x = c.getContext('2d');
+
+  var bg = x.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, '#0b0812'); bg.addColorStop(0.55, '#1a1024'); bg.addColorStop(1, '#0a0710');
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+
+  var glow = x.createRadialGradient(450, 300, 30, 450, 300, 620);
+  glow.addColorStop(0, 'rgba(216,178,94,.26)');
+  glow.addColorStop(0.55, 'rgba(216,178,94,.06)');
+  glow.addColorStop(1, 'rgba(216,178,94,0)');
+  x.fillStyle = glow; x.fillRect(0, 0, W, H);
+
+  // 금테 두 겹
+  x.strokeStyle = 'rgba(216,178,94,.75)'; x.lineWidth = 3;
+  roundRect(x, 34, 34, W - 68, H - 68, 22); x.stroke();
+  x.strokeStyle = 'rgba(216,178,94,.28)'; x.lineWidth = 1.4;
+  roundRect(x, 50, 50, W - 100, H - 100, 16); x.stroke();
+
+  x.textAlign = 'center';
+  x.fillStyle = 'rgba(241,221,166,.92)';
+  x.font = '500 26px "Noto Serif KR", serif';
+  x.fillText('天 機 堂', 450, 122);
+  x.fillStyle = 'rgba(246,241,230,.55)';
+  x.font = '400 17px "Noto Sans KR", sans-serif';
+  x.fillText('2027 丁未年 · 幸 運 符', 450, 158);
+
+  // 일주 원형 인장
+  x.beginPath(); x.arc(450, 402, 148, 0, Math.PI * 2);
+  x.fillStyle = 'rgba(10,8,16,.72)'; x.fill();
+  x.strokeStyle = 'rgba(216,178,94,.6)'; x.lineWidth = 2; x.stroke();
+  x.beginPath(); x.arc(450, 402, 136, 0, Math.PI * 2);
+  x.strokeStyle = 'rgba(216,178,94,.24)'; x.lineWidth = 1; x.stroke();
+  x.fillStyle = '#f1dda6';
+  x.font = '500 96px "Noto Serif KR", serif';
+  x.fillText(GAN_H[s.dGan] + ZHI_H[s.dZhi], 450, 418);
+  x.fillStyle = 'rgba(246,241,230,.5)';
+  x.font = '400 18px "Noto Sans KR", sans-serif';
+  x.fillText('日 柱', 450, 468);
+  x.fillStyle = 'rgba(246,241,230,.34)';
+  x.font = '400 15px "Noto Sans KR", sans-serif';
+  x.fillText(s.solar.year + '.' + pad2(s.solar.month) + '.' + pad2(s.solar.day) + ' · ' + (s.gender === 'm' ? '남' : '여'), 450, 500);
+
+  // 이름
+  x.fillStyle = '#fbf6ea';
+  x.font = '500 34px "Noto Serif KR", serif';
+  x.fillText((s.name ? s.name + ' 님의 ' : '나의 ') + '정미년', 450, 604);
+  x.fillStyle = 'rgba(246,241,230,.5)';
+  x.font = '400 16px "Noto Sans KR", sans-serif';
+  x.fillText(L.line, 450, 636);
+
+  // 행운 두 가지
+  function row(y, no, label, value, sub){
+    x.strokeStyle = 'rgba(216,178,94,.3)'; x.lineWidth = 1;
+    roundRect(x, 96, y, W - 192, 118, 14); x.stroke();
+    x.textAlign = 'left';
+    x.fillStyle = 'rgba(216,178,94,.75)';
+    x.font = '500 16px "Noto Sans KR", sans-serif';
+    x.fillText(no + '  ' + label, 128, y + 40);
+    x.fillStyle = '#f1dda6';
+    x.font = '500 34px "Noto Serif KR", serif';
+    x.fillText(value, 128, y + 84);
+    x.fillStyle = 'rgba(246,241,230,.55)';
+    x.font = '400 15px "Noto Sans KR", sans-serif';
+    x.fillText(sub, 128, y + 106);
+    x.textAlign = 'center';
+  }
+  row(690, '①', '행운의 달', '2027년 ' + L.month.label + ' · ' + L.month.gz, L.month.note);
+  row(828, '②', '나를 채우는 기운', L.yong.k + '(' + L.yong.h + ') · ' + L.yong.dir, L.yong.item + '을 곁에 두세요');
+
+  // 꼬리말
+  x.fillStyle = 'rgba(246,241,230,.4)';
+  x.font = '400 15px "Noto Sans KR", sans-serif';
+  x.fillText('복채 없이 나눠 드리는 무료 카드입니다 · 0원 · 가입 없이', 450, 1052);
+  x.fillStyle = 'rgba(216,178,94,.55)';
+  x.font = '400 14px "Noto Sans KR", sans-serif';
+  x.fillText('입춘 기준 연주 · 24절기 월주 · JDN 일주 · 오호둔·오서둔 시간', 450, 1080);
+
+  x.textAlign = 'center';
+  x.fillStyle = 'rgba(216,178,94,.62)';
+  x.font = '500 15px "Noto Sans KR", sans-serif';
+  x.fillText('天機堂 · 천기당', 450, 1170);
+
+  return c;
+}
+
+function renderLuckyCard(){
+  var birth = currentBirth();
+  var s = buildSaju(birth);
+  if (s.error){ toast(s.error); return; }
+  var canvas = drawLuckyCard(s);
+  var url = canvas.toDataURL('image/png');
+  var img = el('lucky-img'), empty = el('lucky-empty'), saveL = el('lucky-save');
+  img.src = url;
+  img.classList.remove('hidden');
+  if (empty) empty.classList.add('hidden');
+  saveL.href = url;
+  saveL.setAttribute('download', '천기당_2027_정미년_행운카드' + (s.name ? '_' + s.name : '') + '.png');
+  saveL.classList.remove('hidden');
+  var note = el('lucky-note');
+  if (note) note.textContent = (s.name ? s.name + ' 님' : '내') + ' 일주 ' + GAN_H[s.dGan] + ZHI_H[s.dZhi] + ' · 2027 정미년 행운 두 가지를 카드에 담았습니다. 이미지로 저장해 두세요.';
+}
+
+function initLucky(){
+  var btn = el('lucky-make');
+  if (!btn) return;
+  btn.addEventListener('click', renderLuckyCard);
+}
+
+/* ---------- 고민 한 줄 맞춤 코멘트 ---------- */
+function concernNote(s){
+  var c = (s.concern || '').trim();
+  if (!c) return '';
+  var t = c;
+  var a = s.a, yong = ELEM_META[a.yong];
+  var advice;
+  if (/돈|재물|수입|매출|월급|투자|빚|대출/.test(t))
+    advice = '돈 문제는 ' + yong.k + ' 기운이 드는 달에 움직이면 회수율이 높습니다. 먼저 새는 구멍(고정비·미수금)을 막고, ' + yong.item + '을 곁에 두세요.';
+  else if (/사업|장사|창업|가게|영업|일감|계약/.test(t))
+    advice = '판을 넓히는 결정은 대운이 트이는 구간에, 사람을 들이는 결정은 ' + yong.k + ' 기운이 강한 달에 하세요. 말로 한 약속은 문서로 남기는 것이 이 명식에 특히 중요합니다.';
+  else if (/이직|직장|회사|진로|취업|사직|퇴사/.test(t))
+    advice = '지금 자리를 옮길지는 이직의 이익보다 몸이 버티는지를 먼저 보세요. ' + yong.k + ' 기운의 달에 면접·협상이 붙고, 서두른 이동은 되돌아오는 힘이 큽니다.';
+  else if (/연애|결혼|이별|인연|배우자|남자친구|여자친구/.test(t))
+    advice = '인연은 조건보다 결이 맞는지로 보세요. ' + yong.dir + ' 방향의 만남(모임·소개·출장)이 길하고, 감정이 앞설 때는 하루를 두고 답하는 편이 오래갑니다.';
+  else if (/건강|몸|병|수술|다이어트|체중/.test(t))
+    advice = '몸의 신호는 이 명식에서 ' + yong.k + ' 기운이 모자랄 때 먼저 흔들립니다. 잠과 물, ' + yong.item + '을 챙기고 무리한 단식·과로는 피하세요. (의학적 진단을 대체하지 않습니다.)';
+  else if (/시험|공부|자격|합격|유학/.test(t))
+    advice = '벼락치기보다 반복이 붙는 명식입니다. ' + yong.k + ' 기운의 달에 집중 구간을 몰아 두면 결과가 남습니다.';
+  else if (/이사|집|부동산|전세|매수/.test(t))
+    advice = '집은 값보다 방향과 채광을 보세요. ' + yong.dir + ' 쪽 창과 ' + yong.k + ' 기운의 마감이 이 명식에 맞습니다. 계약은 길일을 골라 서두르지 마세요.';
+  else if (/자녀|아이|아들|딸|육아|학원/.test(t))
+    advice = '아이 문제는 부모의 기대보다 아이의 결을 먼저 보세요. 이 명식은 밀어붙이는 방식보다 같이 해 보여 주는 쪽이 통합니다.';
+  else
+    advice = '그 고민은 ' + yong.k + ' 기운을 채우는 쪽에서 실마리가 풀립니다. 결정을 ' + yong.dir + ' 자리에서, 하루 두고 다시 보면 흔들림이 줄어듭니다.';
+  return '<div class="card" style="border-color:rgba(216,178,94,.3);margin-bottom:18px">' +
+    '<div class="card-head"><h3>물으신 고민에 대하여</h3><span class="card-num">Q</span></div>' +
+    '<div class="essay" style="margin-top:0"><p><b style="color:var(--gold-lt)">“' + esc(t) + '”</b></p><p>' + advice + '</p></div></div>';
+}
+
+/* ---------- 외모·점 ---------- */
+var LOOK_GAN = {
+  '甲': { s:'곧은 큰 키', t:'키가 크고 곧은 골격' },
+  '乙': { s:'가느다란 선', t:'가늘고 부드러운 선' },
+  '丙': { s:'환한 이목구비', t:'이목구비가 또렷하고 환한 인상' },
+  '丁': { s:'깊은 눈매', t:'눈매가 깊고 분위기가 부드러움' },
+  '戊': { s:'듬직한 골격', t:'넓고 듬직한 골격' },
+  '己': { s:'고른 살결', t:'살결이 고르고 단정한 인상' },
+  '庚': { s:'각이 선 턱', t:'각이 선 얼굴과 단단한 턱' },
+  '辛': { s:'고운 백색 피부', t:'결이 고운 백색 피부와 갸름한 선' },
+  '壬': { s:'큰 눈과 넓은 흐름', t:'눈이 크고 흐름이 넓은 인상' },
+  '癸': { s:'물기 어린 눈빛', t:'차분하고 물기 어린 눈빛' }
+};
+var LOOK_TALK = [
+  '결론부터 말하는 습관 — 상대가 따라올 여지를 남겨 두면 신뢰가 커집니다.',
+  '말끝을 흐리는 습관 — 한 번 더 분명히 맺어 주면 오해가 줄어듭니다.',
+  '상대 말을 끊는 습관 — 한 박자 쉬어 듣는 것만으로 인연이 달라집니다.',
+  '혼잣말로 정리하는 습관 — 그대로 꺼내 놓으면 사람이 모입니다.',
+  '과하게 겸손해하는 습관 — 받은 칭찬은 그대로 받아 두세요.',
+  '약속 시간을 앞당겨 잡는 습관 — 그 여유가 신용이 됩니다.',
+  '농담으로 감정을 덮는 습관 — 한 번은 진심으로 말해 보세요.',
+  '확인 질문을 반복하는 습관 — 한 번에 정리해 말하면 더 믿음이 갑니다.',
+  '큰 소리로 웃는 습관 — 이 명식의 가장 큰 무기입니다. 아끼지 마세요.',
+  '끝까지 듣고 답하는 습관 — 느려 보여도 가장 오래 신뢰를 쌓습니다.'
+];
+function lookBlock(s){
+  var a = s.a;
+  var baseH = s.gender === 'm' ? 172 : 160;
+  var lo = Math.round(21 * baseH * baseH / 10000), hi = Math.round(23 * baseH * baseH / 10000);
+  var dGanH = GAN_H[s.dGan];
+  var idx = (s.dGan * 3 + s.dZhi) % LOOK_TALK.length;
+  var face = LOOK_GAN[dGanH] || { s:'단정한 인상', t:'단정하고 결이 고른 인상' };
+  var h = '<div class="card-head" style="margin:26px 0 10px"><h3>외모·점 — 적정 몸무게와 살릴 점</h3><span class="card-num">LOOK</span></div>';
+  h += '<div class="look-grid">' +
+    '<div class="look"><span>적정 몸무게</span><b>' + lo + '~' + hi + 'kg</b><p>' + baseH + 'cm 기준(BMI 21~23). 이 명식은 급한 감량보다 ' + ELEM_META[a.yong].k + ' 기운을 채우는 식사·수면이 먼저입니다.</p></div>' +
+    '<div class="look"><span>얼굴·인상</span><b>' + face.s + '</b><p>' + face.t + '. ' + ELEM_META[a.yong].item + ' 계열의 소품이 얼굴빛을 살립니다.</p></div>' +
+    '<div class="look"><span>살릴 점</span><b>말버릇</b><p>' + LOOK_TALK[idx] + '</p></div>' +
+    '</div>';
+  return h;
+}
+
+/* ---------- 개운 배경화면 5종 ---------- */
+var WALLS = [
+  { name:'금빛 밤', han:'財', top:'#1a1409', mid:'#2b2010', bot:'#0a0805', tone:'rgba(241,221,166,.9)', line:'돈의 그릇을 넓히는 밤' },
+  { name:'먹빛 물결', han:'運', top:'#080d16', mid:'#0f1a2b', bot:'#05070c', tone:'rgba(190,214,246,.9)', line:'깊은 물이 크게 흐른다' },
+  { name:'붉은 노을', han:'緣', top:'#1c0d0c', mid:'#33150f', bot:'#0b0605', tone:'rgba(255,206,178,.9)', line:'붉은 인연이 오래 간다' },
+  { name:'청록 새벽', han:'靜', top:'#08140f', mid:'#0d2419', bot:'#040a07', tone:'rgba(190,235,203,.9)', line:'고요할 때 길이 열린다' },
+  { name:'백자 달', han:'成', top:'#121214', mid:'#20202a', bot:'#08080b', tone:'rgba(240,240,246,.92)', line:'맑게 비우면 이루어진다' }
+];
+function drawWall(kind){
+  var w = WALLS[kind];
+  var W = 1080, H = 1920;
+  var c = document.createElement('canvas'); c.width = W; c.height = H;
+  var x = c.getContext('2d');
+  var g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, w.top); g.addColorStop(0.52, w.mid); g.addColorStop(1, w.bot);
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  var rg = x.createRadialGradient(W / 2, H * 0.36, 40, W / 2, H * 0.36, H * 0.55);
+  rg.addColorStop(0, w.tone.replace(/[\d.]+\)$/, '.16)'));
+  rg.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = rg; x.fillRect(0, 0, W, H);
+  x.textAlign = 'center';
+  x.fillStyle = w.tone;
+  x.globalAlpha = 0.9;
+  x.font = '500 300px "Noto Serif KR", serif';
+  x.fillText(w.han, W / 2, H * 0.42);
+  x.globalAlpha = 1;
+  x.fillStyle = 'rgba(255,255,255,.72)';
+  x.font = '400 34px "Noto Serif KR", serif';
+  x.fillText(w.line, W / 2, H * 0.72);
+  x.fillStyle = 'rgba(255,255,255,.34)';
+  x.font = '400 24px "Noto Sans KR", sans-serif';
+  x.fillText('天機堂 · 천기당', W / 2, H * 0.78);
+  return c;
+}
+function saveWall(kind){
+  var c = drawWall(kind);
+  c.toBlob(function(b){
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = '천기당_개운배경_' + (kind + 1) + '_' + WALLS[kind].name + '.png';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+    toast('개운 배경화면 ' + (kind + 1) + '번을 저장했습니다.');
+  }, 'image/png');
+}
+function wallBlock(s){
+  var a = s.a;
+  var h = '<div class="card-head" style="margin:26px 0 8px"><h3>개운 배경화면 5종</h3><span class="card-num">WALLPAPER</span></div>';
+  h += '<p class="form-note" style="margin-bottom:10px">이 명식의 용신 ' + ELEM_META[a.yong].k + '(' + ELEM_META[a.yong].h + ') 기운을 색과 글자로 담았습니다. 받아서 휴대폰 배경으로 두면 됩니다.</p>';
+  h += '<div class="wall-grid">';
+  WALLS.forEach(function(w, i){
+    h += '<div class="wall"><span class="wa" aria-hidden="true"><i style="background:linear-gradient(180deg,' + w.top + ',' + w.mid + ' 52%,' + w.bot + ')"></i>' +
+      '<b style="color:' + w.tone + '">' + w.han + '</b><em>' + w.name + '</em></span>' +
+      '<button class="wb" type="button" data-wall="' + i + '">저장</button></div>';
+  });
+  h += '</div>';
+  return h;
 }
 
 /* ============================================================
@@ -988,7 +1316,7 @@ function submitCode(){
    ============================================================ */
 var DOCS = {
   terms: {
-    title:'이용약관', sub:'시안용 약관 초안입니다 — 정식 오픈 시 법률 검토를 거쳐 확정됩니다.',
+    title:'이용약관', sub:'천기당 이용약관입니다.',
     body:'<h4>제1조 (목적)</h4><p>본 약관은 천기당(이하 “회사”)이 제공하는 사주·타로 등 디지털 콘텐츠 서비스의 이용 조건과 절차를 정합니다.</p>' +
       '<h4>제2조 (서비스의 내용)</h4><p>회사는 생년월일시를 기반으로 한 명리 풀이, 타로 해석, PDF 리포트 등을 제공합니다. 모든 풀이는 전통 명리학에 기반한 참고 정보이며, 의학적 진단·법률 자문·투자 판단을 대체하지 않습니다.</p>' +
       '<h4>제3조 (이용자의 의무)</h4><p>이용자는 타인의 생년월일시를 입력할 경우 해당 정보를 제공할 권한이 있어야 합니다. 서비스로 얻은 풀이를 상업적으로 무단 복제·배포할 수 없습니다.</p>' +
@@ -996,19 +1324,19 @@ var DOCS = {
       '<h4>제5조 (책임의 한계)</h4><p>풀이 결과에 따른 이용자의 결정과 그 결과에 대한 책임은 이용자에게 있습니다.</p>'
   },
   privacy: {
-    title:'개인정보처리방침', sub:'시안 기준입니다. 실제 오픈 시 수집 항목과 보유 기간이 확정됩니다.',
-    body:'<h4>1. 수집하는 정보</h4><p>이름(선택), 생년월일시, 성별, 고민 내용(선택). 결제 시 결제대행사가 카드 정보를 직접 처리하며, 회사는 카드번호를 저장하지 않습니다.</p>' +
+    title:'개인정보처리방침', sub:'천기당 개인정보처리방침입니다.',
+    body:'<h4>1. 수집하는 정보</h4><p>이름(선택), 생년월일시, 성별, 고민 내용(선택). 복채는 카카오페이 송금으로 받으며, 회사는 카드번호·계좌번호를 수집하거나 저장하지 않습니다.</p>' +
       '<h4>2. 이용 목적</h4><p>사주·궁합·택일·작명 등 풀이 결과의 생성과 열람 권한 관리에만 사용합니다.</p>' +
-      '<h4>3. 보관과 파기</h4><p>이 시안은 입력값을 서버로 보내지 않습니다. 브라우저 저장소(localStorage)에만 남으며, 브라우저 데이터를 지우면 즉시 사라집니다.</p>' +
+      '<h4>3. 보관과 파기</h4><p>입력값은 서버로 보내지 않습니다. 브라우저 저장소(localStorage)에만 남으며, 브라우저 데이터를 지우면 즉시 사라집니다.</p>' +
       '<h4>4. 제3자 제공</h4><p>법령에 따른 경우를 제외하고 이용자의 정보를 제3자에게 제공하지 않습니다.</p>' +
       '<h4>5. 이용자의 권리</h4><p>언제든지 열람·정정·삭제를 요청할 수 있습니다.</p>'
   },
   refund: {
-    title:'환불안내', sub:'디지털 콘텐츠의 특성을 반영한 시안 기준입니다.',
+    title:'환불안내', sub:'디지털 콘텐츠의 특성을 반영한 기준입니다.',
     body:'<h4>청약철회</h4><p>결제 후 <b>결과를 열람하기 전</b>에는 7일 이내 전액 환불됩니다. 결과 열람(잠금 해제) 이후에는 디지털 콘텐츠의 특성상 청약철회가 제한됩니다.</p>' +
       '<h4>환불이 되는 경우</h4><ul><li>결제 후 결과가 열리지 않거나 오류가 지속되는 경우</li><li>같은 결제가 중복으로 이루어진 경우</li><li>서비스가 제공되지 못한 경우</li></ul>' +
-      '<h4>환불 절차</h4><p>문의 이메일로 결제 일시·결제 수단·오류 화면을 보내 주시면 확인 후 3영업일 이내 처리합니다. 카드 결제는 카드사 정책에 따라 3~7영업일이 걸릴 수 있습니다.</p>' +
-      '<h4>시안 안내</h4><p>이 페이지의 결제는 테스트이며 실제 금액이 청구되지 않습니다. 따라서 이 시안에서는 환불이 발생하지 않습니다.</p>'
+      '<h4>환불 절차</h4><p>문의 이메일로 복채를 보낸 날짜·금액과 오류 화면을 보내 주시면 확인 후 3영업일 이내 처리합니다. 카카오페이 송금은 보낸 계좌로 다시 돌려드립니다.</p>' +
+      '<h4>복채 금액</h4><p>천기당의 복채는 9,900원 한 번입니다. 결과가 열리지 않았는데 금액이 나간 경우에는 전액 돌려드립니다.</p>'
   },
   disclaimer: {
     title:'풀이 유의사항', sub:'',
@@ -1016,20 +1344,19 @@ var DOCS = {
   },
   contact: {
     title:'문의하기', sub:'',
-    body:'<p>결제·열람 오류, 코드 문의는 아래로 보내 주세요. 확인 후 순차 답변드립니다.</p><p style="font-size:14px;color:var(--gold-lt)">문의 이메일 · <span style="border-bottom:1px dashed rgba(216,178,94,.4)">[문의 이메일]</span></p><p style="font-size:12px;color:var(--muted-2)">※ 시안 단계라 실제 수신 주소는 아직 연결되어 있지 않습니다. 정식 오픈 시 사업자 정보와 함께 표기됩니다.</p>'
+    body:'<p>복채·열람 오류, 이용권 코드 문의는 아래로 보내 주세요. 확인 후 순차 답변드립니다.</p><p style="font-size:14px;color:var(--gold-lt)">문의 이메일 · <span style="border-bottom:1px dashed rgba(216,178,94,.4)">[문의 이메일]</span></p><p style="font-size:12px;color:var(--muted-2)">※ 사업자 정보와 함께 안내드립니다.</p>'
   },
   pricing: {
-    title:'요금 안내', sub:'필요한 것만 골라 담으세요. 결제 즉시 이 화면에서 열립니다.',
-    body:'<h4>정밀 사주 · 19,900원</h4><p>내 명식 1개 · 15쪽 정밀 풀이 · 10년 대운 · 올해·내년 12개월 운세 · 재물운 · 신살·귀인 · PDF 저장.</p>' +
-      '<h4>2인 동반 · 29,800원</h4><p>나 + 지인 1명(1인당 14,900원) · 두 명식 각각 정밀 풀이와 PDF 2부.</p>' +
-      '<h4>VIP 전체 개방 · 39,900원</h4><p>정밀 사주 전부 + 궁합·택일·작명·아이사주·타로 전 메뉴 무제한. 새 명식 추가 결제 없음.</p>' +
-      '<p style="font-size:11.5px;color:var(--muted-2)">오늘의 운세는 누구나 무료입니다. 표시된 가격은 시안 체험용이며 실제 카드 승인·청구는 일어나지 않습니다.</p>' +
-      '<div class="form-actions" style="margin-top:10px"><button class="btn btn-gold btn-sm" data-plan="saju">정밀 사주 열기</button><button class="btn btn-ghost btn-sm" data-plan="vip">VIP 열기</button></div>'
+    title:'복채 안내', sub:'복채는 9,900원 한 번만 보내시면 됩니다. 보내신 그 화면에서 전체 풀이가 열립니다.',
+    body:'<h4>천기당 전체 풀이 · 9,900원</h4><p>사주 15쪽 정밀 풀이 · 10년 대운 · 2026·2027 12개월 신년운세 · 재물운 · 신살·귀인 · PDF 저장에 궁합·택일·작명·아이사주·타로까지 전 메뉴가 한 번에 열립니다.</p>' +
+      '<h4>보내는 방법</h4><ul><li>휴대폰 · 아래 <b>카카오페이로 9,900원 복채 보내기</b> 버튼</li><li>PC · 결제 창의 QR코드를 휴대폰 카메라로 스캔</li><li>보내신 뒤 <b>송금 완료 · 전체 풀이 열기</b>를 누르면 잠금이 풀립니다.</li></ul>' +
+      '<p style="font-size:11.5px;color:var(--muted-2)">오늘의 운세와 사주 미리보기는 누구나 무료입니다.</p>' +
+      '<div class="form-actions" style="margin-top:10px"><button class="btn btn-gold btn-sm" data-plan="full">전체 풀이 열기 · 9,900원</button><button class="btn btn-ghost btn-sm" data-doc="code">이용권 코드</button></div>'
   },
   code: {
     title:'이용권 코드 등록', sub:'발급받은 코드로 잠금을 해제합니다.',
     body:'<div class="code-row"><input class="ctrl" id="doc-code-input" placeholder="CHEONGI-XXXX-2026" autocomplete="off"><button class="btn btn-gold btn-sm" data-doc-code>등록</button></div>' +
-      '<p class="code-hint" style="margin-bottom:2px">시안 체험용 코드</p><ul class="code-list"><li><span>정밀 사주</span><code>CHEONGI-SAJU-2026</code></li><li><span>2인 동반</span><code>CHEONGI-TWO-2026</code></li><li><span>VIP 전체 개방</span><code>CHEONGI-VIP-2026</code></li></ul>'
+      '<p class="code-hint">복채를 보내신 분께 발급되는 코드입니다. 코드 하나로 전체 풀이가 열립니다.</p>'
   }
 };
 function openDoc(key){
@@ -1078,7 +1405,7 @@ function initGlobalClicks(){
     var planBtn = t.closest('[data-plan]');
     if (planBtn){ openPay(planBtn.getAttribute('data-plan')); return; }
     var codeOpen = t.closest('[data-code-open]');
-    if (codeOpen){ openPay('saju', 'code'); return; }
+    if (codeOpen){ openPay('full', 'code'); return; }
     if (t.closest('[data-close]')){ closeModals(); return; }
     var docBtn = t.closest('[data-doc]');
     if (docBtn){ openDoc(docBtn.getAttribute('data-doc')); return; }
@@ -1086,9 +1413,13 @@ function initGlobalClicks(){
     if (payTab){ state.payTab = payTab.getAttribute('data-paytab'); renderPay(); return; }
     var method = t.closest('[data-method]');
     if (method){ state.payMethod = method.getAttribute('data-method'); renderPay(); return; }
-    if (t.closest('[data-testpay]')){ processingThenSuccess(PLAN[state.payPlan] || PLAN.saju); return; }
+    if (t.closest('[data-paid]')){ processingThenSuccess(PLAN.full); return; }
     if (t.closest('[data-code-submit]')){ submitCode(); return; }
     if (t.closest('[data-pay-done]')){ revealReport(); return; }
+    var wall = t.closest('[data-wall]');
+    if (wall){ saveWall(+wall.getAttribute('data-wall')); return; }
+    var cp = t.closest('[data-copy]');
+    if (cp){ copyText(cp.getAttribute('data-copy')); return; }
     var theme = t.closest('[data-theme]');
     if (theme){
       state.theme = theme.getAttribute('data-theme');
@@ -1151,6 +1482,7 @@ function init(){
   initReaction();
   initFaq();
   initGlobalClicks();
+  initLucky();
   buildFan();
   renderToday();
 
