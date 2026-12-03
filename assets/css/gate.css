@@ -207,3 +207,12 @@
   .gate-curtain{transition-duration:.01ms}
   .gate-dust{display:none}
 }
+
+/* ---------- v3.2: 버튼 포커스 링 정리 (대문 CTA 겹테두리 제거) ---------- */
+.gate-btn:focus{outline:none}
+.gate-btn:focus-visible{outline:2px solid rgba(241,221,166,.85);outline-offset:4px}
+@media (max-width:760px){
+  .gate-btn:focus-visible{outline-offset:3px}
+  /* 모바일에는 메뉴 바 인라인 사운드 칩이 있으므로 플로팅 버튼은 쓰지 않는다 */
+  .sound-btn{display:none}
+}

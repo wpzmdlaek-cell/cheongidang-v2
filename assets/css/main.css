@@ -365,7 +365,7 @@ textarea.ctrl{height:auto;min-height:88px;padding:13px 14px;line-height:1.6;resi
 
 /* ---------- locked blocks ---------- */
 .locked{position:relative;border-radius:var(--r-lg);overflow:hidden}
-.locked .lock-body{filter:blur(6px) saturate(.75);opacity:.55;pointer-events:none;user-select:none;transition:.4s;max-height:520px;overflow:hidden}
+.locked .lock-body{filter:blur(6px) saturate(.75);opacity:.55;pointer-events:none;user-select:none;transition:.4s;max-height:300px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,rgba(0,0,0,.25) 88%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 62%,rgba(0,0,0,.25) 88%,transparent 100%)}
 .locked .lock-veil{
   position:absolute;inset:0;display:grid;place-items:center;align-content:center;text-align:center;gap:10px;
   background:radial-gradient(70% 70% at 50% 50%,rgba(9,7,14,.42),rgba(9,7,14,.86));
@@ -377,7 +377,7 @@ textarea.ctrl{height:auto;min-height:88px;padding:13px 14px;line-height:1.6;resi
 .lock-veil h4{font-family:var(--serif);font-size:16px;color:var(--gold-lt);font-weight:500}
 .lock-veil p{font-size:calc(12px * var(--fs-scale));color:var(--muted);max-width:38ch;line-height:1.7}
 .lock-veil .btn{margin-top:6px}
-.locked.open .lock-body{filter:none;opacity:1;pointer-events:auto;user-select:auto;max-height:none;overflow:visible}
+.locked.open .lock-body{filter:none;opacity:1;pointer-events:auto;user-select:auto;max-height:none;overflow:visible;-webkit-mask-image:none;mask-image:none}
 .locked.open .lock-veil{display:none}
 
 /* ---------- daewoon ---------- */
@@ -685,10 +685,11 @@ textarea.ctrl{height:auto;min-height:88px;padding:13px 14px;line-height:1.6;resi
 
 /* ---------- toast ---------- */
 .toast{
-  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);z-index:200;
-  padding:13px 22px;border-radius:999px;background:rgba(24,18,36,.96);border:1px solid rgba(216,178,94,.35);
-  font-size:13px;color:var(--cream);opacity:0;pointer-events:none;transition:.35s;
-  box-shadow:0 18px 44px -16px rgba(0,0,0,.9);max-width:calc(100vw - 40px);
+  position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,20px);z-index:200;
+  padding:12px 20px;border-radius:14px;background:rgba(24,18,36,.97);border:1px solid rgba(216,178,94,.35);
+  font-size:12.5px;line-height:1.5;color:var(--cream);opacity:0;pointer-events:none;transition:.35s;
+  box-shadow:0 18px 44px -16px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05);
+  max-width:min(360px,calc(100vw - 44px));text-align:center;text-wrap:balance;
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
@@ -857,3 +858,298 @@ textarea.ctrl{height:auto;min-height:88px;padding:13px 14px;line-height:1.6;resi
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* ============================================================
+   v3.2 — 결제 창 다크 골드 재설계 · 타이포 디테일 · 마감 정리
+   ============================================================ */
+
+/* ---------- 읽기 좋은 줄바꿈 (외톨이 줄 방지) ---------- */
+h1,h2,h3,h4,.q-title,.lucky-title,.faq-q,.pay-title,.pay-done h4{text-wrap:balance}
+p,li,figcaption,.form-note,.q-note,.kpay-desc,.pay-hint,.pt-line,.ftr-line,.help p,.mini .mt p,
+.dw .pk,.mo-card .mtip,.date-item .dr,.look p,.tr-block p,.essay p,.pay-consent .pc-txt b{text-wrap:pretty}
+.nowrap,.pt-nowrap{white-space:nowrap}
+
+/* ---------- 카드 마감 통일 (테두리·라운딩·여백) ---------- */
+.col .card{--card-r:20px;--hairline:rgba(217,185,120,.2)}
+.card-head .card-num{font-size:10.5px;letter-spacing:.16em;color:rgba(216,178,94,.72);white-space:nowrap}
+.card-head h3{line-height:1.34}
+.card-head + .essay{margin-top:0}
+.card .essay h4{letter-spacing:-.005em}
+.card-head + .essay > p:first-child,.card-head + .essay > h4:first-child{margin-top:0}
+
+/* 내부 블록(미니·룩·타로 등)은 카드와 다른 결로 — 라운딩 12 유지, 테두리 한 단계 옅게 */
+.mini,.look,.luck-cell,.dw,.mo-card,.slot,.date-item,.name-card,.summary{border-color:rgba(246,241,230,.07)}
+
+/* ---------- 히어로 · 폼 ---------- */
+.q-field > span i{letter-spacing:.02em}
+.quick .ctrl:focus-visible,.card .ctrl:focus-visible{outline:none}
+
+/* ---------- 오늘 탭: 점수 옆 뱃지가 늘어나지 않게 ---------- */
+.score-line{align-items:center;gap:18px}
+.score-line > div{min-width:0}
+.score-line .chip.solid{display:inline-flex;align-items:center;gap:6px;padding:6px 12px}
+.score-ring{box-shadow:inset 0 0 0 1px rgba(216,178,94,.12)}
+@media (max-width:760px){
+  .luck-grid{grid-template-columns:1fr 1fr}
+  .luck-grid .luck-cell:last-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px}
+  .luck-grid .luck-cell:last-child .lv{margin-top:0}
+  .hours-line{gap:6px}
+  .hour-pill{font-size:11px;padding:5px 10px}
+}
+
+/* ---------- 타로: 카드 수를 줄여 스크롤을 줄인다 ---------- */
+@media (max-width:760px){
+  .theme-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+  .theme-chips button{padding:9px 6px;font-size:12px;text-align:center}
+  .fan{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px 6px}
+  .tcard .face .glyph{font-size:13px}
+  .slot{min-height:132px}
+}
+
+/* ---------- 월 카드 ---------- */
+.mo-card{transition:border-color .2s,background .2s}
+.mo-card:hover{border-color:rgba(216,178,94,.28);background:rgba(216,178,94,.04)}
+.mo-card .mh{gap:4px}
+.mo-card .mp{white-space:nowrap;font-size:9.5px}
+
+/* ============================================================
+   결제 창 (v3.2)
+   ============================================================ */
+#modal-pay .modal{
+  max-width:560px;padding:26px 26px 20px;border-radius:22px;
+  background:linear-gradient(172deg,#1a1327 0%,#120d1d 46%,#0a0813 100%);
+  border:1px solid rgba(216,178,94,.3);
+  box-shadow:0 40px 100px -24px rgba(0,0,0,.96),inset 0 1px 0 rgba(255,255,255,.055);
+  overscroll-behavior:contain;
+}
+#modal-pay .modal-x{top:14px;right:14px;color:rgba(246,241,230,.55)}
+#modal-pay .modal-x:hover{background:rgba(246,241,230,.08);color:var(--cream)}
+
+/* 손잡이 (모바일 바텀시트에서만) */
+.pay-grip{display:none;justify-content:center;padding:2px 0 10px}
+.pay-grip i{display:block;width:38px;height:3.5px;border-radius:99px;background:rgba(216,178,94,.32)}
+
+/* 머리말 */
+.pay-eyebrow{
+  font-size:10px;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;
+  padding-right:44px;display:flex;align-items:center;gap:8px;
+}
+.pay-eyebrow::before{content:"";width:16px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.pay-titlebar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-top:7px}
+.pay-title{
+  font-family:var(--serif);font-weight:500;font-size:clamp(17px,4.6vw,21px);line-height:1.34;
+  letter-spacing:-.02em;color:#fbf6ea;min-width:0;
+}
+.pay-amount{display:inline-flex;align-items:baseline;gap:2px;flex-shrink:0;padding-top:1px}
+.pay-amount b{
+  font-family:var(--serif);font-weight:500;font-size:clamp(25px,7vw,32px);line-height:1;letter-spacing:-.01em;
+  background:linear-gradient(96deg,#f8ecd0 0%,#e3c47e 44%,#c39a45 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.pay-amount i{font-style:normal;font-size:12px;color:var(--gold-lt);letter-spacing:0}
+.pay-meta{font-size:11px;line-height:1.6;color:var(--muted-2);margin-top:9px}
+.pay-sub{
+  margin-top:11px;padding-top:10px;border-top:1px solid rgba(246,241,230,.07);
+  font-size:11px;line-height:1.6;color:rgba(246,241,230,.5);letter-spacing:-.005em;
+}
+
+/* 결제 수단 탭 */
+#modal-pay .pay-tabs{margin:16px 0 0;padding:4px;border-radius:13px;background:rgba(6,5,10,.55);border-color:rgba(216,178,94,.16)}
+#modal-pay .pay-tabs button{padding:10px 8px;border-radius:10px;font-size:12.5px;letter-spacing:-.01em}
+#modal-pay .pay-tabs button[aria-selected="true"]{
+  background:linear-gradient(180deg,rgba(216,178,94,.22),rgba(216,178,94,.09));
+  color:#f7e6bb;box-shadow:inset 0 0 0 1px rgba(216,178,94,.34),0 6px 18px -12px rgba(216,178,94,.6);
+}
+#modal-pay .modal-body{margin-top:14px}
+#modal-pay .modal-body p{font-size:12.5px}
+
+/* 카카오페이 패널 */
+.kpay{
+  border:1px solid rgba(216,178,94,.16);border-radius:16px;padding:14px 14px 15px;
+  background:linear-gradient(180deg,rgba(246,241,230,.045),rgba(246,241,230,.012));
+}
+.kpay-head{display:flex;align-items:center;gap:8px}
+.kpay-mark{width:24px;height:24px;border-radius:7px;font-size:12px}
+.kpay-name{font-size:12px;color:var(--cream);letter-spacing:0}
+.kpay-price{margin-left:auto;font-size:11px;color:var(--muted-2)}
+.kpay-price b{font-family:var(--serif);font-size:16px;color:rgba(241,221,166,.82);margin-right:1px}
+.kpay-desc{font-size:11px !important;color:var(--muted-2) !important;line-height:1.65 !important;margin:9px 0 10px !important;text-wrap:pretty}
+.kpay-desc b{color:var(--gold-lt)}
+.kpay-code .kpay-price b{font-size:11px;font-family:var(--sans);color:var(--muted-2)}
+.code-mark{background:rgba(216,178,94,.16) !important;color:var(--gold-lt) !important;font-family:var(--serif);font-size:11px}
+.kpay .btn-kakao{min-height:50px;border-radius:13px;font-size:13px;font-weight:700}
+.kpay .code-row{margin-top:4px}
+.kpay .code-row .ctrl{height:44px;font-size:12.5px;letter-spacing:.05em}
+.kpay .code-row .btn{height:44px}
+
+/* PC용 QR — 접이식 · 아이보리 타일 */
+.pay-qr-toggle{
+  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
+  margin-top:11px;padding:4px 0;border:0;background:none;
+  font-size:10.5px;letter-spacing:.01em;color:rgba(246,241,230,.42);transition:.2s;
+}
+.pay-qr-toggle span{border-bottom:1px dashed rgba(216,178,94,.32);padding-bottom:2px}
+.pay-qr-toggle:hover{color:var(--gold-lt)}
+.pay-qr-toggle:hover span{border-bottom-color:rgba(216,178,94,.6)}
+.pay-qr-toggle i{font-style:normal;font-size:9px;color:var(--gold-dp);transition:transform .3s}
+.pay-qr-toggle.open i{transform:rotate(180deg)}
+.kpay-qr{display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px;border-radius:12px;
+  border:1px solid rgba(216,178,94,.26);background:rgba(8,6,13,.62);animation:fadeIn .25s}
+.kpay-qr[hidden]{display:none}
+.kqr-tile{flex:0 0 auto;width:106px;height:106px;padding:5px;border-radius:9px;background:#f7f2e6;
+  border:1px solid rgba(216,178,94,.55);box-shadow:0 10px 24px -16px rgba(0,0,0,.9);display:grid;place-items:center}
+.kqr-tile img{width:96px;height:96px;border-radius:3px;image-rendering:pixelated}
+.kpay-qr-txt b{display:block;font-size:11.5px;color:var(--cream);font-weight:600;line-height:1.5}
+.kpay-qr-txt span{display:block;margin-top:4px;font-size:10.5px;line-height:1.6;color:var(--muted-2)}
+
+/* 입금자명 */
+.pay-field{display:flex;flex-direction:column;gap:7px;margin-top:13px}
+.pay-field > span{font-size:10.5px;letter-spacing:.06em;color:var(--muted-2)}
+.pay-field > span i{font-style:normal;font-size:9.5px;color:rgba(216,178,94,.7);margin-left:5px;letter-spacing:.02em}
+.pay-field .ctrl{height:44px;border-radius:10px;font-size:13px;background:rgba(5,4,9,.6)}
+.pay-dep-note{font-size:10.5px !important;line-height:1.65 !important;color:var(--gold-lt) !important;margin-top:8px !important}
+.pay-dep-note b{color:#fff}
+.pay-dep-note span{display:block;color:var(--muted-2);font-size:10px;margin-top:2px}
+
+/* 청약철회 동의 */
+.pay-consent{
+  display:flex;align-items:flex-start;gap:10px;margin-top:14px;padding:11px 12px;cursor:pointer;
+  border:1px solid rgba(216,178,94,.3);border-radius:12px;
+  background:linear-gradient(180deg,rgba(216,178,94,.07),rgba(216,178,94,.02));
+  transition:border-color .25s,background .25s,box-shadow .25s;
+}
+.pay-consent:hover{border-color:rgba(216,178,94,.5)}
+.pay-consent input{
+  appearance:none;-webkit-appearance:none;flex:0 0 auto;width:18px;height:18px;margin-top:1px;
+  border-radius:5px;border:1px solid rgba(216,178,94,.5);background:rgba(6,5,10,.7);
+  position:relative;cursor:pointer;transition:.2s;
+}
+.pay-consent input:checked{background:linear-gradient(140deg,#f1dda6,#c39a45);border-color:transparent}
+.pay-consent input:checked::after{
+  content:"";position:absolute;left:5.5px;top:2.5px;width:5px;height:9px;
+  border:solid #241a05;border-width:0 1.8px 1.8px 0;transform:rotate(42deg);
+}
+.pay-consent .pc-txt{display:block;min-width:0}
+.pay-consent .pc-txt b{display:block;font-size:11.5px;font-weight:600;color:#f5edda;line-height:1.55;text-wrap:balance}
+.pay-consent .pc-txt small{display:block;margin-top:3px;font-size:9.5px;line-height:1.5;color:rgba(246,241,230,.48);letter-spacing:0;text-wrap:pretty}
+.pay-consent.flash{animation:consentFlash 1s ease 2}
+@keyframes consentFlash{
+  0%,100%{box-shadow:0 0 0 0 rgba(216,178,94,0)}
+  40%{box-shadow:0 0 0 3px rgba(216,178,94,.28);border-color:var(--gold)}
+}
+
+/* 결제 버튼 */
+.pay-cta{height:54px;margin-top:14px;border-radius:13px;font-size:15px;letter-spacing:0}
+#modal-pay .pay-cta.btn-gold{box-shadow:0 16px 34px -16px rgba(216,178,94,.7),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn.is-wait{opacity:1;filter:none;box-shadow:none !important;transform:none !important}
+.btn-gold.is-wait{
+  background:rgba(216,178,94,.05);
+  color:rgba(246,241,230,.45);
+  box-shadow:inset 0 0 0 1px rgba(216,178,94,.22) !important;
+}
+.btn.is-wait:hover{transform:none;box-shadow:none !important}
+.pay-hint{margin-top:9px;font-size:10.5px !important;text-align:center;color:var(--muted-2) !important;line-height:1.6 !important}
+
+/* 신뢰 푸터 */
+.pay-trust{
+  margin-top:14px;padding-top:12px;border-top:1px solid rgba(246,241,230,.07);
+  text-align:center;display:grid;gap:5px;
+}
+.pay-trust .pt-line{font-size:10.5px;color:var(--muted-2);margin:0}
+.pay-trust .pt-line b{font-family:var(--serif);color:var(--gold-lt);font-weight:500;letter-spacing:.04em;margin-right:2px}
+.pay-trust .pt-line a{color:rgba(246,241,230,.55);border-bottom:1px solid rgba(246,241,230,.14);padding-bottom:1px}
+.pay-trust .pt-line a:hover{color:var(--gold-lt);border-color:rgba(216,178,94,.5)}
+.pay-trust .pt-links{display:flex;align-items:center;justify-content:center;gap:7px;font-size:10.5px;color:rgba(246,241,230,.28)}
+.pay-trust .pt-links button{font-size:10.5px;color:rgba(246,241,230,.62);transition:.2s}
+.pay-trust .pt-links button:hover{color:var(--gold-lt)}
+
+/* 완료 패널 */
+#modal-pay .pay-done{padding:18px 0 6px}
+.pay-done .tick.spin{animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pay-done .pd-receipt{
+  margin-top:12px !important;display:inline-block;padding:6px 13px;border-radius:999px;font-size:10.5px !important;
+  color:var(--gold-lt) !important;background:rgba(216,178,94,.08);border:1px solid rgba(216,178,94,.2);
+}
+.pay-done .pd-note{font-size:10px !important;color:var(--muted-2) !important;margin-top:10px !important}
+
+/* 모바일 — 바텀시트 */
+@media (max-width:760px){
+  #modal-pay .modal{
+    position:absolute;left:0;right:0;bottom:0;top:auto;width:100%;max-width:none;
+    height:auto;max-height:calc(100dvh - 8px);margin:0;
+    border-radius:22px 22px 0 0;border-bottom:0;
+    padding:8px 16px calc(14px + env(safe-area-inset-bottom));
+    animation:sheetUp .42s cubic-bezier(.18,.86,.24,1);
+  }
+  .pay-grip{display:flex}
+  #modal-pay .modal-x{top:12px;right:8px}
+  #modal-pay .modal-bd{background:rgba(4,3,7,.76)}
+  #modal-pay .pay-tabs{margin-top:13px}
+  .kpay{padding:13px 13px 14px}
+  .pay-cta{height:52px;font-size:14.5px}
+  .pay-titlebar{gap:10px}
+}
+@keyframes sheetUp{from{transform:translateY(102%)}to{transform:none}}
+
+/* 이용권 코드 · 문서 창도 같은 결로 */
+#modal-doc .modal{border-radius:22px}
+@media (max-width:760px){
+  #modal-doc .modal{position:absolute;left:0;right:0;bottom:0;height:auto;max-height:calc(100dvh - 24px);
+    border-radius:22px 22px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));animation:sheetUp .38s cubic-bezier(.18,.86,.24,1)}
+  #modal-doc .modal-body p{font-size:12.5px;line-height:1.85}
+}
+
+/* ---------- v3.2 마감 3 ---------- */
+/* 날짜 목록: 모바일에서 순위 배지를 오른쪽 위로 */
+@media (max-width:760px){
+  .date-item{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"dd ds" "dr dr";gap:6px 10px;align-items:start}
+  .date-item .dd{grid-area:dd}
+  .date-item .ds{grid-area:ds;justify-self:end;margin-top:0}
+  .date-item .dr{grid-area:dr}
+}
+/* 잠금 카드 본문은 짧게 — 빈 상자처럼 보이지 않게 */
+.locked .lock-body{max-height:236px}
+/* 문서 창 하단 버튼 여백 */
+.modal-body .form-actions{margin-top:16px}
+
+/* ---------- v3.2 마감 4: 문단 리듬 · 섹션 구분 ---------- */
+.essay p + p{margin-top:8px}
+.essay h4 + p{margin-top:2px}
+.essay-block + .essay-block{margin-top:22px;padding-top:20px;border-top:1px solid rgba(216,178,94,.14)}
+.essay-block .card-head h3{font-size:15.5px}
+/* 신살·귀인 한자 이름이 길어도 겹치지 않게 */
+.mini .mk{width:34px;font-size:14px;line-height:1.12;word-break:break-all;letter-spacing:0;padding-top:1px}
+.mini .mt b{letter-spacing:-.01em}
+.pdf-teaser{margin-top:22px;padding-top:20px;border-top:1px solid rgba(216,178,94,.14)}
+.pdf-teaser .card-head{margin-top:0 !important}
+#saju-deep .lock-body > .card-head:first-child{margin-top:0 !important}
+.pay-done .pd-rows{display:grid;gap:2px;font-size:12px !important;color:var(--muted) !important;line-height:1.75}
+.pay-done .pd-rows span{display:block}
+/* 터치 영역 보강 */
+@media (max-width:760px){
+  .ftr-nav button{min-height:32px;padding:6px 2px;display:inline-flex;align-items:center}
+  .fs-ctrl button{width:30px !important;height:30px !important}
+  .snd-chip{min-height:32px;padding:5px 10px 5px 6px}
+}
+
+/* 빈 셀렉트는 안내 문구처럼 (값을 고르면 진해진다) */
+select.ctrl:has(option[value=""]:checked){color:rgba(246,241,230,.42)}
+
+/* 데스크톱 결제 창 — 한 단계 큰 활자 */
+@media (min-width:761px){
+  #modal-pay .modal{padding:28px 30px 22px;max-width:572px}
+  .pay-title{font-size:22px}
+  .pay-amount b{font-size:34px}
+  .pay-meta,.pay-sub{font-size:11.5px}
+  .kpay{padding:16px 16px 17px}
+  .kpay-desc{font-size:11.5px !important}
+  .pay-consent .pc-txt b{font-size:12px}
+  .pay-consent .pc-txt small{font-size:10px}
+  .pay-field .ctrl{height:46px;font-size:13.5px}
+  .pay-cta{height:56px;font-size:15.5px}
+  .pay-hint{font-size:11px !important}
+  .pay-trust .pt-line,.pay-trust .pt-links button{font-size:11px}
+}
+select.ctrl.is-empty{color:rgba(246,241,230,.42)}
+select.ctrl.is-empty:hover{color:rgba(246,241,230,.55)}

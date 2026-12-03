@@ -12,8 +12,9 @@
   var DUCK_LEVEL = 0.10;
 
   var gate = $('#gate');
-  var bgmBtn = $('#bgm-btn');
+  var sndBtns = [].slice.call(document.querySelectorAll('[data-sound-toggle]'));
   var bgmState = $('#bgm-state');
+  var bgmStateInline = $('#bgm-inline-state');
   var heroVideo = $('#heroVideo');
 
   var gateOpened = false;
@@ -83,8 +84,9 @@
   function setSound(on, persist) {
     soundOn = on;
     if (persist) localStorage.setItem(LS_AUDIO, on ? 'on' : 'off');
-    if (bgmBtn) bgmBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    sndBtns.forEach(function(b){ b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
     if (bgmState) bgmState.textContent = on ? 'ON' : 'OFF';
+    if (bgmStateInline) bgmStateInline.textContent = on ? 'ON' : 'OFF';
     if (heroVideo) heroVideo.muted = !on;
     if (!on) {
       to(0, 600);
@@ -146,16 +148,23 @@
     var openBtn = $('#gate-open');
     if (openBtn) {
       openBtn.addEventListener('click', function () { openGate(true); });
-      setTimeout(function () { try { openBtn.focus({ preventScroll: true }); } catch (e) {} }, 300);
     }
   }
 
-  /* ---------- 몽환 사운드 버튼 ---------- */
-  if (bgmBtn) {
-    bgmBtn.addEventListener('click', function () {
+  /* ---------- 몽환 사운드 버튼 (플로팅 · 메뉴 바 인라인) ---------- */
+  sndBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
       setSound(!soundOn, true);
       if (soundOn && gateOpened) startBgm();
     });
+  });
+  /* 대문이 닫힌 뒤 인라인 사운드 칩을 노출 (모바일에서만 보인다) */
+  if (gate) {
+    var openWatcher = setInterval(function () {
+      if (!gate.classList.contains('gone')) return;
+      document.body.classList.add('gate-opened');
+      clearInterval(openWatcher);
+    }, 120);
   }
 
   /* ---------- 영상 음성 동안 BGM 덕킹 ---------- */

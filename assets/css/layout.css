@@ -366,3 +366,103 @@ body.gate-locked{overflow:hidden}
 
 .react-count{font-size:10.5px;color:rgba(216,178,94,.72);letter-spacing:.02em}
 .react-count:empty{display:none}
+
+/* ============================================================
+   v3.2 — 메뉴 바 사운드 칩 · 카드 여백 통일 · 자잘한 마감
+   ============================================================ */
+
+/* ---------- 메뉴 바: 왼쪽 사운드 / 오른쪽 글자 크기 ---------- */
+.fs-wrap{display:inline-flex;align-items:center;gap:0}
+.snd-chip{display:none}
+.snd-chip-ic{
+  width:17px;height:17px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(216,178,94,.16);font-size:9px;color:var(--gold-lt);
+}
+.snd-chip-state{font-size:8.5px;letter-spacing:.08em;padding:1px 4px;border-radius:3px;
+  background:rgba(216,178,94,.18);color:#f4dda6}
+
+/* ---------- 카드 여백·라운딩 통일 ---------- */
+.quick,.lucky{border-radius:20px;border-color:rgba(217,185,120,.26)}
+.col .faq,.help{border-radius:20px}
+.col .card{border-radius:20px;border-color:rgba(217,185,120,.2)}
+.hcard{border-radius:20px}
+
+/* ---------- 푸터 줄바꿈 정리 ---------- */
+.ftr-line b{white-space:nowrap}
+.ftr-line .ph{white-space:nowrap}
+.ftr-biz-lines span.line{display:block}
+.ftr-nav{gap:6px 13px}
+
+/* ---------- 문의 박스 ---------- */
+.help p{max-width:100%;margin:0 auto}
+.help-sub{font-size:11px;color:var(--muted-2);line-height:1.75}
+
+/* ---------- 모바일 ---------- */
+@media (max-width:760px){
+  .col{padding:0 8px}
+  .barrow{justify-content:space-between;gap:8px;margin:16px 2px 8px}
+  .snd-chip{
+    display:inline-flex;align-items:center;gap:6px;padding:4px 9px 4px 5px;border-radius:999px;
+    border:1px solid rgba(216,178,94,.22);background:rgba(9,7,14,.6);
+    font-size:10.5px;color:var(--gold-lt);letter-spacing:-.01em;
+  }
+  .snd-chip-txt{line-height:1}
+  .snd-chip[aria-pressed="false"]{color:rgba(246,241,230,.5);border-color:rgba(246,241,230,.14)}
+  .snd-chip[aria-pressed="false"] .snd-chip-ic{background:rgba(246,241,230,.08);color:rgba(246,241,230,.5)}
+  .snd-chip[aria-pressed="false"] .snd-chip-state{background:rgba(246,241,230,.08);color:rgba(246,241,230,.45)}
+  /* 플로팅 음표는 모바일에서 숨긴다 — 입력 폼·탭·버튼을 가리지 않도록 */
+  #bgm-btn{display:none !important}
+
+  .quick,.lucky{padding:20px 16px 16px}
+  .col .card{padding:18px 16px}
+  .hcard{margin-top:6px;border-radius:18px}
+  .fs-label{font-size:10px;margin-right:6px}
+  .tabs button b{letter-spacing:-.03em}
+  .help p{max-width:100%}
+  .col .ftr{padding:24px 14px 34px}
+}
+
+@media (max-width:380px){
+  .tabs button b{font-size:10.5px}
+  .tabs button i{font-size:6px}
+  .wall-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wall .wa{aspect-ratio:3/4}
+}
+
+/* 인쇄에서는 새 장식 전부 제외 */
+@media print{
+  .snd-chip,.pay-grip,.pay-trust{display:none !important}
+}
+
+/* ============================================================
+   v3.2 — 자잘한 마감 2
+   ============================================================ */
+
+/* FAQ 제목 인장 */
+.faq-title{display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.35}
+.faq-mark{
+  display:grid;place-items:center;width:24px;height:24px;border-radius:50%;flex:0 0 auto;
+  font-family:var(--serif);font-size:12px;color:var(--gold-lt);
+  border:1px solid rgba(216,178,94,.42);background:rgba(216,178,94,.08);
+}
+
+/* 문의 박스: 번호는 한 줄, 안내는 아래 줄 */
+.help-line{display:grid;gap:3px;justify-items:center;margin-top:12px}
+.help-line b{font-size:13px;letter-spacing:.06em;color:var(--gold-lt)}
+.help-line span{font-size:10.5px;color:var(--muted-2)}
+.help-actions .btn{min-width:0}
+
+/* 푸터 인장은 세 글자를 세로로 */
+.ftr-brand .seal{grid-template-columns:1fr;align-content:center;justify-items:center;gap:1px;padding:4px 3px}
+.ftr-brand .seal span{font-size:9.5px;line-height:1}
+
+/* 빈 상태 높이 살짝 줄임 */
+.col .reading-empty{min-height:260px}
+
+/* 타로 슬롯: 라벨과 안내를 가운데로 */
+.slot{align-content:center;row-gap:6px}
+
+/* 문서 창 닫기 버튼 */
+.doc-close{margin-top:22px;height:46px;font-size:13.5px}
+#modal-doc .modal-body .doc-close{margin-top:18px}
+.lucky-img{max-width:300px}

@@ -14,9 +14,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="stylesheet" href="assets/css/main.css?v=32">
-<link rel="stylesheet" href="assets/css/gate.css?v=32">
-<link rel="stylesheet" href="assets/css/layout.css?v=32">
+<link rel="stylesheet" href="assets/css/main.css?v=33">
+<link rel="stylesheet" href="assets/css/gate.css?v=33">
+<link rel="stylesheet" href="assets/css/layout.css?v=33">
 <link rel="preload" as="image" href="images/hero-intro-poster.jpg">
 <link rel="preload" as="video" href="videos/hero-intro.mp4" type="video/mp4">
 </head>
@@ -153,12 +153,20 @@
 
   <!-- 글자 크기 + 메뉴 탭 -->
   <div class="barrow">
-    <span class="fs-label">글자 크기</span>
-    <div class="fs-ctrl" role="group" aria-label="본문 글자 크기 조절">
-      <button type="button" data-fs="1" aria-pressed="true" aria-label="보통 크기">가</button>
-      <button type="button" data-fs="1.12" aria-pressed="false" aria-label="크게">가</button>
-      <button type="button" data-fs="1.24" aria-pressed="false" aria-label="아주 크게">가</button>
-    </div>
+    <button class="snd-chip" id="bgm-inline" type="button" aria-pressed="true" data-sound-toggle
+            aria-label="몽환 사운드 켜기 또는 끄기">
+      <span class="snd-chip-ic" aria-hidden="true">♪</span>
+      <span class="snd-chip-txt">몽환 사운드</span>
+      <span class="snd-chip-state" id="bgm-inline-state">ON</span>
+    </button>
+    <span class="fs-wrap">
+      <span class="fs-label">글자 크기</span>
+      <span class="fs-ctrl" role="group" aria-label="본문 글자 크기 조절">
+        <button type="button" data-fs="1" aria-pressed="true" aria-label="보통 크기">가</button>
+        <button type="button" data-fs="1.12" aria-pressed="false" aria-label="크게">가</button>
+        <button type="button" data-fs="1.24" aria-pressed="false" aria-label="아주 크게">가</button>
+      </span>
+    </span>
   </div>
 
   <nav class="tabs" role="tablist" aria-label="천기당 메뉴">
@@ -421,7 +429,7 @@
 
   <!-- FAQ -->
   <section class="faq" id="faq">
-    <h2 class="faq-title">💬 자주 묻는 질문</h2>
+    <h2 class="faq-title"><span class="faq-mark" aria-hidden="true">問</span>자주 묻는 질문</h2>
     <p class="faq-en">Q &amp; A</p>
     <p class="faq-sub">결제하시기 전에 가장 많이 물으시는 여섯 가지만 짧게 답해 둘게요.</p>
 
@@ -458,12 +466,12 @@
     <div class="help-in">
       <span class="help-mark" aria-hidden="true">問</span>
       <h2>혹시 문제가 생겼나요?</h2>
-      <p>복채를 보냈는데 열리지 않거나, 코드·PDF에서 막혔다면 아래로 알려 주세요.<br>확인 후 순차 답변드립니다.</p>
+      <p class="help-sub">복채를 보냈는데 열리지 않거나, 코드나 PDF에서 막혔다면 아래로 알려 주세요. 확인 후 순차 답변드립니다.</p>
       <div class="help-actions">
-        <a class="btn btn-gold btn-sm" href="sms:01064919566">카톡/문자로 문의</a>
-        <button class="btn btn-ghost btn-sm" type="button" data-copy="010-6491-9566">주소 복사</button>
+        <a class="btn btn-gold btn-sm" href="sms:01064919566">카톡·문자로 문의</a>
+        <button class="btn btn-ghost btn-sm" type="button" data-copy="010-6491-9566">번호 복사</button>
       </div>
-      <p class="help-line">문의 · <b>010-6491-9566</b> (문자·카카오톡 번호 검색)</p>
+      <p class="help-line"><b class="nowrap">010-6491-9566</b><span>문자 · 카카오톡 번호 검색</span></p>
     </div>
   </section>
 
@@ -483,14 +491,17 @@
     </nav>
     <p class="ftr-line"><b>천기당(天機堂) · 정밀 만세력 &amp; 타로</b><br>입춘 기준 연주 · 24절기 월주 · JDN 일주 · 오호둔·오서둔 시간</p>
     <p class="ftr-line dim">본 풀이는 전통 명리학과 타로 상징에 기반한 <b>오락·자기 성찰용 참고 정보</b>입니다. 의학적 진단·치료, 투자·법률·계약 판단을 대체하지 않으며, 결과에 따른 결정과 책임은 이용자에게 있습니다.</p>
-    <p class="ftr-line dim">대표 <span class="ph">[대표자명]</span> · 사업자등록번호 <span class="ph">[사업자번호]</span> · 통신판매업신고 <span class="ph">신고 전</span> · 문의 <b>010-6491-9566</b><br>
-      ※ 사업자 정보·통신판매업 신고번호는 확정되는 대로 표기됩니다.</p>
+    <p class="ftr-line dim ftr-biz-lines">
+      <span class="line">대표 <span class="ph">[대표자명]</span> · 사업자등록번호 <span class="ph">[사업자번호]</span></span>
+      <span class="line">통신판매업신고 <span class="ph">신고 전</span> · 문의 <b class="nowrap">010-6491-9566</b></span>
+      <span class="line">※ 사업자 정보·통신판매업 신고번호는 확정되는 대로 표기됩니다.</span>
+    </p>
     <p class="ftr-copy">© 2026 천기당 · 天機堂</p>
   </footer>
 </div>
 
 <!-- ================= 플로팅 사운드 ================= -->
-<button type="button" class="sound-btn" id="bgm-btn" aria-pressed="true" aria-label="몽환 사운드 켜기 또는 끄기">
+<button type="button" class="sound-btn" id="bgm-btn" aria-pressed="true" data-sound-toggle aria-label="몽환 사운드 켜기 또는 끄기">
   <span class="snd-ic" aria-hidden="true">♪</span>
   <span class="snd-label">몽환 사운드</span>
   <span class="snd-state" id="bgm-state">ON</span>
@@ -530,12 +541,12 @@
   </div>
 </div>
 
-<script src="assets/js/lunar.js?v=32"></script>
-<script src="assets/js/engine.js?v=32"></script>
-<script src="assets/js/engine2.js?v=32"></script>
-<script src="assets/js/app.js?v=32"></script>
-<script src="assets/js/ceremony.js?v=32"></script>
-<script src="assets/js/video.js?v=32"></script>
-<script src="assets/js/visitors.js?v=32"></script>
+<script src="assets/js/lunar.js?v=33"></script>
+<script src="assets/js/engine.js?v=33"></script>
+<script src="assets/js/engine2.js?v=33"></script>
+<script src="assets/js/app.js?v=33"></script>
+<script src="assets/js/ceremony.js?v=33"></script>
+<script src="assets/js/video.js?v=33"></script>
+<script src="assets/js/visitors.js?v=33"></script>
 </body>
 </html>

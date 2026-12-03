@@ -15,20 +15,25 @@ function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 function pad2(n){ return (n < 10 ? '0' : '') + n; }
 var toastTimer = null;
 function toast(msg){
-  var t = el('toast'); t.textContent = msg; t.classList.add('on');
+  var t = el('toast'); if (!t) return;
+  t.textContent = msg; t.classList.add('on');
   clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 3000);
+}
+function hideToast(){
+  var t = el('toast'); if (!t) return;
+  clearTimeout(toastTimer); t.classList.remove('on');
 }
 function copyText(v){
   try{
     if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(v).then(function(){ toast('연락처 ' + v + ' 를 복사했습니다.'); }, function(){ fallbackCopy(v); });
+      navigator.clipboard.writeText(v).then(function(){ toast('번호를 복사했습니다.'); }, function(){ fallbackCopy(v); });
     } else fallbackCopy(v);
   }catch(e){ fallbackCopy(v); }
 }
 function fallbackCopy(v){
   var ta = document.createElement('textarea'); ta.value = v; ta.style.position = 'fixed'; ta.style.opacity = '0';
   document.body.appendChild(ta); ta.select();
-  try{ document.execCommand('copy'); toast('연락처 ' + v + ' 를 복사했습니다.'); }catch(e){ toast('복사가 막혀 있어요 — ' + v); }
+  try{ document.execCommand('copy'); toast('번호를 복사했습니다.'); }catch(e){ toast('복사가 막혀 있어요.'); }
   ta.remove();
 }
 
@@ -47,7 +52,7 @@ var state = {
   saju: null, baby: null, match: null,
   ents: { saju: false, two: false, vip: false },
   theme: 'money', picked: [], tarotDone: false,
-  payPlan: 'full', payTab: 'pay',
+  payPlan: 'full', payTab: 'pay', payConsent: false, depositor: '',
   yearTab: 2026
 };
 var CODES = {
@@ -460,10 +465,11 @@ function renderSajuDeep(s){
   html += '<div class="locked card" data-gate="' + gate + '" style="margin-bottom:18px">';
   html += '<div class="lock-body">';
   blocks.forEach(function(b, i){
-    html += '<div class="card-head" style="margin:' + (i ? 26 : 0) + 'px 0 10px"><h3>' + b.t + '</h3><span class="card-num">' + b.en + '</span></div>';
+    html += '<div class="essay-block">';
+    html += '<div class="card-head" style="margin:0 0 10px"><h3>' + b.t + '</h3><span class="card-num">' + b.en + '</span></div>';
     html += '<div class="essay" style="margin-top:0">';
     b.ps.forEach(function(x){ html += '<p>' + x + '</p>'; });
-    html += '</div>';
+    html += '</div></div>';
   });
   html += '</div>';
   html += '<div class="lock-veil"><span class="lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V7.6a4.5 4.5 0 019 0v2.9"/><rect x="4.6" y="10.5" width="14.8" height="10.2" rx="2.6"/><circle cx="12" cy="15.6" r="1.15" fill="currentColor" stroke="none"/></svg></span><h4>재물운 · 인연 · 직장 풀이</h4><p>돈의 그릇과 새는 구멍, 인연의 결, 힘이 나는 일의 자리까지 15쪽 분량으로 풀어 드립니다.</p>' + CTA + '</div>';
@@ -593,10 +599,10 @@ function renderBaby(s){
   html += '<div class="card">';
   html += '<div class="card-head"><h3>' + (s.name ? esc(s.name) : '아이') + '의 명식</h3><span class="card-num">兒命 · FREE</span></div>';
   html += '<div class="pillars">';
-  html += pillarHTML('년주', GAN_H[s.yGan] + ZHI_H[s.yZhi], GAN_K[s.yGan] + ZHI_K[s.yZhi], sipsinLabel(s, s.yGan));
-  html += pillarHTML('월주', GAN_H[s.mGan] + ZHI_H[s.mZhi], GAN_K[s.mGan] + ZHI_K[s.mZhi], sipsinLabel(s, s.mGan));
-  html += pillarHTML('일주', GAN_H[s.dGan] + ZHI_H[s.dZhi], GAN_K[s.dGan] + ZHI_K[s.dZhi], '일간 · 我', true);
-  html += pillarHTML('시주', s.hGan === null ? '' : GAN_H[s.hGan] + ZHI_H[s.hZhi], s.hGan === null ? '' : GAN_K[s.hGan] + ZHI_K[s.hZhi], sipsinLabel(s, s.hGan), false, s.hGan === null);
+  html += pillarHTML('년주 年柱', GAN_H[s.yGan] + ZHI_H[s.yZhi], GAN_K[s.yGan] + ZHI_K[s.yZhi], sipsinLabel(s, s.yGan));
+  html += pillarHTML('월주 月柱', GAN_H[s.mGan] + ZHI_H[s.mZhi], GAN_K[s.mGan] + ZHI_K[s.mZhi], sipsinLabel(s, s.mGan));
+  html += pillarHTML('일주 日柱', GAN_H[s.dGan] + ZHI_H[s.dZhi], GAN_K[s.dGan] + ZHI_K[s.dZhi], '일간 · 我', true);
+  html += pillarHTML('시주 時柱', s.hGan === null ? '' : GAN_H[s.hGan] + ZHI_H[s.hZhi], s.hGan === null ? '' : GAN_K[s.hGan] + ZHI_K[s.hZhi], sipsinLabel(s, s.hGan), false, s.hGan === null);
   html += '</div>';
   html += '<div class="essay"><h4>타고난 기질</h4><p><b style="color:var(--gold-lt)">' + gen.t + '</b> — ' + gen.b + '</p>';
   html += '<p style="margin-top:8px">' + ELEM_TRAIT[a.me] + '이 아이의 중심입니다. ' + (a.kind === '신강' ? '기운이 센 편이라 자기 주장이 또렷하고, 혼자 해내는 일에서 특히 자신감이 붙습니다.' : a.kind === '신약' ? '기운이 섬세한 편이라 주변의 온도에 민감합니다. 칭찬 한 마디가 오래 남는 아이입니다.' : '기운이 고른 편이라 상황에 따라 유연하게 적응합니다.') + '</p></div>';
@@ -953,56 +959,188 @@ function renderTarotReading(){
 function bindPlanButtons(){
   // 위임으로 처리 (init에서 1회 등록)
 }
+/* PC용 QR 접이식 패널 */
+function toggleQr(btn){
+  var box = el('pay-qr');
+  if (!box) return;
+  var willOpen = box.hasAttribute('hidden');
+  if (willOpen){ box.removeAttribute('hidden'); box.classList.add('in'); }
+  else { box.setAttribute('hidden', ''); box.classList.remove('in'); }
+  btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  btn.classList.toggle('open', willOpen);
+}
 function openPay(planId, tab){
+  hideToast();
   state.payPlan = planId;
   state.payTab = tab || 'pay';
+  state.payConsent = false;
   renderPay();
-  el('modal-pay').classList.add('on');
+  var root = el('modal-pay');
+  root.classList.add('on');
+  raiseModal(root);
   document.body.style.overflow = 'hidden';
+  var m = qs('#modal-pay .modal');
+  if (m) m.scrollTop = 0;
 }
-function closeModals(){
-  qsa('.modal-root').forEach(function(m){ m.classList.remove('on'); });
-  document.body.style.overflow = '';
+
+/* 마지막에 연 창이 가장 위에 오도록 */
+var modalZ = 100;
+function raiseModal(node){
+  if (!node) return;
+  modalZ += 2;
+  node.style.zIndex = modalZ;
 }
+
+/* 모달 하나만 닫는다 — 결제 창 위에 약관 창이 겹쳐 열렸을 때 결제 창을 유지 */
+function closeModals(only){
+  if (only && only.closest) only = only.closest('.modal-root');
+  if (only){ only.classList.remove('on'); }
+  else { qsa('.modal-root').forEach(function(m){ m.classList.remove('on'); }); }
+  if (!qs('.modal-root.on')) document.body.style.overflow = '';
+}
+
+/* 결제 창 공통 머리말 — 복채를 올려 주세요 / 리포트 이름 / 9,900원 */
+function payHead(){
+  return '<div class="pay-grip" aria-hidden="true"><i></i></div>' +
+    '<p class="pay-eyebrow">복채를 올려 주세요</p>' +
+    '<div class="pay-titlebar">' +
+      '<h3 class="pay-title">천기당 정밀 사주 리포트</h3>' +
+      '<span class="pay-amount"><b>9,900</b><i>원</i></span>' +
+    '</div>' +
+    '<p class="pay-meta">사주 15쪽 · 10년 대운 · 12개월 운세 · 재물운 · 신살 · 외모 · PDF</p>' +
+    '<p class="pay-sub">결제하면 이 화면에서 바로 열립니다 · 이 기기에서 다시 보기 · 정기결제 없음</p>';
+}
+
+function payTrust(){
+  return '<div class="pay-trust">' +
+    '<p class="pt-line"><b>천기당</b> · 고객센터 <a href="sms:01064919566" class="pt-nowrap">010-6491-9566</a></p>' +
+    '<p class="pt-links">' +
+      '<button type="button" data-doc="refund">환불 안내</button>' +
+      '<span aria-hidden="true">·</span>' +
+      '<button type="button" data-doc="privacy">개인정보처리방침</button>' +
+      '<span aria-hidden="true">·</span>' +
+      '<button type="button" data-doc="terms">이용약관</button>' +
+    '</p>' +
+  '</div>';
+}
+
+/* 청약철회 동의 — 체크해야 결제·열기 버튼이 열린다 */
+function payConsentBox(){
+  return '<label class="pay-consent" id="pay-consent-row" for="pay-consent">' +
+    '<input type="checkbox" id="pay-consent"' + (state.payConsent ? ' checked' : '') + '>' +
+    '<span class="pc-txt">' +
+      '<b>디지털 콘텐츠 — 열람·다운로드 후 청약철회(환불) 제한에 동의합니다</b>' +
+      '<small>전자상거래법 제17조 제2항 제5호 · 열람 전 7일 이내에는 전액 환불</small>' +
+    '</span>' +
+  '</label>';
+}
+
 function renderPay(){
-  var p = PLAN.full;
-  var h = '<h3>' + p.name + '</h3>';
-  h += '<p class="m-sub">' + p.desc + '<br><b style="color:var(--gold-lt)">복채 9,900원</b> 한 번이면 전부 열립니다.</p>';
-  h += '<div class="pay-tabs" role="tablist" style="margin-top:20px">' +
-    '<button data-paytab="pay" aria-selected="' + (state.payTab === 'pay') + '">카카오페이 복채</button>' +
-    '<button data-paytab="code" aria-selected="' + (state.payTab === 'code') + '">이용권 코드</button></div>';
-  h += '<div class="modal-body">';
+  var h = payHead();
+  h += '<div class="pay-tabs" role="tablist" aria-label="결제 수단">' +
+    '<button type="button" role="tab" data-paytab="pay" aria-selected="' + (state.payTab === 'pay') + '">카카오페이 송금</button>' +
+    '<button type="button" role="tab" data-paytab="code" aria-selected="' + (state.payTab === 'code') + '">이용권 코드</button></div>';
+
+  h += '<div class="modal-body pay-body">';
   if (state.payTab === 'pay'){
     h += '<div class="kpay">' +
-      '<div class="kpay-head"><span class="kpay-mark" aria-hidden="true">K</span><span class="kpay-name">카카오페이 송금</span><span class="kpay-price"><b>9,900</b>원</span></div>' +
-      '<p class="kpay-desc">아래 버튼을 누르면 카카오페이 송금 화면이 열립니다. 금액이 <b>9,900원</b>인지 확인하신 뒤 보내 주세요.</p>' +
-      '<a class="btn btn-kakao btn-block" href="' + KAKAO_PAY_URL + '" target="_blank" rel="noopener noreferrer">💛 카카오페이로 9,900원 복채 보내기</a>' +
-      '<div class="kpay-qr">' +
-        '<img src="assets/kakaopay_qr.png" alt="카카오페이 9,900원 복채 송금 QR코드" width="132" height="132">' +
-        '<div class="kpay-qr-txt"><b>PC에서는 QR로</b><span>휴대폰 카메라나 카카오톡으로 스캔하면 <b>9,900원</b> 송금 화면이 바로 열립니다.</span></div>' +
+      '<div class="kpay-head">' +
+        '<span class="kpay-mark" aria-hidden="true">K</span>' +
+        '<span class="kpay-name">카카오페이 송금</span>' +
+        '<span class="kpay-price"><b>9,900</b>원</span>' +
       '</div>' +
-      '<button class="btn btn-gold btn-block" data-paid>송금 완료 · 전체 풀이 열기</button>' +
-      '<p class="code-hint" style="text-align:center;margin-top:8px">송금을 마치신 뒤 위 버튼을 누르면 잠금이 곧바로 풀립니다. 이용권 코드가 있으시면 코드 탭에서 등록하셔도 됩니다.</p>' +
+      '<p class="kpay-desc">버튼을 누르면 카카오페이 송금 화면이 열립니다. 금액이 <b>9,900원</b>인지 확인한 뒤 보내 주세요.</p>' +
+      '<a class="btn btn-kakao btn-block" data-kakao-link href="' + KAKAO_PAY_URL + '" target="_blank" rel="noopener noreferrer">💛 카카오페이로 9,900원 복채 보내기</a>' +
+      '<button type="button" class="pay-qr-toggle" data-qr-toggle aria-expanded="false">' +
+        '<span>PC에서 보신다면 — QR로 스캔</span><i aria-hidden="true">▾</i></button>' +
+      '<div class="kpay-qr" id="pay-qr" hidden>' +
+        '<span class="kqr-tile"><img src="assets/kakaopay_qr.png" alt="카카오페이 9,900원 복채 송금 QR코드" width="116" height="116"></span>' +
+        '<div class="kpay-qr-txt"><b>휴대폰 카메라 · 카카오톡으로 스캔</b><span>9,900원 송금 화면이 바로 열립니다.</span></div>' +
+      '</div>' +
+      '<label class="pay-field" for="pay-depositor">' +
+        '<span>입금자명 <i>선택 · 보내는 사람 이름</i></span>' +
+        '<input class="ctrl" id="pay-depositor" type="text" maxlength="20" autocomplete="off" placeholder="예: 홍길동">' +
+      '</label>' +
+      '<p class="pay-dep-note" id="pay-dep-note" hidden></p>' +
+      payConsentBox() +
+      '<button type="button" class="btn btn-gold btn-block pay-cta' + (state.payConsent ? '' : ' is-wait') + '" data-paid aria-disabled="' + (state.payConsent ? 'false' : 'true') + '">송금 완료 · 전체 풀이 열기</button>' +
+      '<p class="pay-hint" id="pay-hint">' + (state.payConsent ? '송금을 마치신 뒤 위 버튼을 누르면 잠금이 바로 풀립니다.' : '위 안내에 동의하시면 결제 버튼이 열립니다.') + '</p>' +
       '</div>';
   } else {
-    h += '<p>발급받으신 <b style="color:var(--gold-lt)">이용권 코드</b>를 넣어 주세요. 코드 하나로 전체 풀이가 바로 열립니다.</p>';
-    h += '<div class="code-row"><input class="ctrl" id="code-input" placeholder="CHEONGI-XXXX-2026" autocomplete="off"><button class="btn btn-gold btn-sm" data-code-submit>등록</button></div>';
-    h += '<p class="code-hint">코드는 복채를 보내신 분께 따로 발급됩니다. 결제 상태를 지우려면 브라우저 저장 데이터를 삭제하시면 됩니다.</p>';
+    h += '<div class="kpay kpay-code">' +
+      '<div class="kpay-head">' +
+        '<span class="kpay-mark code-mark" aria-hidden="true">票</span>' +
+        '<span class="kpay-name">이용권 코드 등록</span>' +
+        '<span class="kpay-price"><b>한 번</b></span>' +
+      '</div>' +
+      '<p class="kpay-desc">발급받으신 <b>이용권 코드</b>를 넣어 주세요. 코드 하나로 전체 풀이가 바로 열립니다.</p>' +
+      '<div class="code-row"><input class="ctrl" id="code-input" placeholder="CHEONGI-XXXX-2026" autocomplete="off"><button class="btn btn-gold btn-sm" type="button" data-code-submit>등록</button></div>' +
+      '<p class="code-hint">코드는 복채를 보내신 분께 따로 발급됩니다. 결제 상태를 지우려면 브라우저 저장 데이터를 삭제하시면 됩니다.</p>' +
+      '</div>';
   }
   h += '</div>';
+  h += payTrust();
   el('pay-body').innerHTML = h;
+
   var inp = el('code-input');
   if (inp) inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') submitCode(); });
+
+  var dep = el('pay-depositor');
+  if (dep){
+    dep.value = state.depositor || '';
+    paintDepositor();
+    dep.addEventListener('input', function(){
+      state.depositor = dep.value.trim();
+      paintDepositor();
+    });
+  }
 }
+
+/* 입금자명을 적으면 안내 문구에 그대로 반영한다 (서버 전송·저장 없음) */
+function paintDepositor(){
+  var note = el('pay-dep-note');
+  if (!note) return;
+  var v = (state.depositor || '').trim();
+  if (!v){ note.hidden = true; note.innerHTML = ''; return; }
+  note.hidden = false;
+  note.innerHTML = '입금자명 <b>' + esc(v) + '</b> 님으로 보내 주시면 송금 확인이 빠릅니다. <span>이름은 이 화면에서만 쓰이고 저장·전송되지 않습니다.</span>';
+}
+
+/* 동의 체크 → 결제 버튼 활성화 */
+function paintConsent(){
+  var on = !!state.payConsent;
+  var cta = qs('[data-paid]');
+  var kak = qs('[data-kakao-link]');
+  var hint = el('pay-hint');
+  if (cta){ cta.classList.toggle('is-wait', !on); cta.setAttribute('aria-disabled', on ? 'false' : 'true'); }
+  if (hint) hint.textContent = on
+    ? '송금을 마치신 뒤 위 버튼을 누르면 잠금이 바로 풀립니다.'
+    : '위 안내에 동의하시면 결제 버튼이 열립니다.';
+  var row = el('pay-consent-row');
+  if (row && on) row.classList.remove('flash');
+}
+function needConsent(){
+  var row = el('pay-consent-row');
+  if (row){
+    row.classList.remove('flash');
+    void row.offsetWidth;
+    row.classList.add('flash');
+    try { row.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+  }
+  toast('청약철회 제한 안내에 먼저 동의해 주세요.');
+}
+
 function paySuccessPanel(p){
+  var dep = (state.depositor || '').trim();
   var h = '<div class="pay-done"><div class="tick">✓</div><h4>전체 풀이가 열렸습니다</h4>' +
-    '<p>10년 대운 · 2026~2027 12개월 운세 · 재물운 · 신살 · PDF에<br>궁합·택일·작명·아이사주·타로까지 모두 열렸습니다.</p>' +
-    '<p style="margin-top:14px;font-size:11.5px;color:var(--muted-2)">복채 9,900원 · 카카오페이 송금</p>' +
-    '<button class="btn btn-gold btn-block" data-pay-done style="margin-top:18px">' + (state.saju ? '내 리포트 보기' : '무료 미리보기로 가기') + '</button></div>';
+    '<p class="pd-rows"><span>10년 대운 · 2026~2027 12개월 운세</span><span>재물운 · 신살 · 정밀 리포트(PDF)</span><span>궁합 · 택일 · 작명 · 아이사주 · 타로</span></p>' +
+    '<p class="pd-receipt">복채 9,900원 · 카카오페이 송금' + (dep ? ' · 입금자명 ' + esc(dep) : '') + '</p>' +
+    '<button class="btn btn-gold btn-block" data-pay-done style="margin-top:16px">' + (state.saju ? '내 리포트 보기' : '무료 미리보기로 가기') + '</button>' +
+    '<p class="pd-note">이 기기에서는 다시 열어도 잠금이 유지됩니다.</p></div>';
   el('pay-body').innerHTML = h;
 }
 function processingThenSuccess(p){
-  el('pay-body').innerHTML = '<div class="pay-done"><div class="tick">✓</div><h4>복채를 확인하고 있어요…</h4><p>잠금을 풀고 있습니다. 잠시만 기다려 주세요.</p></div>';
+  el('pay-body').innerHTML = '<div class="pay-done"><div class="tick spin">✦</div><h4>복채를 확인하고 있어요</h4><p>잠금을 풀고 있습니다. 잠시만 기다려 주세요.</p></div>';
   setTimeout(function(){
     p.grants.forEach(function(g){ state.ents[g] = true; });
     save();
@@ -1105,11 +1243,11 @@ function drawLuckyCard(s){
 
   x.textAlign = 'center';
   x.fillStyle = 'rgba(241,221,166,.92)';
-  x.font = '500 26px "Noto Serif KR", serif';
-  x.fillText('天 機 堂', 450, 122);
+  x.font = '500 30px "Noto Serif KR", serif';
+  x.fillText('天 機 堂', 450, 124);
   x.fillStyle = 'rgba(246,241,230,.55)';
-  x.font = '400 17px "Noto Sans KR", sans-serif';
-  x.fillText('2027 丁未年 · 幸 運 符', 450, 158);
+  x.font = '400 19px "Noto Sans KR", sans-serif';
+  x.fillText('2027 丁未年 · 幸 運 符', 450, 160);
 
   // 일주 원형 인장
   x.beginPath(); x.arc(450, 402, 148, 0, Math.PI * 2);
@@ -1118,48 +1256,48 @@ function drawLuckyCard(s){
   x.beginPath(); x.arc(450, 402, 136, 0, Math.PI * 2);
   x.strokeStyle = 'rgba(216,178,94,.24)'; x.lineWidth = 1; x.stroke();
   x.fillStyle = '#f1dda6';
-  x.font = '500 96px "Noto Serif KR", serif';
-  x.fillText(GAN_H[s.dGan] + ZHI_H[s.dZhi], 450, 418);
+  x.font = '500 104px "Noto Serif KR", serif';
+  x.fillText(GAN_H[s.dGan] + ZHI_H[s.dZhi], 450, 420);
   x.fillStyle = 'rgba(246,241,230,.5)';
   x.font = '400 18px "Noto Sans KR", sans-serif';
   x.fillText('日 柱', 450, 468);
   x.fillStyle = 'rgba(246,241,230,.34)';
-  x.font = '400 15px "Noto Sans KR", sans-serif';
+  x.font = '400 17px "Noto Sans KR", sans-serif';
   x.fillText(s.solar.year + '.' + pad2(s.solar.month) + '.' + pad2(s.solar.day) + ' · ' + (s.gender === 'm' ? '남' : '여'), 450, 500);
 
   // 이름
   x.fillStyle = '#fbf6ea';
-  x.font = '500 34px "Noto Serif KR", serif';
-  x.fillText((s.name ? s.name + ' 님의 ' : '나의 ') + '정미년', 450, 604);
+  x.font = '500 38px "Noto Serif KR", serif';
+  x.fillText((s.name ? s.name + ' 님의 ' : '나의 ') + '정미년', 450, 606);
   x.fillStyle = 'rgba(246,241,230,.5)';
-  x.font = '400 16px "Noto Sans KR", sans-serif';
-  x.fillText(L.line, 450, 636);
+  x.font = '400 18px "Noto Sans KR", sans-serif';
+  x.fillText(L.line, 450, 638);
 
   // 행운 두 가지
   function row(y, no, label, value, sub){
     x.strokeStyle = 'rgba(216,178,94,.3)'; x.lineWidth = 1;
-    roundRect(x, 96, y, W - 192, 118, 14); x.stroke();
+    roundRect(x, 96, y, W - 192, 130, 14); x.stroke();
     x.textAlign = 'left';
     x.fillStyle = 'rgba(216,178,94,.75)';
-    x.font = '500 16px "Noto Sans KR", sans-serif';
-    x.fillText(no + '  ' + label, 128, y + 40);
+    x.font = '500 18px "Noto Sans KR", sans-serif';
+    x.fillText(no + '  ' + label, 128, y + 38);
     x.fillStyle = '#f1dda6';
-    x.font = '500 34px "Noto Serif KR", serif';
+    x.font = '500 38px "Noto Serif KR", serif';
     x.fillText(value, 128, y + 84);
-    x.fillStyle = 'rgba(246,241,230,.55)';
-    x.font = '400 15px "Noto Sans KR", sans-serif';
-    x.fillText(sub, 128, y + 106);
+    x.fillStyle = 'rgba(246,241,230,.62)';
+    x.font = '400 17px "Noto Sans KR", sans-serif';
+    x.fillText(sub, 128, y + 116);
     x.textAlign = 'center';
   }
-  row(690, '①', '행운의 달', '2027년 ' + L.month.label + ' · ' + L.month.gz, L.month.note);
-  row(828, '②', '나를 채우는 기운', L.yong.k + '(' + L.yong.h + ') · ' + L.yong.dir, L.yong.item + '을 곁에 두세요');
+  row(676, '①', '행운의 달', '2027년 ' + L.month.label + ' · ' + L.month.gz, L.month.note);
+  row(818, '②', '나를 채우는 기운', L.yong.k + '(' + L.yong.h + ') · ' + L.yong.dir, L.yong.item + '을 곁에 두세요');
 
   // 꼬리말
   x.fillStyle = 'rgba(246,241,230,.4)';
-  x.font = '400 15px "Noto Sans KR", sans-serif';
+  x.font = '400 17px "Noto Sans KR", sans-serif';
   x.fillText('복채 없이 나눠 드리는 무료 카드입니다 · 0원 · 가입 없이', 450, 1052);
   x.fillStyle = 'rgba(216,178,94,.55)';
-  x.font = '400 14px "Noto Sans KR", sans-serif';
+  x.font = '400 16px "Noto Sans KR", sans-serif';
   x.fillText('입춘 기준 연주 · 24절기 월주 · JDN 일주 · 오호둔·오서둔 시간', 450, 1080);
 
   x.textAlign = 'center';
@@ -1256,7 +1394,7 @@ function lookBlock(s){
   var dGanH = GAN_H[s.dGan];
   var idx = (s.dGan * 3 + s.dZhi) % LOOK_TALK.length;
   var face = LOOK_GAN[dGanH] || { s:'단정한 인상', t:'단정하고 결이 고른 인상' };
-  var h = '<div class="card-head" style="margin:26px 0 10px"><h3>외모·점 — 적정 몸무게와 살릴 점</h3><span class="card-num">LOOK</span></div>';
+  var h = '<div class="card-head" style="margin:0 0 12px"><h3>외모·점 — 적정 몸무게와 살릴 점</h3><span class="card-num">LOOK</span></div>';
   h += '<div class="look-grid">' +
     '<div class="look"><span>적정 몸무게</span><b>' + lo + '~' + hi + 'kg</b><p>' + baseH + 'cm 기준(BMI 21~23). 이 명식은 급한 감량보다 ' + ELEM_META[a.yong].k + ' 기운을 채우는 식사·수면이 먼저입니다.</p></div>' +
     '<div class="look"><span>얼굴·인상</span><b>' + face.s + '</b><p>' + face.t + '. ' + ELEM_META[a.yong].item + ' 계열의 소품이 얼굴빛을 살립니다.</p></div>' +
@@ -1329,7 +1467,7 @@ function wallBlock(s){
    ============================================================ */
 var DOCS = {
   terms: {
-    title:'이용약관', sub:'천기당 이용약관입니다.',
+    title:'이용약관', sub:'천기당 서비스의 이용 조건과 책임 범위를 정합니다.',
     body:'<h4>제1조 (목적)</h4><p>본 약관은 천기당(이하 “회사”)이 제공하는 사주·타로 등 디지털 콘텐츠 서비스의 이용 조건과 절차를 정합니다.</p>' +
       '<h4>제2조 (서비스의 내용)</h4><p>회사는 생년월일시를 기반으로 한 명리 풀이, 타로 해석, PDF 리포트 등을 제공합니다. 모든 풀이는 전통 명리학에 기반한 참고 정보이며, 의학적 진단·법률 자문·투자 판단을 대체하지 않습니다.</p>' +
       '<h4>제3조 (이용자의 의무)</h4><p>이용자는 타인의 생년월일시를 입력할 경우 해당 정보를 제공할 권한이 있어야 합니다. 서비스로 얻은 풀이를 상업적으로 무단 복제·배포할 수 없습니다.</p>' +
@@ -1337,7 +1475,7 @@ var DOCS = {
       '<h4>제5조 (책임의 한계)</h4><p>풀이 결과에 따른 이용자의 결정과 그 결과에 대한 책임은 이용자에게 있습니다.</p>'
   },
   privacy: {
-    title:'개인정보처리방침', sub:'천기당 개인정보처리방침입니다.',
+    title:'개인정보처리방침', sub:'어떤 정보를 어떤 목적으로 쓰는지 정리했습니다.',
     body:'<h4>1. 수집하는 정보</h4><p>이름(선택), 생년월일시, 성별, 고민 내용(선택). 복채는 카카오페이 송금으로 받으며, 회사는 카드번호·계좌번호를 수집하거나 저장하지 않습니다.</p>' +
       '<h4>2. 이용 목적</h4><p>사주·궁합·택일·작명 등 풀이 결과의 생성과 열람 권한 관리에만 사용합니다.</p>' +
       '<h4>3. 보관과 파기</h4><p>입력값은 서버로 보내지 않습니다. 브라우저 저장소(localStorage)에만 남으며, 브라우저 데이터를 지우면 즉시 사라집니다.</p>' +
@@ -1378,8 +1516,12 @@ function openDoc(key){
   var h = '<h3>' + d.title + '</h3>';
   if (d.sub) h += '<p class="m-sub">' + d.sub + '</p>';
   h += '<div class="modal-body">' + d.body + '</div>';
+  h += '<button type="button" class="btn btn-quiet btn-block doc-close" data-close>닫기</button>';
   el('doc-body').innerHTML = h;
-  el('modal-doc').classList.add('on');
+  hideToast();
+  var droot = el('modal-doc');
+  droot.classList.add('on');
+  raiseModal(droot);
   document.body.style.overflow = 'hidden';
   var b = qs('[data-doc-code]');
   if (b) b.addEventListener('click', function(){
@@ -1419,14 +1561,21 @@ function initGlobalClicks(){
     if (planBtn){ openPay(planBtn.getAttribute('data-plan')); return; }
     var codeOpen = t.closest('[data-code-open]');
     if (codeOpen){ openPay('full', 'code'); return; }
-    if (t.closest('[data-close]')){ closeModals(); return; }
+    if (t.closest('[data-close]')){ closeModals(t.closest('.modal-root')); return; }
     var docBtn = t.closest('[data-doc]');
     if (docBtn){ openDoc(docBtn.getAttribute('data-doc')); return; }
     var payTab = t.closest('[data-paytab]');
     if (payTab){ state.payTab = payTab.getAttribute('data-paytab'); renderPay(); return; }
     var method = t.closest('[data-method]');
     if (method){ state.payMethod = method.getAttribute('data-method'); renderPay(); return; }
-    if (t.closest('[data-paid]')){ processingThenSuccess(PLAN.full); return; }
+    var qrT = t.closest('[data-qr-toggle]');
+    if (qrT){ toggleQr(qrT); return; }
+    /* 동의 전에는 카카오페이 송금 링크도 열지 않는다 */
+    if (t.closest('[data-kakao-link]') && !state.payConsent){ ev.preventDefault(); needConsent(); return; }
+    if (t.closest('[data-paid]')){
+      if (!state.payConsent){ needConsent(); return; }
+      processingThenSuccess(PLAN.full); return;
+    }
     if (t.closest('[data-code-submit]')){ submitCode(); return; }
     if (t.closest('[data-pay-done]')){ revealReport(); return; }
     var wall = t.closest('[data-wall]');
@@ -1441,7 +1590,25 @@ function initGlobalClicks(){
       return;
     }
   });
+  document.addEventListener('change', function(ev){
+    if (ev.target && ev.target.id === 'pay-consent'){
+      state.payConsent = !!ev.target.checked;
+      paintConsent();
+    }
+  });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModals(); });
+}
+/* 빈 셀렉트는 안내 문구처럼 보이게 (값을 고르면 진해진다) */
+function syncSelectFill(sel){
+  if (!sel || sel.tagName !== 'SELECT') return;
+  sel.classList.toggle('is-empty', !sel.value);
+}
+function initSelectFill(){
+  var list = qsa('select.ctrl');
+  list.forEach(function(sel){
+    syncSelectFill(sel);
+    sel.addEventListener('change', function(){ syncSelectFill(sel); });
+  });
 }
 function initSelects(){
   fillYears('s-year', 1940, 2026);
@@ -1482,6 +1649,7 @@ function initSelects(){
 function init(){
   load();
   initSelects();
+  initSelectFill();
   initSegs();
   initTabs();
   initFontSize();
