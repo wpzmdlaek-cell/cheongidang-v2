@@ -59,10 +59,8 @@ var CODES = {
 
 function save(){
   try{
-    localStorage.setItem('cg_v2', JSON.stringify({
-      birth: currentBirth(),
-      ents: state.ents
-    }));
+    // 생년월일은 저장하지 않습니다(브라우저 안에서만 계산). 잠금 해제 상태만 남깁니다.
+    localStorage.setItem('cg_v2', JSON.stringify({ ents: state.ents }));
   }catch(e){}
 }
 function load(){
@@ -70,20 +68,17 @@ function load(){
     var raw = localStorage.getItem('cg_v2');
     if (!raw) return;
     var o = JSON.parse(raw);
-    if (o.birth){
-      state.cal = o.birth.cal || 'solar';
-      state.gender = o.birth.gender || 'm';
-      state.hourIdx = (o.birth.hourIdx === undefined) ? 12 : o.birth.hourIdx;
-    }
+    // 생년월일은 폼에 되살리지 않습니다(개인정보 기본값 방지). 결제로 연 잠금 상태만 복원.
     if (o.ents) state.ents = Object.assign({ saju:false, two:false, vip:false }, o.ents);
+    if (o.birth){ try{ localStorage.setItem('cg_v2', JSON.stringify({ ents: state.ents })); }catch(e){} }
   }catch(e){}
 }
 function currentBirth(){
   return {
     cal: state.cal,
-    year: +(el('s-year').value || 1990),
-    month: +(el('s-month').value || 1),
-    day: +(el('s-day').value || 1),
+    year: +(el('s-year').value || 0),
+    month: +(el('s-month').value || 0),
+    day: +(el('s-day').value || 0),
     hourIdx: state.hourIdx,
     leap: state.leap,
     gender: state.gender,
@@ -100,6 +95,7 @@ function has(level){
 /* ---------- selects ---------- */
 function fillYears(selId, from, to){
   var s = el(selId); s.innerHTML = '';
+  var o0 = document.createElement('option'); o0.value = ''; o0.textContent = '년'; s.appendChild(o0);
   for (var y = to; y >= from; y--){
     var o = document.createElement('option'); o.value = y; o.textContent = y + '년';
     s.appendChild(o);
@@ -107,19 +103,21 @@ function fillYears(selId, from, to){
 }
 function fillMonths(selId){
   var s = el(selId); s.innerHTML = '';
+  var o0 = document.createElement('option'); o0.value = ''; o0.textContent = '월'; s.appendChild(o0);
   for (var m = 1; m <= 12; m++){
     var o = document.createElement('option'); o.value = m; o.textContent = m + '월';
     s.appendChild(o);
   }
 }
 function fillDays(selId, n){
-  var s = el(selId), cur = +s.value || 1;
+  var s = el(selId), cur = +(s.value || 0);
   s.innerHTML = '';
+  var o0 = document.createElement('option'); o0.value = ''; o0.textContent = '일'; s.appendChild(o0);
   for (var d = 1; d <= n; d++){
     var o = document.createElement('option'); o.value = d; o.textContent = d + '일';
     s.appendChild(o);
   }
-  s.value = Math.min(cur, n);
+  s.value = (cur && cur <= n) ? String(cur) : '';
 }
 function fillHours(selId){
   var s = el(selId); s.innerHTML = '';
@@ -150,6 +148,7 @@ function paintCalSeg(){
 }
 function syncDays(prefix){
   var y = +el(prefix + '-year').value, m = +el(prefix + '-month').value;
+  if (!y || !m){ fillDays(prefix + '-day', 31); return; }
   var isLunar = (prefix === 's') ? state.cal === 'lunar' : state.babyCal === 'lunar';
   var leap = (prefix === 's') ? state.leap : false;
   var n;
@@ -542,9 +541,17 @@ function renderMonths(s){
   });
 }
 
+function birthMissing(b){
+  return !(b.year >= 1900 && b.month >= 1 && b.day >= 1);
+}
 function onSubmitSaju(ev){
   ev.preventDefault();
   var birth = currentBirth();
+  if (birthMissing(birth)){
+    toast('생년월일을 먼저 골라 주세요.');
+    if (!el('s-year').value) el('s-year').focus(); else if (!el('s-month').value) el('s-month').focus(); else el('s-day').focus();
+    return;
+  }
   var s = buildSaju(birth);
   if (s.error){ toast(s.error); return; }
   state.saju = s;
@@ -617,6 +624,7 @@ function renderBaby(s){
 }
 function onSubmitBaby(ev){
   ev.preventDefault();
+  if (!el('b-year').value || !el('b-month').value || !el('b-day').value){ toast('아이의 생년월일을 골라 주세요.'); return; }
   var o = {
     cal: state.babyCal, year: +el('b-year').value, month: +el('b-month').value, day: +el('b-day').value,
     hourIdx: +el('b-hour').value, gender: state.babyGender, name: el('b-name').value.trim()
@@ -633,6 +641,8 @@ function onSubmitBaby(ev){
    ============================================================ */
 function onSubmitMatch(ev){
   ev.preventDefault();
+  if (!el('m1-year').value || !el('m1-month').value || !el('m1-day').value){ toast('내 생년월일을 골라 주세요.'); return; }
+  if (!el('m2-year').value || !el('m2-month').value || !el('m2-day').value){ toast('상대의 생년월일을 골라 주세요.'); return; }
   var a1 = buildSaju({
     cal: 'solar', year: +el('m1-year').value, month: +el('m1-month').value, day: +el('m1-day').value,
     hourIdx: +el('m1-hour').value, gender: state.m1gender, name: el('m1-name').value.trim() || '본인'
@@ -805,6 +815,8 @@ function renderDate(res){
    ============================================================ */
 function onSubmitName(ev){
   ev.preventDefault();
+  if (!el('n-surname').value){ toast('성씨를 골라 주세요.'); return; }
+  if (!el('n-given').value.trim()){ toast('이름을 넣어 주세요.'); return; }
   var surname = SURNAMES.find(function(x){ return x.k === el('n-surname').value; }) || SURNAMES[0];
   var d = diagnoseName(state.saju, surname, el('n-given').value.trim(), state.ngender);
   renderName(d);
@@ -966,7 +978,7 @@ function renderPay(){
       '<p class="kpay-desc">아래 버튼을 누르면 카카오페이 송금 화면이 열립니다. 금액이 <b>9,900원</b>인지 확인하신 뒤 보내 주세요.</p>' +
       '<a class="btn btn-kakao btn-block" href="' + KAKAO_PAY_URL + '" target="_blank" rel="noopener noreferrer">💛 카카오페이로 9,900원 복채 보내기</a>' +
       '<div class="kpay-qr">' +
-        '<img src="assets/kakaopay_qr.png" alt="카카오페이 9,900원 복채 송금 QR코드" width="132" height="132" loading="lazy">' +
+        '<img src="assets/kakaopay_qr.png" alt="카카오페이 9,900원 복채 송금 QR코드" width="132" height="132">' +
         '<div class="kpay-qr-txt"><b>PC에서는 QR로</b><span>휴대폰 카메라나 카카오톡으로 스캔하면 <b>9,900원</b> 송금 화면이 바로 열립니다.</span></div>' +
       '</div>' +
       '<button class="btn btn-gold btn-block" data-paid>송금 완료 · 전체 풀이 열기</button>' +
@@ -1160,6 +1172,7 @@ function drawLuckyCard(s){
 
 function renderLuckyCard(){
   var birth = currentBirth();
+  if (birthMissing(birth)){ toast('행운 카드를 뽑으려면 생년월일을 먼저 골라 주세요.'); return; }
   var s = buildSaju(birth);
   if (s.error){ toast(s.error); return; }
   var canvas = drawLuckyCard(s);
@@ -1441,20 +1454,13 @@ function initSelects(){
   var ns = el('n-surname');
   SURNAMES.forEach(function(x){ var o = document.createElement('option'); o.value = x.k; o.textContent = x.k + ' (' + x.h + ')'; ns.appendChild(o); });
 
-  // 기본값 — 본인 생일로 바로 체험할 수 있게
-  el('s-year').value = '1983'; el('s-month').value = '12'; el('s-day').value = '14';
-  el('s-hour').value = '-1';
+  // 생년월일은 비워 둡니다 — 방문자가 직접 고릅니다(개인정보 기본값 없음). 시간만 '모름'을 기본 선택.
+  ['s-hour', 'b-hour', 'm1-hour', 'm2-hour'].forEach(function(id){ el(id).value = '-1'; });
   state.hourIdx = -1;
-  syncDays('s');
-  el('s-day').value = '14';
-
-  el('b-year').value = '2015'; el('b-month').value = '5'; el('b-day').value = '20';
-  el('b-hour').value = '-1'; syncDays('b'); el('b-day').value = '20';
-  el('m1-year').value = '1983'; el('m1-month').value = '12'; el('m1-day').value = '14';
-  el('m1-hour').value = '-1';
-  el('m2-year').value = '1985'; el('m2-month').value = '8'; el('m2-day').value = '8';
-  el('m2-hour').value = '-1';
-  el('n-surname').value = '이';
+  syncDays('s'); syncDays('b');
+  var ns = el('n-surname');
+  ns.insertAdjacentHTML('afterbegin', '<option value="">성씨</option>');
+  ns.value = '';
 
   // 살펴볼 달
   var now = new Date();
@@ -1496,22 +1502,7 @@ function init(){
   // 저장된 결제 상태 반영
   applyLocks();
 
-  // 수동 계산 상태 복원(있으면)
-  try{
-    var raw = localStorage.getItem('cg_v2');
-    if (raw){
-      var o = JSON.parse(raw);
-      if (o.birth && o.birth.year){
-        el('s-year').value = o.birth.year; el('s-month').value = o.birth.month;
-        syncDays('s'); el('s-day').value = o.birth.day;
-        if (o.birth.hourIdx !== undefined){ el('s-hour').value = o.birth.hourIdx; state.hourIdx = o.birth.hourIdx; }
-        state.cal = o.birth.cal || 'solar'; state.gender = o.birth.gender || 'm'; state.leap = !!o.birth.leap;
-        el('s-name').value = o.birth.name || '';
-        qsa('[data-seg="cal"] button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-val') === (o.birth.cal || 'solar') ? 'true' : 'false'); });
-        qsa('[data-seg="gender"] button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-val') === (o.birth.gender || 'm') ? 'true' : 'false'); });
-      }
-    }
-  }catch(e){}
+  // 입력 폼은 매번 비어 있는 상태로 시작합니다.
 }
 
 document.addEventListener('DOMContentLoaded', init);
