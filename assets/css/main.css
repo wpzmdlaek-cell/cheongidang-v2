@@ -1153,3 +1153,10 @@ select.ctrl:has(option[value=""]:checked){color:rgba(246,241,230,.42)}
 }
 select.ctrl.is-empty{color:rgba(246,241,230,.42)}
 select.ctrl.is-empty:hover{color:rgba(246,241,230,.55)}
+
+/* v3.2 — 입금자명을 적어도 시트가 한 화면에 (미세 조정) */
+.kpay{padding:13px 13px 13px}
+.pay-field .ctrl{height:42px}
+.pay-cta{margin-top:12px}
+.pay-hint{margin-top:8px}
+.pay-trust{margin-top:12px;padding-top:10px}
